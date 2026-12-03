@@ -1,12 +1,11 @@
-// TikTok carousel "The 5 best buttons" (9 images 1080x1920). Visuals cropped from the videos' own frames.
+// TikTok carousel "The 5 best buttons" — 5 button styles (7 images 1080x1920). Visuals cropped from the videos' own frames.
 import fs from 'fs';
 import path from 'path';
 import { buttons5Topic } from '../../shared/buttons5-topic.js';
 const here = path.dirname(new URL(import.meta.url).pathname);
 const stub = new Proxy({}, { get: () => ({}) });
-const cfg = buttons5Topic({}, { V: stub, recapVig: {}, hookArt() {}, ladder() {} }, true);
-const steps = [], mistakes = [];
-cfg.items.forEach((it, i) => (i % 2 ? mistakes : steps).push(it));
+const cfg = buttons5Topic({}, { V: stub, recapVig: {}, hookArt() {}, ladder() {} }, false);
+const steps = cfg.items, mistakes = steps.map((it) => ({ title: it.mistake, en: it.mistakeEn }));
 const NM = '../../node_modules/@fontsource';
 const css = `
 @font-face{font-family:Plex;src:url(${NM}/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}
@@ -30,22 +29,22 @@ const css = `
 `;
 const swipe = '<div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div>';
 let html = `<div class="s" id="s1"><img src="hook-short.png" style="position:absolute;inset:0;width:1080px;height:1920px">
-<div style="position:absolute;top:1570px;left:0;right:0;height:90px;background:#161616"></div><div style="position:absolute;top:1590px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">5 BUTTONS →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
+<div style="position:absolute;top:1570px;left:0;right:0;height:90px;background:#161616"></div><div style="position:absolute;top:1590px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">5 STYLES →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
 steps.forEach((it, i) => {
   const m = mistakes[i];
-  html += `<div class="s" id="s${i + 2}"><div class="top"><span>${i < 5 ? `BUTTON 0${i + 1} / 05` : 'BONUS'}</span><span>AG STUDIO</span></div>
+  html += `<div class="s" id="s${i + 2}"><div class="top"><span>STYLE 0${i + 1} / 05</span><span>AG STUDIO</span></div>
 <div class="rail">${steps.map((_, k) => `<i class="${k < i ? 'on' : k === i ? 'cur' : ''}"></i>`).join('')}</div>
 <div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">${it.title.join('<br>')}</div>
 <div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8">${it.en}</div>
-<div class="ar" style="position:absolute;top:650px;left:80px;right:80px;font-size:42px">${it.ar}</div>
+<div class="ar" style="position:absolute;top:650px;left:80px;right:80px;font-size:${it.ar.length > 50 ? 35 : 42}px;white-space:nowrap">${it.ar}</div>
 <img src="vis-${i + 1}.png" style="position:absolute;top:735px;left:260px;width:560px;border-radius:20px">
 <div class="bad" style="top:1240px"><div style="font:600 22px Mono;color:#FCA5A5">${m.title.join(' ')}</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:6px">${m.en}</div></div>
 <div class="tip" style="top:1350px"><div style="font:600 21px Mono;color:#0D99FF">TIP · ${it.tip}</div><div class="ar" style="font-size:28px;margin-top:6px">${it.tipAr}</div></div>${swipe}</div>`;
 });
 html += `<div class="s" id="s${2 + steps.length}" style="background:#0C8CE9"><div class="top" style="color:#D6ECFF"><span>LEARN UI/UX</span><span>AG STUDIO</span></div>
-<div class="h" style="position:absolute;top:470px;left:76px;font-size:116px">ONE SCREEN,<br>ONE FILLED.</div>
-<div class="ar" style="position:absolute;top:740px;right:80px;font-size:56px;color:#fff">زر ممتلئ واحد في كل شاشة.</div>
-<div style="position:absolute;top:860px;left:80px;right:80px;font:600 26px Mono;color:#D6ECFF;line-height:1.6">FILLED · TONAL · OUTLINED · ELEVATED · TEXT · DESTRUCTIVE · ICON</div>
+<div class="h" style="position:absolute;top:470px;left:76px;font-size:116px">PICK ONE STYLE.<br>KEEP IT.</div>
+<div class="ar" style="position:absolute;top:740px;right:80px;font-size:56px;color:#fff">اختر أسلوبًا واحدًا وحافظ عليه.</div>
+<div style="position:absolute;top:860px;left:80px;right:80px;font:600 26px Mono;color:#D6ECFF;line-height:1.6">FLAT · GLASS · SOFT UI · NEO-BRUTALISM · GRADIENT 3D</div>
 <div style="position:absolute;top:1040px;left:80px;right:80px;border:3px solid #fff;border-radius:30px;padding:40px">
  <div style="font:700 50px Plex;color:#fff">Visit my profile</div><div style="font:600 30px Plex;color:#D6ECFF;margin-top:8px">for more UI/UX tutorials</div>
  <div class="ar" style="font-size:44px;color:#fff;margin-top:26px">زُر حسابي لمزيد من دروس UI/UX</div></div></div>`;

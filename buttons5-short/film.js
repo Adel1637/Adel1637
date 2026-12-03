@@ -1,4 +1,4 @@
-// The 5 best buttons — kinetic dark style. Content: shared/buttons5-topic.js (checked online on 3 Dec 2026).
+// The 5 best buttons (5 button styles) — kinetic dark style. Content: shared/buttons5-topic.js (checked online on 3 Dec 2026).
 import * as M from './lib/motion.js';
 import { makeKinetic } from '../shared/kinetic.js';
 import { kineticFilm } from '../shared/kinetic-film.js';

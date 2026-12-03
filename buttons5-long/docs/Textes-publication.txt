@@ -1,40 +1,38 @@
 VIDÉO LONGUE YOUTUBE — The 5 best buttons
-Format 16:9 · 4:06 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
-Fichiers : video.mp4 · Miniature-YouTube.png (1280×720)
+Format 16:9 · 4:15 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : The-5-best-buttons.mp4 · Miniature-YouTube.png (1280×720)
 
 TITRE YOUTUBE
-The 5 best buttons and when to use each one (+ 2 bonus) | أفضل 5 أزرار
+The 5 best buttons: 5 styles and when to use each (with CSS) | أفضل 5 أزرار
 
 DESCRIPTION (EN + AR)
-The 5 button types from Material Design 3, each shown in a real screen with the mistake to avoid: filled (checkout), tonal (onboarding), outlined (product page), elevated (over a map), text (dialog). Bonus: the destructive button with undo, and the icon button with a tooltip and an accessible name.
+5 button styles, each shown in a real screen, with the mistake to avoid and the key CSS to copy: flat (sign-up form), glass (over a photo), soft UI (smart-home controls), neo-brutalism (one call to action), gradient 3D (a pressable button).
 
-أنواع الأزرار الخمسة في Material Design 3، كل نوع في شاشة حقيقية مع الخطأ الذي يجب تجنّبه، وزرّان إضافيان: زر الحذف مع التراجع، وزر الأيقونة مع التلميح والاسم المقروء.
+خمسة أنماط للأزرار، كل نمط في شاشة حقيقية، مع الخطأ الذي يجب تجنّبه وأسطر CSS الأساسية: المسطّح، والزجاجي، والواجهة الناعمة، والنيو-بروتالي، والمتدرّج ثلاثي الأبعاد.
 
 Chapters / الفصول
-0:00 Filled · الزر الممتلئ
-0:36 Tonal · الزر الملوّن الخفيف
-1:09 Outlined · الزر المحدّد
-1:42 Elevated · الزر المرتفع
-2:15 Text · الزر النصي
-2:47 Bonus: destructive · إضافة: زر الحذف
-3:20 Bonus: icon button · إضافة: زر الأيقونة
-3:53 Recap · ملخّص
+0:00 Flat · الزر المسطّح
+0:51 Glass · الزر الزجاجي
+1:39 Soft UI (neumorphism) · زر الواجهة الناعمة
+2:27 Neo-brutalism · الزر النيو-بروتالي
+3:15 Gradient 3D · الزر المتدرّج
+4:02 Recap · ملخّص
 
-#uidesign #uxdesign #buttondesign #materialdesign #learnuiux
+#uidesign #uxdesign #buttondesign #webdesign #learnuiux
 
 TAGS
-button types, ui buttons, material design 3 buttons, filled button, tonal button, outlined button, text button, destructive button, icon button, button hierarchy, learn ui ux, أنواع الأزرار, تصميم الواجهات
+button styles, ui buttons, button design, flat button, glassmorphism button, liquid glass, neumorphism, soft ui, neo brutalism, gradient button, 3d button css, learn ui ux, أنماط الأزرار, تصميم الواجهات
 
 COMMENTAIRE À ÉPINGLER
-Which button do you overuse? 👇
-أيّ زر تستخدمه أكثر من اللازم؟ 👇
+Which style would you pick for your next app? 👇
+أيّ أسلوب ستختار لتطبيقك القادم؟ 👇
 
 PLAYLIST
 Learn UI/UX
 
 SOURCES (vérification, ne pas publier)
 Recherche du 3 décembre 2026.
-Material Design 3, boutons (filled, tonal, outlined, elevated, text ; échelle d'emphase ; outlined peut ressembler à un chip ; elevated = tonal + ombre, seulement si une séparation est nécessaire) : https://m3.material.io/components/buttons/guidelines · https://material-web.dev/components/button/ · https://github.com/material-components/material-web/blob/main/docs/components/button.md
-Icon buttons : https://m3.material.io/components/icon-buttons/guidelines
-Actions destructives et annulation (NN/g) : https://www.nngroup.com/articles/confirmation-dialog/
-Interfaces, prix et données fictifs. « Les 5 meilleurs » = les 5 types de boutons de Material 3, classés du plus visible au plus discret.
+Tendances boutons 2026 (neo-brutalism en accent sur un seul CTA, ombre décalée nette sans flou ; Soft UI / neumorphism avec contraste texte 4.5:1 ; glass + dégradés) :
+https://theplusaddons.com/blog/web-design-trends-2026/ · https://theplusaddons.com/blog/neo-brutalism-web-design/ · https://specificit.com.au/button-design-trends-2026/ · https://www.index.dev/blog/ui-ux-design-trends · https://gezar.dk/en/blog/web-design-trends-2026 · https://en.wikipedia.org/wiki/Neumorphism
+Verre (Liquid Glass) et contraste : https://infinum.com/blog/apples-ios-26-liquid-glass-sleek-shiny-and-questionably-accessible/ · https://css-tricks.com/getting-clarity-on-apples-liquid-glass/ · https://www.phonearena.com/news/liquid-glass-was-so-bad-that-apple-will-give-you-another-way-to-tone-it-down_id178795
+Rapports de contraste affichés = calculés (formule WCAG) à partir des couleurs dessinées. Interfaces fictives (Noteboard, Explore the coast… n'existent pas).
