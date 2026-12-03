@@ -159,8 +159,10 @@ export function makeLogin5(M, K) {
     rr(ctx, cx - 60 * u, sy + 18 * u, 120 * u, 34 * u, 17 * u, '#121316');
     T(ctx, '9:41', sx + 40 * u, sy + 44 * u, 20 * u, 600, P.text);
     ctx.translate(sx, sy); ctx.scale(u, u);
-    const e = typed('sam@example.com', v, 0.6, 2.2);
-    form(ctx, 230, 150, P, { email: e, focus: 'email', caret: blink(v), toggle: true });
+    const e = typed('sam@example.com', v, 0.6, 2.4), pwT = typed('blue-harbor-27', v, 2.8, 4.5);
+    form(ctx, 230, 150, P, { email: e, pwd: pwT, focus: v > 2.8 ? 'pwd' : 'email', caret: v < 4.6 && blink(v), toggle: true, press: ez(v, 4.7, 4.9) * (1 - ez(v, 4.9, 5.1)), tap: { at: 'btn', p: tapP(v, 4.7) } });
+    const done = ez(v, 5.0, 5.5, E.outCubic);
+    if (done > 0) { ctx.save(); ctx.globalAlpha = done; ctx.fillStyle = '#2563EB'; ctx.fillRect(0, 0, 460, 2000); rr(ctx, 170, 18, 120, 34, 17, '#121316'); T(ctx, '9:41', 40, 44, 20, 600, '#FFFFFF'); ok(ctx, 230, 330, true, sp(v, 5.1), 46); T(ctx, 'You’re signed in.', 230, 440, 36, 700, '#FFFFFF', 'center'); T(ctx, 'Welcome back, Sam.', 230, 486, 22, 500, '#DBEAFE', 'center'); ctx.restore(); }
     ctx.restore();
   }
   return { V, heroArt, form, PAL, recapVig };
@@ -184,7 +186,7 @@ export function login5Topic(K, Q, long) {
   return {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'],
     span: long ? 32 : 20, hookLen: long ? 8 : 6,
-    hook: { style: 'cover', lines: ['HOW TO DESIGN', 'A LOGIN PAGE?'], accent: 'LOGIN PAGE?', ar: 'كيف تصمّم صفحة تسجيل دخول بالطريقة الصحيحة؟', en: long ? 'THE RIGHT WAY, IN 5 STEPS.' : undefined, art: Q.heroArt, hits: [[0, 'phone', 'whoosh', { len: 0.5 }], [0.06, 'title', 'pop', { pitch: 'A5' }], [0.8, 'type', 'type'], [1.6, 'type', 'type']], tags: [] },
+    hook: { style: 'cover', lines: ['HOW TO DESIGN', 'A LOGIN PAGE?'], accent: 'LOGIN PAGE?', ar: 'كيف تصمّم صفحة تسجيل دخول بالطريقة الصحيحة؟', en: long ? 'THE RIGHT WAY, IN 5 STEPS.' : undefined, art: Q.heroArt, hits: [[0, 'phone', 'whoosh', { len: 0.5 }], [0.06, 'title', 'pop', { pitch: 'A5' }], [0.8, 'type', 'type'], [2.8, 'type', 'type'], [3.8, 'type', 'type'], [4.7, 'tap', 'click'], [5.1, 'done', 'pop', { pitch: 'D6' }]], tags: [] },
     items, parts: long ? PN.map(([en, ar], i) => ({ en, ar, count: `STEP ${i + 1} / 5` })) : undefined,
     label: (i) => `STEP 0${(long ? items[i].part : i) + 1} / 05`,
     recap: { title: ['A LOGIN PAGE', 'THAT GETS OUT OF THE WAY.'], ar: 'صفحة دخول لا تعترض طريق المستخدم.', en: 'LABELS · SHOW · AUTOFILL · PASSKEYS · ERRORS', vig: Q.recapVig, len: 16 },
