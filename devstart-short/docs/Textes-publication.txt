@@ -4,7 +4,7 @@ Fichiers : video.mp4 · Couverture-TikTok.png · Couverture-YouTube-Shorts.png
 Astuce : reliez ce Short à la vidéo longue avec le champ « Vidéo associée ».
 
 TITRE YOUTUBE SHORTS
-Where should a beginner developer start? | من أين يبدأ المطوّر المبتدئ؟ #shorts
+Where should a beginner developer start? | من أين يبدأ المبرمج المبتدئ؟ #shorts
 
 DESCRIPTION YOUTUBE (EN + AR)
 The 8 steps for a beginner who wants to build web interfaces, in the right order: pick one goal, HTML, CSS, JavaScript basics, Git and GitHub from week one, small projects, docs and error messages, and AI as a tutor, not a crutch.
@@ -15,7 +15,7 @@ The 8 steps for a beginner who wants to build web interfaces, in the right order
 
 LÉGENDE TIKTOK
 Where should a beginner developer start? 💻
-من أين يبدأ المطوّر المبتدئ؟ ثماني خطوات بالترتيب الصحيح.
+من أين يبدأ المبرمج المبتدئ؟ ثماني خطوات بالترتيب الصحيح.
 
 #webdevelopment #learntocode #frontend #coding #learnuiux #برمجة
 

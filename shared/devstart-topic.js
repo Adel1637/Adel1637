@@ -157,10 +157,10 @@ export function devTopic(K, D, long) {
   return {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'],
     span: long ? 26 : 13, hookLen: long ? 8 : 6,
-    hook: { style: 'cover', lines: ['WHERE SHOULD', 'A BEGINNER', 'DEV START?'], accent: 'START?', ar: 'من أين يبدأ المطوّر المبتدئ؟', en: `THE ${n} STEPS, IN THE RIGHT ORDER.`, art: D.hookArt, hits: long ? [[1.2, 'css window', 'pop', { pitch: 'E5' }], [3.4, 'js window', 'pop', { pitch: 'A5' }]] : [[0.4, 'css window', 'pop', { pitch: 'E5' }], [0.8, 'js window', 'pop', { pitch: 'A5' }]], tags: ['HTML', 'CSS', 'JS', 'Git', 'Docs', 'AI'] },
+    hook: { style: 'cover', lines: ['WHERE SHOULD', 'A BEGINNER', 'DEV START?'], accent: 'START?', ar: 'من أين يبدأ المبرمج المبتدئ؟', en: `THE ${n} STEPS, IN THE RIGHT ORDER.`, art: D.hookArt, hits: long ? [[1.2, 'css window', 'pop', { pitch: 'E5' }], [3.4, 'js window', 'pop', { pitch: 'A5' }]] : [[0.4, 'css window', 'pop', { pitch: 'E5' }], [0.8, 'js window', 'pop', { pitch: 'A5' }]], tags: ['HTML', 'CSS', 'JS', 'Git', 'Docs', 'AI'] },
     items, parts: long ? parts : undefined,
     label: (i) => `STEP 0${items[i].part + 1 || i + 1} / 0${n}`,
     recap: { title: ['ONE STEP', 'AT A TIME.'], ar: 'خطوة بعد خطوة.', en: 'GOAL · HTML · CSS · JS · GIT · PROJECTS · DOCS · AI' + (long ? ' · FRAMEWORK' : ''), vig: D.recapVig, len: long ? 16 : 14 },
-    cover: { lines: ['WHERE SHOULD', 'A BEGINNER DEV', 'START?'], ar: 'من أين يبدأ المطوّر المبتدئ؟', art: (ctx, x, y, w, h) => { const s = Math.min(w / 920, h / 760); ctx.save(); ctx.translate(x + (w - 920 * s) / 2, y + 10); ctx.scale(s, s); ctx.translate(-80, -300); D.rail(ctx, 3); D.browser(ctx, 80, 380, 920, 560, 'my-first-page', (bx, by, bw, bh) => D.page(ctx, bx, by, bw, bh, { styled: 1, count: 2 })); ctx.restore(); } },
+    cover: { lines: ['WHERE SHOULD', 'A BEGINNER DEV', 'START?'], ar: 'من أين يبدأ المبرمج المبتدئ؟', art: (ctx, x, y, w, h) => { const s = Math.min(w / 920, h / 760); ctx.save(); ctx.translate(x + (w - 920 * s) / 2, y + 10); ctx.scale(s, s); ctx.translate(-80, -300); D.rail(ctx, 3); D.browser(ctx, 80, 380, 920, 560, 'my-first-page', (bx, by, bw, bh) => D.page(ctx, bx, by, bw, bh, { styled: 1, count: 2 })); ctx.restore(); } },
   };
 }

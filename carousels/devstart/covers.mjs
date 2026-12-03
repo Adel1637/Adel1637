@@ -28,12 +28,12 @@ const ed = (k, file, n, l, t, w, rot, z) => `<div class="ed" style="left:${l}px;
 const vertical = `<div class="s" id="c" style="width:1080px;height:1920px">
  <div class="mono" style="position:absolute;top:270px;left:80px">LEARN UI/UX</div><div class="mono" style="position:absolute;top:270px;right:80px">AG STUDIO</div>
  <div class="h" style="position:absolute;top:380px;left:76px;font-size:128px">WHERE SHOULD<br>A BEGINNER<br>DEV <span style="color:#0D99FF">START?</span></div>
- <div class="ar" style="position:absolute;top:780px;right:80px;font-size:60px">من أين يبدأ المطوّر المبتدئ؟</div>
+ <div class="ar" style="position:absolute;top:780px;right:80px;font-size:60px">من أين يبدأ المبرمج المبتدئ؟</div>
  ${ed('html', 'index.html', 1, 90, 930, 740, -6, 1)}${ed('css', 'style.css', 2, 250, 1090, 700, 4, 2)}${ed('js', 'app.js', 3, 120, 1280, 820, -2, 3)}
 </div>`;
 const thumb = `<div class="s" id="c" style="width:1280px;height:720px">
  <div class="h" style="position:absolute;top:130px;left:70px;font-size:80px;z-index:5">WHERE SHOULD<br>A BEGINNER<br>DEV <span style="color:#0D99FF">START?</span></div>
- <div class="ar" style="position:absolute;top:420px;left:70px;width:620px;text-align:right;font-size:44px;z-index:5">من أين يبدأ المطوّر المبتدئ؟</div>
+ <div class="ar" style="position:absolute;top:420px;left:70px;width:620px;text-align:right;font-size:44px;z-index:5">من أين يبدأ المبرمج المبتدئ؟</div>
  <div class="mono" style="position:absolute;top:520px;left:70px;font-size:26px;color:#A8A8A8;z-index:5">9 STEPS · IN THE RIGHT ORDER</div>
  ${ed('html', 'index.html', 1, 790, 80, 470, -6, 1)}${ed('css', 'style.css', 2, 880, 250, 420, 5, 2)}${ed('js', 'app.js', 3, 810, 420, 500, -2, 3)}
 </div>`;
