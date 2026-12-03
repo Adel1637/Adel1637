@@ -15,18 +15,41 @@ export function makeButton(M, K) {
   const tag = (ctx, s, x, y, col, p = 1, size = 22, align = 'center') => { if (p <= 0) return; ctx.save(); ctx.globalAlpha *= Math.min(1, p); ctx.font = `600 ${size}px ${F.title}`; const w = ctx.measureText(s).width + size * 1.2, h = size * 1.7, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; rr(ctx, x0, y - h / 2, w, h, h / 2, col); T(ctx, s, x0 + w / 2, y + size * 0.36, size, 600, '#FFFFFF', 'center'); ctx.restore(); };
   const stage = (ctx) => rr(ctx, 80, 330, 920, 790, 22, SURF, LINE, 1.5);
   // the button itself, centered at (cx, cy)
+  // a production-grade button: subtle top-light gradient, 1px inner highlight, soft colored shadow, radius ~ 22% of the height
+  const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
   function button(ctx, cx, cy, o = {}) {
     const label = o.label ?? 'Save changes', size = o.size ?? 30, padX = o.padX ?? 48, h = o.h ?? 96, bg = o.bg ?? PRI, fg = o.fg ?? '#FFFFFF';
-    ctx.font = `600 ${size}px ${F.title}`; const tw = ctx.measureText(label).width, iw = o.icon ? size + 14 : 0, w = o.w ?? tw + iw + padX * 2;
+    ctx.font = `600 ${size}px ${F.title}`; const tw = ctx.measureText(label).width, iw = o.icon ? size + 12 : 0, w = o.w ?? tw + iw + padX * 2, r = o.r ?? Math.round(h * 0.22);
     ctx.save(); ctx.translate(cx, cy); const s = o.scale ?? 1; ctx.scale(s, s); ctx.globalAlpha *= o.alpha ?? 1;
-    if (o.ring) { ctx.strokeStyle = `rgba(147,197,253,${o.ring})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-w / 2 - 9, -h / 2 - 9, w + 18, h + 18, 22); ctx.stroke(); }
-    rr(ctx, -w / 2, -h / 2, w, h, 16, o.outline ? null : bg, o.outline ? bg : null, 3);
-    if (o.spinner) { const a = o.spinner * TAU; ctx.strokeStyle = fg; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(-tw / 2 - 6, 0, 14, a, a + 4.2); ctx.stroke(); T(ctx, label, 18, size * 0.36, size, 600, fg, 'center'); }
+    if (o.ring) { ctx.strokeStyle = `rgba(147,197,253,${o.ring})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-w / 2 - 8, -h / 2 - 8, w + 16, h + 16, r + 8); ctx.stroke(); }
+    if (o.outline) { rr(ctx, -w / 2, -h / 2, w, h, r, 'rgba(255,255,255,0.03)', hexA(bg, 0.9), 2.5); }
+    else if (o.ghost) { /* text button: no fill, no border */ }
+    else {
+      const solid = fg === '#FFFFFF' && !o.flat;
+      if (solid) { ctx.save(); ctx.shadowColor = hexA(bg, 0.38); ctx.shadowBlur = h * 0.38; ctx.shadowOffsetY = h * 0.12; rr(ctx, -w / 2, -h / 2, w, h, r, bg); ctx.restore(); }
+      const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, mix(bg, '#FFFFFF', solid ? 0.1 : 0.04)); g.addColorStop(1, bg);
+      rr(ctx, -w / 2, -h / 2, w, h, r, g);
+      ctx.save(); ctx.beginPath(); ctx.roundRect(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, r - 1); ctx.strokeStyle = solid ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+    }
+    if (o.spinner) { const a = o.spinner * TAU; ctx.strokeStyle = hexA(fg === '#FFFFFF' ? '#FFFFFF' : fg, 0.3); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(-tw / 2 - 8, 0, size * 0.42, 0, TAU); ctx.stroke(); ctx.strokeStyle = fg; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(-tw / 2 - 8, 0, size * 0.42, a, a + 1.8); ctx.stroke(); T(ctx, label, 16, size * 0.36, size, 600, fg, 'center'); }
     else if (o.icon) { o.icon(ctx, -(tw + iw) / 2 + size / 2, 0, size, fg); T(ctx, label, -(tw + iw) / 2 + iw + tw / 2, size * 0.36, size, 600, fg, 'center'); }
     else T(ctx, label, 0, size * 0.36, size, 600, fg, 'center');
     ctx.restore(); return { w, h };
   }
-  const icoSave = (ctx, x, y, s, c) => { ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.lineJoin = 'round'; const k = s * 0.45; ctx.beginPath(); ctx.moveTo(x - k, y - k); ctx.lineTo(x + k * 0.6, y - k); ctx.lineTo(x + k, y - k * 0.6); ctx.lineTo(x + k, y + k); ctx.lineTo(x - k, y + k); ctx.closePath(); ctx.stroke(); ctx.strokeRect(x - k * 0.5, y + k * 0.2, k, k * 0.8); ctx.restore(); };
+  // clean stroke icon (24-grid, round caps), drawn at the label size
+  const icoCheck = (ctx, x, y, s, c) => { const k = s / 24; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.strokeStyle = c; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-7, 0.5); ctx.lineTo(-2, 5.5); ctx.lineTo(8, -5); ctx.stroke(); ctx.restore(); };
+  const icoSave = icoCheck;
+  // realistic context: the footer of an "Edit profile" form
+  function profileCard(ctx, cx, cy, sc, st = {}) {
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-410, -230);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; rr(ctx, 0, 0, 820, 460, 28, '#232428'); ctx.restore(); rr(ctx, 0, 0, 820, 460, 28, null, '#3A3B42', 1.5);
+    T(ctx, 'Edit profile', 44, 70, 34, 700, '#FFFFFF'); T(ctx, 'Changes are visible to your team.', 44, 108, 21, 500, DIM);
+    T(ctx, 'Display name', 44, 170, 18, 600, DIM); rr(ctx, 44, 186, 732, 66, 14, '#1B1C20', '#3A3B42', 1.5); T(ctx, 'Sara Mansour', 66, 228, 23, 500, '#EDEDF0'); ctx.fillStyle = '#93C5FD'; ctx.fillRect(66 + 152, 204, 2, 30);
+    ctx.fillStyle = '#3A3B42'; ctx.fillRect(0, 300, 820, 1.5);
+    button(ctx, 470, 380, { label: 'Cancel', ghost: true, fg: '#C9CAD1', size: 25, h: 76, padX: 28 });
+    const b = button(ctx, 655, 380, st.saving ? { label: 'Saving…', size: 25, h: 76, w: 236, spinner: st.saving } : st.saved ? { label: 'Saved', size: 25, h: 76, w: 236, bg: GRN, icon: icoCheck } : { label: 'Save changes', size: 25, h: 76, padX: 30, icon: icoCheck, ring: st.ring || 0 });
+    ctx.restore(); return { x: cx + (655 - 410) * sc, y: cy + (380 - 230) * sc, w: b.w * sc, h: b.h * sc };
+  }
   const finger = (ctx, x, y, r, p) => { if (p <= 0) return; ctx.save(); ctx.globalAlpha *= p; ctx.fillStyle = 'rgba(253,230,138,0.22)'; ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); };
   const V = {};
   // 1 label
@@ -57,19 +80,19 @@ export function makeButton(M, K) {
   V.hierarchyMistake = { draw(ctx, v) { stage(ctx); ['Buy now', 'Add to cart', 'Save for later'].forEach((l, i) => { const p = sp(v, 0.4 + i * 0.4); if (p <= 0) return; ctx.save(); ctx.globalAlpha = p; button(ctx, 540, 470 + i * 130, { label: l, w: 520, size: 26, h: 88, bg: [PRI, RED, GRN][i] }); ctx.restore(); }); tag(ctx, '3 primaries = no primary', 540, 900, RED, ez(v, 2, 2.6), 24); T(ctx, 'Keep one filled button. Outline or text for the rest.', 540, 1000, 26, 600, '#FFFFFF', 'center'); }, hits: [[0.4, 'b', 'pop', { pitch: 'D5' }], [0.8, 'b', 'pop', { pitch: 'E5' }], [1.2, 'b', 'pop', { pitch: 'F#5' }], [2, 'bad', 'thud', { pitch: 'C3' }]] };
   // hook art + recap + cover
   function hookArt(ctx, v, t, long) {
-    const cx = long ? 1400 : 540, cy = long ? 560 : 1180, s = long ? 1.45 : 1.75, a = Math.min(1, spr(v, 0, { stiffness: 220, damping: 16 }) + 0.6);
-    ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-540, -640);
-    const st = long ? (v < 3.6 ? 0 : v < 5.6 ? 1 : 2) : 0;
-    const chk = (c, x, y, sz, f) => { c.save(); c.strokeStyle = f; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 10, y); c.lineTo(x - 2, y + 8); c.lineTo(x + 12, y - 8); c.stroke(); c.restore(); };
-    ctx.save(); ctx.globalAlpha = a; const b = button(ctx, 540, 640, st === 0 ? { label: 'Save changes', icon: icoSave } : st === 1 ? { label: 'Saving…', w: 340, spinner: (v - 3.6) * 1.4 } : { label: 'Saved', w: 340, bg: GRN, icon: chk }); ctx.restore();
-    ctx.save(); ctx.setLineDash([8, 8]); ctx.strokeStyle = '#93C5FD'; ctx.lineWidth = 2; ctx.strokeRect(540 - b.w / 2, 592, b.w, 96); ctx.restore();
-    T(ctx, '48', 540 + b.w / 2 + 40, 652, 24, 600, '#93C5FD', 'left', F.mono);
-    [['4.5:1', -200, -120, 0.3], ['Hover', 190, -120, 0.6], ['Loading…', -190, 120, 0.9], ['Verb + object', 180, 120, 1.2]].forEach(([l, dx, dy, at]) => tag(ctx, l, 540 + dx, 640 + dy + Math.sin(t * 1.6 + dx) * 6, '#2E2F35', Math.min(1, spr(v, at)), 22));
-    cursor(ctx, 540 + b.w / 2 - 40 + Math.sin(t * 2) * 6, 660 + Math.cos(t * 2) * 4);
-    ctx.restore();
+    const cx = long ? 1400 : 540, cy = long ? 560 : 1180, sc = long ? 0.95 : 1.1;
+    const st = long ? (v < 3.6 ? {} : v < 5.6 ? { saving: (v - 3.6) * 1.4 } : { saved: true }) : {};
+    const p = Math.min(1, spr(v, 0, { stiffness: 220, damping: 16 }) + 0.7);
+    ctx.save(); ctx.globalAlpha = p; const b = profileCard(ctx, cx, cy, sc, st); ctx.restore();
+    // annotations, like a design spec
+    const note = (s, x, y, at) => { const q = Math.min(1, spr(v, at)); if (q <= 0) return; ctx.save(); ctx.globalAlpha = q; ctx.font = `600 ${long ? 20 : 22}px ${F.mono}`; const w = ctx.measureText(s).width + 24; rr(ctx, x - w / 2, y - 20, w, 40, 8, '#0D2A44', '#0D99FF', 1.5); T(ctx, s, x, y + 7, long ? 20 : 22, 600, '#BFE3FF', 'center', F.mono); ctx.restore(); };
+    ctx.save(); ctx.strokeStyle = '#0D99FF'; ctx.lineWidth = 2; const mx = b.x + b.w / 2 + 26; ctx.beginPath(); ctx.moveTo(mx, b.y - b.h / 2); ctx.lineTo(mx, b.y + b.h / 2); ctx.moveTo(mx - 8, b.y - b.h / 2); ctx.lineTo(mx + 8, b.y - b.h / 2); ctx.moveTo(mx - 8, b.y + b.h / 2); ctx.lineTo(mx + 8, b.y + b.h / 2); ctx.stroke(); ctx.restore();
+    if (long && v >= 4.6) { const q = Math.min(1, spr(v, 4.6, { stiffness: 260, damping: 16 })); ctx.save(); ctx.globalAlpha = Math.min(1, q); ctx.translate(0, (1 - q) * 60); rr(ctx, cx - 300, cy + 280, 600, 96, 20, '#2E2F35', '#3A3B42', 1.5); ctx.fillStyle = GRN; ctx.beginPath(); ctx.arc(cx - 240, cy + 328, 22, 0, TAU); ctx.fill(); icoCheck(ctx, cx - 240, cy + 328, 26, '#FFFFFF'); T(ctx, 'Profile updated', cx - 200, cy + 320, 28, 600, '#FFFFFF'); T(ctx, 'Your team can see the new name.', cx - 200, cy + 352, 20, 500, DIM); ctx.restore(); }
+    note('48', mx + 34, b.y, 0.2); note('4.5:1', b.x - 40, b.y - b.h / 2 - 50, 0.5); note('Verb + object', b.x, b.y + b.h / 2 + 54, 0.8);
+    cursor(ctx, b.x + b.w * 0.3 + Math.sin(t * 2) * 5, b.y + b.h * 0.28 + Math.cos(t * 2) * 3);
   }
-  const recapVig = { draw(ctx, v) { stage(ctx); const p = ez(v, 0.4, 1.4, E.outCubic); ctx.save(); ctx.globalAlpha = p; button(ctx, 540, 640, { label: 'Save changes', icon: icoSave, ring: 0.8 + 0.2 * Math.sin(v * 3) }); ctx.restore(); ['Label', '44 pt', '8-pt grid', '4.5:1', 'States', 'Loading', 'Icon + text', '1 primary'].forEach((l, i) => tag(ctx, l, 200 + (i % 4) * 226, 860 + Math.floor(i / 4) * 90, '#2E2F35', ez(v, 0.8 + i * 0.15, 1.2 + i * 0.15), 20)); }, hits: [[0.4, 'button', 'pop', { pitch: 'A5' }], [1.6, 'list', 'tick']] };
-  return { V, recapVig, hookArt, button, icoSave };
+  const recapVig = { draw(ctx, v) { const p = ez(v, 0.4, 1.4, E.outCubic); ctx.save(); ctx.globalAlpha = p; profileCard(ctx, 540, 620, 1.05, { ring: 0.6 + 0.4 * Math.sin(v * 3) }); ctx.restore(); ['Label', '44 pt', '8-pt grid', '4.5:1', 'States', 'Loading', 'Icon + text', '1 primary'].forEach((l, i) => tag(ctx, l, 200 + (i % 4) * 226, 860 + Math.floor(i / 4) * 90, '#2E2F35', ez(v, 0.8 + i * 0.15, 1.2 + i * 0.15), 20)); }, hits: [[0.4, 'button', 'pop', { pitch: 'A5' }], [1.6, 'list', 'tick']] };
+  return { V, recapVig, hookArt, button, icoSave, profileCard };
 }
 
 export function buttonTopic(K, B, long) {
@@ -91,10 +114,10 @@ export function buttonTopic(K, B, long) {
   return {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'],
     span: long ? 28 : 13, hookLen: long ? 8 : 6,
-    hook: { style: 'cover', lines: ['HOW TO DESIGN', 'A BUTTON?'], accent: 'BUTTON?', ar: 'كيف تصمّم زرًّا بالطريقة الصحيحة؟', en: '8 STEPS, THE RIGHT WAY.', art: B.hookArt, hits: [[0.3, 'tag', 'tick'], [0.6, 'tag', 'tick'], [0.9, 'tag', 'tick'], [1.2, 'tag', 'pop', { pitch: 'A5' }], ...(long ? [[3.6, 'press', 'click'], [5.6, 'saved', 'bell', { pitch: 'F#6' }]] : [])], tags: [] },
+    hook: { style: 'cover', lines: ['HOW TO DESIGN', 'A BUTTON?'], accent: 'BUTTON?', ar: 'كيف تصمّم زرًّا بالطريقة الصحيحة؟', en: '8 STEPS, THE RIGHT WAY.', art: B.hookArt, hits: [[0.3, 'tag', 'tick'], [0.6, 'tag', 'tick'], [0.9, 'tag', 'tick'], [1.2, 'tag', 'pop', { pitch: 'A5' }], ...(long ? [[3.6, 'press', 'click'], [4.6, 'toast', 'pop', { pitch: 'E5' }], [5.6, 'saved', 'bell', { pitch: 'F#6' }]] : [])], tags: [] },
     items, parts: long ? PN.map(([en, ar], i) => ({ en, ar, count: `STEP ${i + 1} / 8` })) : undefined,
     label: (i) => `STEP 0${(long ? items[i].part : i) + 1} / 08`,
     recap: { title: ['A GOOD BUTTON', 'IS CLEAR.'], ar: 'الزر الجيد زرّ واضح.', en: 'LABEL · SIZE · PADDING · CONTRAST · STATES · LOADING · ICON · PRIMARY', vig: B.recapVig, len: long ? 16 : 12 },
-    cover: { lines: ['HOW TO', 'DESIGN A', 'BUTTON?'], ar: 'كيف تصمّم زرًّا؟', art: (ctx, x, y, w, h) => { const s = Math.min(w / 920, h / 700); ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-540, -640); B.button(ctx, 540, 640, { label: 'Save changes', icon: B.icoSave }); ctx.restore(); } },
+    cover: { lines: ['HOW TO', 'DESIGN A', 'BUTTON?'], ar: 'كيف تصمّم زرًّا؟', art: (ctx, x, y, w, h) => { B.profileCard(ctx, x + w / 2, y + h / 2, Math.min(w / 860, h / 500)); } },
   };
 }

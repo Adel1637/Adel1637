@@ -29,12 +29,8 @@ const css = `
 .chip{position:absolute;background:#2E2F35;color:#fff;font:600 34px Plex;padding:14px 28px;border-radius:40px}
 `;
 const swipe = '<div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div>';
-let html = `<div class="s" id="s1"><div class="top"><span>LEARN UI/UX</span><span>AG STUDIO</span></div>
-<div class="h" style="position:absolute;top:400px;left:76px;font-size:112px">HOW TO DESIGN<br>A <span style="color:#0D99FF">BUTTON?</span></div>
-<div class="ar" style="position:absolute;top:660px;right:80px;font-size:56px">كيف تصمّم زرًّا بالطريقة الصحيحة؟</div>
-<div style="position:absolute;top:1000px;left:0;right:0;text-align:center"><span class="btn" style="outline:3px dashed #93C5FD;outline-offset:10px">▣ Save changes</span></div>
-<span class="chip" style="top:900px;left:110px">4.5:1</span><span class="chip" style="top:900px;right:110px">Hover</span><span class="chip" style="top:1250px;left:110px">Loading…</span><span class="chip" style="top:1250px;right:110px">Verb + object</span>
-<div style="position:absolute;top:1490px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">8 STEPS →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
+let html = `<div class="s" id="s1"><img src="hook-short.png" style="position:absolute;inset:0;width:1080px;height:1920px">
+<div style="position:absolute;top:1570px;left:0;right:0;height:90px;background:#161616"></div><div style="position:absolute;top:1590px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">8 STEPS →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
 steps.forEach((it, i) => {
   const m = mistakes[i];
   html += `<div class="s" id="s${i + 2}"><div class="top"><span>STEP 0${i + 1} / 08</span><span>AG STUDIO</span></div>
