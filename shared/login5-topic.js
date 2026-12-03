@@ -19,28 +19,48 @@ export function makeLogin5(M, K) {
   };
 
   // ---------- one sign-in form, 380 wide, drawn around cx, from y0 ----------
-  // o: { labels, email, pwd, show, toggle, focus: 'email'|'pwd', caret, error, keepEmail, forgot, passkey, autofill, t }
+  // o: { labels, email, pwd (raw), show, toggle, focus: 'email'|'pwd', caret, error, errorText, errAll, paste, autofilled,
+  //      pop: { rows: [[kind, title, sub]], hi, p }, choice, forgot, forgotHi, tap: { at: 'show'|'btn'|'pop', p }, press }
+  const key = (c, x, y, s, col) => { c.save(); c.strokeStyle = col; c.lineWidth = 2.6 * s; c.beginPath(); c.arc(x - 6 * s, y, 7 * s, 0, TAU); c.stroke(); c.beginPath(); c.moveTo(x + 1 * s, y); c.lineTo(x + 14 * s, y); c.moveTo(x + 10 * s, y); c.lineTo(x + 10 * s, y + 6 * s); c.moveTo(x + 14 * s, y); c.lineTo(x + 14 * s, y + 5 * s); c.stroke(); c.restore(); };
+  const ripple = (c, x, y, p, col = '#2563EB') => { if (p <= 0 || p >= 1) return; c.save(); c.globalAlpha = 0.35 * (1 - p); c.fillStyle = col; c.beginPath(); c.arc(x, y, 10 + p * 46, 0, TAU); c.fill(); c.restore(); };
   function form(c, cx, y0, P, o = {}) {
     const x = cx - 190, w = 380, lab = o.labels !== false;
-    T(c, 'Sign in', x, y0 + 40, 40, 700, P.text); T(c, 'Welcome back.', x, y0 + 80, 21, 500, P.dim);
-    const field = (key, label, y, value, ph, extra) => {
+    T(c, 'Sign in', x, y0 + 40, 40, 700, P.text); T(c, o.choice ? 'How do you want to sign in?' : 'Welcome back.', x, y0 + 80, 21, 500, P.dim);
+    if (o.choice) {
+      [['Use a password', 0], ['Use a passkey', 1]].forEach(([s, i]) => { const y = y0 + 140 + i * 84; rr(c, x, y, w, 66, 12, P.field, P.line, 1.5); T(c, s, x + 24, y + 41, 21, 600, P.text); T(c, '›', x + w - 24, y + 42, 28, 600, P.dim, 'right'); });
+      T(c, 'Not sure? Learn more', cx, y0 + 340, 18, 600, P.link, 'center');
+      return y0 + 340;
+    }
+    const fieldY = { email: y0 + 150, pwd: y0 + 270 };
+    const field = (k, label, y, value, ph, extra) => {
       if (lab) T(c, label, x, y - 14, 19, 600, P.text);
-      const foc = o.focus === key, bad = o.error && key === 'pwd';
-      rr(c, x, y, w, 62, 12, P.field, bad ? RED : foc ? P.focus : P.line, foc || bad ? 2.5 : 1.5);
+      const foc = o.focus === k, bad = (o.error && k === 'pwd') || o.errAll || (o.paste && k === 'pwd');
+      rr(c, x, y, w, 62, 12, o.autofilled ? '#E8F0FE' : P.field, bad ? RED : foc ? P.focus : P.line, foc || bad ? 2.5 : 1.5);
       if (foc && !bad) { c.save(); c.globalAlpha = 0.18; rr(c, x - 4, y - 4, w + 8, 70, 15, 'rgba(0,0,0,0)', P.focus, 4); c.restore(); }
-      if (value) T(c, value, x + 18, y + 39, key === 'pwd' && !o.show ? 26 : 21, 500, P.text); else if (!lab || o.phAlways) T(c, ph, x + 18, y + 39, 21, 500, P.ph);
-      if (foc && o.caret !== undefined && o.caret) { c.font = `500 ${key === 'pwd' && !o.show ? 26 : 21}px ${F.title}`; const cw = value ? c.measureText(value).width : 0; rr(c, x + 20 + cw, y + 18, 2.5, 28, 1, P.focus); }
+      const dots = k === 'pwd' && !o.show, shown = value ? (dots ? '•'.repeat(value.length) : value) : '';
+      if (shown) T(c, shown, x + 18, y + 39, dots ? 26 : 21, 500, P.text); else if (!lab || o.phAlways) T(c, ph, x + 18, y + 39, 21, 500, P.ph);
+      if (foc && o.caret) { c.font = `500 ${dots ? 26 : 21}px ${F.title}`; const cw = shown ? c.measureText(shown).width : 0; rr(c, x + 20 + cw, y + 18, 2.5, 28, 1, P.focus); }
       if (extra) extra(y);
     };
-    field('email', 'Email', y0 + 150, o.email, 'Email');
-    field('pwd', 'Password', y0 + 270, o.pwd, 'Password', (y) => { if (o.toggle) T(c, o.show ? 'Hide' : 'Show', x + w - 18, y + 39, 19, 600, P.link, 'right'); });
+    field('email', 'Email', fieldY.email, o.email, 'Email');
+    field('pwd', 'Password', fieldY.pwd, o.pwd, 'Password', (y) => { if (o.toggle) { T(c, o.show ? 'Hide' : 'Show', x + w - 18, y + 39, 19, 600, P.link, 'right'); if (o.tap && o.tap.at === 'show') ripple(c, x + w - 40, y + 32, o.tap.p); } });
     let y = y0 + 352;
-    if (o.error) { rr(c, x, y - 6, w, 44, 10, P.errBg); T(c, 'Incorrect email or password.', x + 14, y + 23, 18, 600, P.err); y += 52; }
-    if (o.forgot !== false) { T(c, 'Forgot password?', x + w, y + 20, 18, 600, P.link, 'right'); }
+    if (o.error || o.errAll || o.paste) { const msg = o.paste ? 'Pasting is not allowed.' : o.errorText || 'Incorrect email or password.'; rr(c, x, y - 6, w, 44, 10, P.errBg); T(c, msg, x + 14, y + 23, 18, 600, P.err); y += 52; }
+    if (o.forgot !== false) { if (o.forgotHi) { c.save(); c.globalAlpha = o.forgotHi; rr(c, x + w - 164, y - 4, 172, 34, 8, '#DBEAFE'); c.restore(); } T(c, 'Forgot password?', x + w, y + 20, 18, 600, P.link, 'right'); if (o.forgotHi) rr(c, x + w - 158, y + 25, 158, 2, 1, P.link); }
     y += 46;
-    rr(c, x, y, w, 64, 12, P.btn); T(c, 'Sign in', cx, y + 40, 22, 600, '#FFFFFF', 'center');
+    c.save(); if (o.press) c.globalAlpha = 1 - 0.25 * o.press; rr(c, x, y, w, 64, 12, P.btn); c.restore(); T(c, 'Sign in', cx, y + 40, 22, 600, '#FFFFFF', 'center');
+    if (o.tap && o.tap.at === 'btn') ripple(c, cx, y + 32, o.tap.p, '#FFFFFF');
     c.font = `500 18px ${F.title}`; const a = 'New here? ', bw = c.measureText(a).width; c.font = `600 18px ${F.title}`; const cw2 = c.measureText('Create an account').width, sx0 = cx - (bw + cw2) / 2;
     T(c, a, sx0, y + 112, 18, 500, P.dim); T(c, 'Create an account', sx0 + bw, y + 112, 18, 600, P.link);
+    // autofill / passkey suggestion under the email field (drawn last, on top)
+    if (o.pop && o.pop.p > 0) {
+      const R = o.pop.rows, py = fieldY.email + 68, rh = 64, ph = R.length * rh + 12, k = Math.min(1, o.pop.p);
+      c.save(); c.globalAlpha *= k; c.translate(0, (1 - k) * -10);
+      c.save(); c.shadowColor = 'rgba(15,23,42,0.22)'; c.shadowBlur = 24; c.shadowOffsetY = 8; rr(c, x, py, w, ph, 12, '#FFFFFF', '#E2E4E9', 1.5); c.restore();
+      R.forEach(([kind, t1, t2], i) => { const ry = py + 6 + i * rh; if (o.pop.hi === i) rr(c, x + 6, ry, w - 12, rh, 8, '#EFF4FF'); rr(c, x + 18, ry + 14, 36, 36, 18, kind === 'passkey' ? '#DBEAFE' : '#F3F4F6'); if (kind === 'passkey' || kind === 'pwd') key(c, x + 37, ry + 32, 0.8, '#1D4ED8'); else { c.fillStyle = '#6B7280'; c.beginPath(); c.arc(x + 36, ry + 27, 6, 0, TAU); c.fill(); c.beginPath(); c.arc(x + 36, ry + 44, 10, Math.PI, 0); c.fill(); } T(c, t1, x + 68, ry + 28, 19, 600, P.text); T(c, t2, x + 68, ry + 52, 16, 500, P.dim); });
+      if (o.tap && o.tap.at === 'pop') ripple(c, x + 120, py + 38, o.tap.p);
+      c.restore();
+    }
     return y + 112;
   }
   // web + mobile, light, inside the 920×790 stage: a browser window (two columns: form | blue panel) and a phone in front
@@ -79,8 +99,49 @@ export function makeLogin5(M, K) {
   const blink = (v) => Math.floor(v * 2.2) % 2 === 0;
 
   const V = {};
+  const E1 = 'sam@example.com', PW = 'blue-harbor-27';
+  const tapP = (v, at) => Math.max(0, Math.min(1, (v - at) / 0.9));
   // 1 LABELS — the label stays above the field while you type
-  V.labels = { draw(ctx, v) { webMobile(ctx, v, (v) => ({ email: typed('sam@example.com', v, 1.2, 2.6), focus: 'email', caret: blink(v), toggle: true }), 'The label stays visible while you type'); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], [1.2, 'type', 'type'], [2.0, 'type', 'type'], [3.2, 'tag', 'tick']] };
+  V.labels = { draw(ctx, v) { webMobile(ctx, v, (v) => ({ email: typed(E1, v, 1.2, 2.6), focus: 'email', caret: blink(v), toggle: true }), 'The label stays visible while you type'); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], [1.2, 'type', 'type'], [2.0, 'type', 'type'], [3.2, 'tag', 'tick']] };
+  // 2 SHOW — type blind, then tap Show
+  V.show = { draw(ctx, v) { webMobile(ctx, v, (v) => ({ email: E1, pwd: typed(PW, v, 0.8, 2.0), focus: 'pwd', caret: blink(v), toggle: true, show: v > 2.7, tap: { at: 'show', p: tapP(v, 2.6) } }), 'Tap “Show” to check what you typed'); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], [0.8, 'type', 'type'], [1.5, 'type', 'type'], [2.6, 'tap', 'click'], [3.2, 'tag', 'tick']] };
+  // 3 AUTOFILL — the password manager fills both fields
+  V.autofill = { draw(ctx, v) { webMobile(ctx, v, (v) => { const filled = v > 2.5; return { email: filled ? E1 : '', pwd: filled ? PW : '', autofilled: filled, focus: filled ? null : 'email', caret: !filled && blink(v), toggle: true, pop: { rows: [['user', E1, 'Saved password · ••••••••']], hi: v > 1.8 ? 0 : -1, p: filled ? 0 : sp(v, 1.0) }, tap: { at: 'pop', p: tapP(v, 1.9) } }; }, 'One tap: the saved password fills the form'); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], [1.0, 'menu', 'pop', { pitch: 'E5' }], [1.9, 'tap', 'click'], [2.5, 'fill', 'bell', { pitch: 'A5' }], [3.2, 'tag', 'tick']] };
+  // 4 PASSKEY — offered by autofill in the same form; the password field stays
+  V.passkey = { draw(ctx, v) { webMobile(ctx, v, (v) => ({ email: '', focus: 'email', caret: blink(v), toggle: true, pop: { rows: [['passkey', E1, 'Passkey · this device']], hi: v > 2.0 ? 0 : -1, p: sp(v, 1.0) } }), 'The password field stays as a backup'); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], [1.0, 'menu', 'pop', { pitch: 'E5' }], [2.0, 'hover', 'tick'], [3.2, 'tag', 'tick']] };
+  // 5 ERROR — keep the email, say what went wrong, Forgot password close by
+  V.error = { draw(ctx, v) { webMobile(ctx, v, (v) => ({ email: E1, pwd: PW.slice(0, 11), toggle: true, press: ez(v, 1.0, 1.3) * (1 - ez(v, 1.3, 1.6)), tap: { at: 'btn', p: tapP(v, 1.0) }, error: v > 1.6, forgotHi: ez(v, 2.6, 3.0) }), 'The email stays. The fix is one tap away'); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], [1.0, 'tap', 'click'], [1.6, 'error', 'thud', { pitch: 'D3' }], [2.6, 'link', 'pop', { pitch: 'A5' }], [3.2, 'tag', 'tick']] };
+
+  // ---------- mistakes (long): bad state, then the fix ----------
+  const verdict = (ctx, bad, good, v, a = 2.6) => { const k = ez(v, a, a + 0.6); ctx.font = `600 22px ${F.title}`; const s = k < 0.5 ? bad : good, w = ctx.measureText(s).width + 44; rr(ctx, 375 - w / 2, 1028, w, 48, 24, 'rgba(15,17,21,0.94)'); T(ctx, s, 375, 1060, 22, 600, k < 0.5 ? '#FCA5A5' : '#86EFAC', 'center'); };
+  const mistake = (badO, goodO, badT, goodT, hits = []) => ({ draw(ctx, v) { const k = ez(v, 2.6, 3.2) > 0.5; webMobile(ctx, v, (v, m) => (k ? goodO(v, m) : badO(v, m))); ok(ctx, 620, 369, k, sp(v, k ? 3.4 : 1.4), 20); verdict(ctx, badT, goodT, v); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], ...hits, [1.4, 'bad', 'thud', { pitch: 'C3' }], [2.6, 'fix', 'whoosh', { len: 0.5 }], [3.4, 'ok', 'pop', { pitch: 'A5' }]] });
+  V.labelsMistake = mistake((v) => ({ labels: false, email: typed(E1, v, 0.6, 1.6), focus: 'email', caret: blink(v), toggle: true }), () => ({ email: E1, toggle: true }), 'The placeholder is gone: which field was it?', 'The label stays above the field.', [[0.6, 'type', 'type']]);
+  V.showMistake = mistake((v) => ({ email: E1, pwd: typed(PW.slice(0, 13) + 'x', v, 0.5, 1.4), focus: 'pwd', caret: blink(v) }), () => ({ email: E1, pwd: PW, toggle: true, show: true }), 'Typing blind: one typo, and it fails.', '“Show” lets people check before they send.', [[0.5, 'type', 'type']]);
+  V.autofillMistake = mistake(() => ({ email: E1, focus: 'pwd', toggle: true, paste: true }), () => ({ email: E1, pwd: PW, autofilled: true, toggle: true }), 'Paste blocked: password managers break.', 'Autofill and paste work.');
+  V.passkeyMistake = mistake(() => ({ choice: true }), (v) => ({ email: '', focus: 'email', caret: blink(v), toggle: true, pop: { rows: [['passkey', E1, 'Passkey · this device']], hi: 0, p: 1 } }), 'A choice screen before you can sign in.', 'One form: passkey offered, password still there.');
+  V.errorMistake = mistake(() => ({ email: '', pwd: '', toggle: true, errAll: true, errorText: 'Invalid input.', forgot: false }), () => ({ email: E1, pwd: PW.slice(0, 11), toggle: true, error: true, forgotHi: 1 }), '“Invalid input.” and every field cleared.', 'Clear message, email kept, reset link close.');
+
+  // ---------- key HTML (long) ----------
+  const CODE = {
+    labels: ['<label for="email">Email</label>', '<input id="email" type="email">', '', '<label for="password">Password</label>', '<input id="password" type="password">'],
+    show: ['<input id="password" type="password">', '<button type="button"', '  aria-pressed="false">Show</button>', '', '<!-- on tap: type="text" -->'],
+    autofill: ['<input type="email"', '  autocomplete="username">', '<input type="password"', '  autocomplete="current-password">', '', '<!-- never block paste -->'],
+    passkey: ['<input type="email"', '  autocomplete="username webauthn">', '', '<script>', 'navigator.credentials.get({', '  mediation: "conditional",', '  publicKey: options });', '</script>'],
+    error: ['<input type="password"', '  aria-invalid="true"', '  aria-describedby="pw-error">', '<p id="pw-error" role="alert">', '  Incorrect email or password.</p>', '<a href="/reset">Forgot password?</a>'],
+  };
+  const tok = (l) => { const out = []; const re = /(<!--.*?-->)|("[^"]*")|(<\/?[a-zA-Z]+|\/?>)|([a-zA-Z-]+=)/g; let i = 0, m; while ((m = re.exec(l))) { if (m.index > i) out.push([l.slice(i, m.index), '#EDEDF0']); out.push([m[0], m[1] ? '#7C7F88' : m[2] ? '#86EFAC' : m[3] ? '#93C5FD' : '#F9C97A']); i = m.index + m[0].length; } if (i < l.length) out.push([l.slice(i), '#EDEDF0']); return out; };
+  Object.keys(CODE).forEach((th) => {
+    V[th + 'Code'] = { draw(ctx, v) {
+      rr(ctx, 80, 330, 920, 790, 22, '#1F2024', LINE, 1.5);
+      const L = CODE[th], fs = Math.min(27, Math.floor(760 / (Math.max(...L.map((l) => l.length)) * 0.6)));
+      rr(ctx, 120, 380, 840, 690, 18, '#161616', LINE, 1.5);
+      ['#F87171', '#FBBF24', '#34D399'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(152 + i * 22, 414, 7, 0, TAU); ctx.fill(); });
+      T(ctx, th === 'passkey' ? 'sign-in.html' : 'sign-in.html', 540, 421, 18, 600, '#7C7F88', 'center', F.mono);
+      const y0 = 380 + (690 - L.length * fs * 1.9) / 2 + fs;
+      L.forEach((l, i) => { const p = ez(v, 0.3 + i * 0.22, 0.6 + i * 0.22); if (p <= 0 || !l) return; ctx.save(); ctx.globalAlpha = p; let x = 160; ctx.font = `600 ${fs}px ${F.mono}`; tok(l).forEach(([s2, col]) => { T(ctx, s2, x, y0 + i * fs * 1.9, fs, 600, col, 'left', F.mono); x += ctx.measureText(s2).width; }); ctx.restore(); });
+    }, hits: [[0.3, 'code', 'type'], [1.2, 'code', 'type'], [2.0, 'code', 'type']] };
+  });
+  const recapVig = { draw(ctx, v) { webMobile(ctx, v, (v) => ({ email: E1, pwd: PW, toggle: true, show: true, autofilled: true })); }, hits: [[0, 'form', 'riser', { len: 0.9 }]] };
 
   // ---------- hook art: a phone with the sign-in screen (no spoilers) ----------
   function glow(ctx, cx, cy, r, a = 1) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(59,130,246,${0.55 * a})`); g.addColorStop(0.55, `rgba(37,99,235,${0.22 * a})`); g.addColorStop(1, 'rgba(37,99,235,0)'); ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); }
@@ -102,7 +163,7 @@ export function makeLogin5(M, K) {
     form(ctx, 230, 150, P, { email: e, focus: 'email', caret: blink(v), toggle: true });
     ctx.restore();
   }
-  return { V, heroArt, form, PAL };
+  return { V, heroArt, form, PAL, recapVig };
 }
 
 export function login5Topic(K, Q, long) {
@@ -126,7 +187,7 @@ export function login5Topic(K, Q, long) {
     hook: { style: 'cover', lines: ['HOW TO DESIGN', 'A LOGIN PAGE?'], accent: 'LOGIN PAGE?', ar: 'كيف تصمّم صفحة تسجيل دخول بالطريقة الصحيحة؟', en: long ? 'THE RIGHT WAY, IN 5 STEPS.' : undefined, art: Q.heroArt, hits: [[0, 'phone', 'whoosh', { len: 0.5 }], [0.06, 'title', 'pop', { pitch: 'A5' }], [0.8, 'type', 'type'], [1.6, 'type', 'type']], tags: [] },
     items, parts: long ? PN.map(([en, ar], i) => ({ en, ar, count: `STEP ${i + 1} / 5` })) : undefined,
     label: (i) => `STEP 0${(long ? items[i].part : i) + 1} / 05`,
-    recap: { title: ['A LOGIN PAGE', 'THAT GETS OUT OF THE WAY.'], ar: 'صفحة دخول لا تعترض طريق المستخدم.', en: 'LABELS · SHOW · AUTOFILL · PASSKEYS · ERRORS', vig: V.labels, len: 16 },
+    recap: { title: ['A LOGIN PAGE', 'THAT GETS OUT OF THE WAY.'], ar: 'صفحة دخول لا تعترض طريق المستخدم.', en: 'LABELS · SHOW · AUTOFILL · PASSKEYS · ERRORS', vig: Q.recapVig, len: 16 },
     cover: { lines: ['HOW TO DESIGN', 'A LOGIN PAGE?'], ar: 'كيف تصمّم صفحة تسجيل دخول؟', art: () => {} },
   };
 }
