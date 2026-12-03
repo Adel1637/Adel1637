@@ -24,17 +24,22 @@ export function makeButtons5(M, K) {
     ctx.font = `${weight} ${size}px ${F.title}`;
     const w = o.w ?? ctx.measureText(label).width + (o.padX ?? 52) * 2, x = -w / 2, y = -h / 2;
     ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha *= o.alpha ?? 1; const s = o.scale ?? 1; ctx.scale(s, s);
-    let fg = '#FFFFFF';
+    let fg = '#FFFFFF', glassGlow = null;
     if (th === 'flat') {
       const bg = o.bg ?? '#2563EB'; rr(ctx, x, y, w, h, o.r ?? Math.round(h * 0.18), mix(bg, '#1E3A8A', pr * 0.6)); fg = o.fg ?? '#FFFFFF';
     } else if (th === 'glass') {
-      const r = h / 2;
-      if (o.backdrop) { ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip(); ctx.scale(1 / s, 1 / s); ctx.translate(-cx, -cy); ctx.filter = 'blur(16px)'; o.backdrop(ctx); ctx.filter = 'none'; ctx.restore(); }
-      if (o.light) { ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.rect(x - 200, y - 200, w + 400, h + 400); ctx.clip('evenodd'); ctx.shadowColor = 'rgba(15,23,42,0.22)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; rr(ctx, x, y, w, h, r, '#FFFFFF'); ctx.restore(); }
-      rr(ctx, x, y, w, h, r, o.tint ?? (o.light ? 'rgba(255,255,255,0.58)' : 'rgba(28,30,34,0.45)'));
-      const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(255,255,255,0.30)'); g.addColorStop(0.5, 'rgba(255,255,255,0.04)'); g.addColorStop(1, 'rgba(255,255,255,0.10)');
-      rr(ctx, x, y, w, h, r, g); ctx.save(); ctx.beginPath(); ctx.roundRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5, r); ctx.strokeStyle = o.light ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
-      if (pr) rr(ctx, x, y, w, h, r, `rgba(255,255,255,${pr * 0.12})`); fg = o.fg ?? (o.light ? '#0F172A' : '#FFFFFF');
+      // frosted pill with a soft color glow inside (blue, sky, rose), raised by a soft shadow
+      const r = h / 2, L = !!o.light, tt = o.t ?? 0, gx = o.glowX ?? 0.66, gs = o.glowStrength ?? 1;
+      ctx.save(); ctx.shadowColor = L ? 'rgba(15,23,42,0.16)' : 'rgba(0,0,0,0.55)'; ctx.shadowBlur = h * 0.5; ctx.shadowOffsetY = h * 0.18; rr(ctx, x, y, w, h, r, L ? '#F1F2F4' : '#2B2C31'); ctx.restore();
+      const base = ctx.createLinearGradient(0, y, 0, y + h); base.addColorStop(0, L ? '#FFFFFF' : '#3A3B42'); base.addColorStop(1, L ? '#ECEDF0' : '#26272C'); rr(ctx, x, y, w, h, r, base);
+      const bx = x + w * gx + Math.sin(tt * 1.3) * w * 0.04, by = Math.cos(tt * 1.1) * h * 0.08;
+      ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip(); ctx.filter = `blur(${Math.round(h * 0.2)}px)`; ctx.globalAlpha *= (L ? 0.85 : 0.95) * gs;
+      [['#3B82F6', 0, 0.02, 0.4], ['#7DD3FC', 0.15, -0.1, 0.26], ['#F9A8C9', -0.07, 0.3, 0.3]].forEach(([c, dx, dy, rad]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(bx + dx * w + Math.sin(tt * 0.9 + rad * 9) * h * 0.06, by + dy * h, rad * h * 1.25, 0, TAU); ctx.fill(); });
+      ctx.filter = 'none'; ctx.restore();
+      const sh = ctx.createLinearGradient(0, y, 0, y + h * 0.5); sh.addColorStop(0, L ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.16)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); rr(ctx, x + 4, y + 3, w - 8, h * 0.5, r - 3, sh); if (L) { ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip(); ctx.filter = 'blur(5px)'; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.stroke(); ctx.filter = 'none'; ctx.restore(); }
+      ctx.save(); ctx.beginPath(); ctx.roundRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5, r); ctx.strokeStyle = L ? 'rgba(255,255,255,1)' : 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+      if (pr) rr(ctx, x, y, w, h, r, L ? `rgba(15,23,42,${pr * 0.06})` : `rgba(255,255,255,${pr * 0.06})`);
+      fg = o.fg ?? (L ? '#3F4350' : '#F3F4F6'); glassGlow = { x: bx, y: by, r: h * 0.55 };
     } else if (th === 'soft') {
       const surf = o.surf ?? (o.light ? '#E4E8EE' : SOFT), r = Math.round(h * 0.32), k = 1 - pr;
       ctx.save(); ctx.shadowColor = o.light ? `rgba(148,160,180,${0.85 * k})` : `rgba(0,0,0,${0.6 * k})`; ctx.shadowBlur = h * 0.36; ctx.shadowOffsetX = ctx.shadowOffsetY = h * 0.11; rr(ctx, x, y, w, h, r, surf); ctx.restore();
@@ -54,23 +59,26 @@ export function makeButtons5(M, K) {
       const hl = ctx.createLinearGradient(0, y, 0, y + h * 0.5); hl.addColorStop(0, 'rgba(255,255,255,0.28)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); rr(ctx, x + 6, y + 4, w - 12, h * 0.48, Math.max(2, r - 4), hl);
       fg = o.fg ?? '#FFFFFF';
     }
-    T(ctx, label, 0, size * 0.36, size, weight, fg, 'center');
+    let ink = fg; if (glassGlow && o.light && o.glowText !== false) { ink = ctx.createLinearGradient(glassGlow.x - h * 1.1, 0, glassGlow.x + h * 1.1, 0); ink.addColorStop(0, fg); ink.addColorStop(0.5, '#FFFFFF'); ink.addColorStop(1, fg); }
+    T(ctx, label, 0, size * 0.36, size, weight, ink, 'center');
     ctx.restore(); return { w, h };
   }
 
   // ---------- backdrops ----------
   const stage = (ctx, col = '#1F2024') => rr(ctx, 80, 330, 920, 790, 22, col, LINE, 1.5);
   const clipStage = (ctx, f) => { ctx.save(); ctx.beginPath(); ctx.roundRect(80, 330, 920, 790, 22); ctx.clip(); f(ctx); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.roundRect(80, 330, 920, 790, 22); ctx.strokeStyle = LINE; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); };
-  // one real photo behind the glass: "Mountain Lake Dusk", Wikimedia Commons, CC0 (public domain dedication)
-  function photo(ctx, x = 80, y = 330, w = 920, h = 790, fx = 0.45, fy = 0.55) {
-    const im = K.IMGS && K.IMGS.glassPhoto;
-    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-    if (!im) { ctx.fillStyle = '#1C2A33'; ctx.fillRect(x, y, w, h); ctx.restore(); return; }
-    const s = Math.max(w / im.width, h / im.height), dw = im.width * s, dh = im.height * s;
-    ctx.drawImage(im, x - (dw - w) * fx, y - (dh - h) * fy, dw, dh); ctx.restore();
+  // a calm app surface behind the glass: a window with a toolbar and a command bar (generic, no brand)
+  function appSurface(ctx, light, x, y, w, h) {
+    const P = light ? { bg: '#F4F5F7', win: '#FAFAFB', line: '#E3E5E9', dim: '#9CA3AF', key: '#E9EBEE' } : { bg: '#1C1D21', win: '#222327', line: '#33343A', dim: '#7C7F88', key: '#2E2F35' };
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = P.bg; ctx.fillRect(x, y, w, h);
+    rr(ctx, x + 24, y + 70, w - 48, h - 250, 18, P.win, P.line, 1.5);
+    [0, 1, 2].forEach((i) => { ctx.strokeStyle = P.line; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x + 54 + i * 22, y + 100, 6.5, 0, TAU); ctx.stroke(); });
+    rr(ctx, x + 24, y + h - 150, w - 48, 74, 16, P.win, P.line, 1.5); T(ctx, 'Search or ask…', x + 50, y + h - 104, 21, 500, P.dim);
+    rr(ctx, x + w - 92, y + h - 134, 44, 42, 9, P.key); T(ctx, 'K', x + w - 70, y + h - 105, 20, 600, P.dim, 'center');
+    ctx.restore();
   }
-  const coastD = (ctx) => photo(ctx), coastB = (ctx) => photo(ctx);
-  const photoTile = (ctx, y) => { ctx.save(); ctx.beginPath(); ctx.roundRect(336, y - 64, 448, 128, 18); ctx.clip(); photo(ctx, 336, y - 64, 448, 128, 0.4, 0.62); ctx.restore(); };
+  const coastD = (ctx) => appSurface(ctx, false, 80, 330, 920, 790), coastB = (ctx) => appSurface(ctx, true, 80, 330, 920, 790);
+  const photoTile = () => {};
 
   // light / dark side by side: left half light, right half dark, same content
   const PAL = { light: { bg: '#F3F4F6', card: '#FFFFFF', line: '#E2E4E9', text: '#111827', dim: '#6B7280', field: '#F9FAFB', tagBg: '#E5E7EB', tagFg: '#374151' },
@@ -94,7 +102,7 @@ export function makeButtons5(M, K) {
   // 1 FLAT — sign-up form
   V.flat = { draw(ctx, v) { split(ctx, v, (c, cx, light, P, v) => { card(c, cx, 430, 400, 560, P); T(c, 'Create account', cx - 170, 500, 30, 700, P.text); T(c, 'Email', cx - 170, 560, 19, 600, P.dim); rr(c, cx - 170, 576, 340, 64, 10, P.field, P.line, 1.5); T(c, 'sam@example.com', cx - 150, 616, 20, 500, P.text); T(c, 'Password', cx - 170, 690, 19, 600, P.dim); rr(c, cx - 170, 706, 340, 64, 10, P.field, P.line, 1.5); T(c, '••••••••••', cx - 150, 748, 22, 600, P.text); pop(c, v, (pr) => themeBtn(c, 'flat', cx, 880, { label: 'Create account', w: 340, size: 24, h: 72, light, press: pr })); }, { tag: 'Flat: one plain color, light or dark' }); }, hits: [[0.3, 'card', 'whoosh', { len: 0.4 }], [1.4, 'button', 'pop', { pitch: 'A5' }], [2.6, 'press', 'tick'], [3.2, 'tag', 'tick']] };
   // 2 GLASS — over a map
-  V.glass = { draw(ctx, v) { split(ctx, v, (c, cx, light, P, v) => { const bd = (q) => photo(q, cx - 230, 330, 460, 790); pop(c, v, (pr) => themeBtn(c, 'glass', cx, 960, { label: 'View photo', w: 300, size: 26, h: 80, light, backdrop: bd, press: pr })); }, { bg: (c, light, x0) => photo(c, x0, 330, 460, 790), tag: 'Frosted glass over photos and video' }); }, hits: [[0.3, 'photo', 'whoosh', { len: 0.5 }], [1.4, 'glass', 'pop', { pitch: 'E5' }], [2.6, 'press', 'tick'], [3.2, 'tag', 'tick']] };
+  V.glass = { draw(ctx, v) { split(ctx, v, (c, cx, light, P, v) => { pop(c, v, (pr) => themeBtn(c, 'glass', cx, 650, { label: 'Download app', w: 360, size: 28, h: 96, light, t: v, press: pr })); }, { bg: (c, light, x0) => appSurface(c, light, x0, 330, 460, 790), tag: 'Glass with a soft glow inside' }); }, hits: [[0.3, 'surface', 'whoosh', { len: 0.5 }], [1.4, 'glass', 'pop', { pitch: 'E5' }], [2.6, 'press', 'tick'], [3.2, 'tag', 'tick']] };
   // 3 SOFT UI — smart-home panel
   V.soft = { draw(ctx, v) { split(ctx, v, (c, cx, light, P, v) => { T(c, 'Living room', cx - 180, 460, 28, 700, light ? '#1F2937' : '#EDEDF0'); T(c, '21°', cx + 180, 460, 28, 600, light ? '#6B7280' : DIM, 'right', F.mono); ['Lights', 'Heating'].forEach((l, i) => themeBtn(c, 'soft', cx - 95 + i * 190, 600, { label: l, w: 160, h: 130, size: 22, light, fg: i === 0 ? undefined : (light ? '#4B5563' : '#C9CAD1'), press: i === 0 ? 1 : 0 })); pop(c, v, (pr) => themeBtn(c, 'soft', cx, 820, { label: 'All lights off', w: 350, size: 24, h: 80, light, press: pr })); }, { surf: true, tag: 'Soft UI: the button is the background, raised' }); }, hits: [[0.3, 'panel', 'whoosh', { len: 0.4 }], [1.4, 'button', 'pop', { pitch: 'D5' }], [2.6, 'press', 'tick'], [3.2, 'tag', 'tick']] };
   // 4 NEO-BRUTALISM — pricing card
@@ -105,7 +113,7 @@ export function makeButtons5(M, K) {
   // ---------- mistakes (long) ----------
   const verdict = (ctx, bad, good, v, a = 2.6) => { const k = ez(v, a, a + 0.6); T(ctx, k < 0.5 ? bad : good, 540, 1060, 26, 600, k < 0.5 ? '#FCA5A5' : '#86EFAC', 'center'); };
   V.flatMistake = { draw(ctx, v) { stage(ctx); const k = ez(v, 2.6, 3.4, E.inOutCubic); rr(ctx, 200, 420, 680, 470, 24, '#26272C', LINE, 1.5); T(ctx, 'Your plan', 250, 500, 34, 700, '#FFFFFF'); ctx.save(); ctx.globalAlpha = 1 - k; themeBtn(ctx, 'flat', 400, 640, { label: 'Pro plan', w: 260, size: 24, h: 72, r: 8 }); themeBtn(ctx, 'flat', 680, 640, { label: 'Upgrade', w: 260, size: 24, h: 72, r: 8 }); ctx.restore(); ctx.save(); ctx.globalAlpha = k; rr(ctx, 250, 540, 160, 44, 22, 'rgba(37,99,235,0.18)', '#3B82F6', 1.5); T(ctx, 'Pro plan', 330, 570, 20, 600, '#93C5FD', 'center'); themeBtn(ctx, 'flat', 540, 780, { label: 'Upgrade', w: 580, size: 26, h: 80, press: press(v, 3.9) }); ctx.restore(); ok(ctx, 830, 490, k > 0.5, sp(v, k > 0.5 ? 3.6 : 1.4)); verdict(ctx, 'Badge or button? Flat makes them look the same.', 'A small badge, one clear button with a pressed state.', v); }, hits: [[1.4, 'bad', 'thud', { pitch: 'C3' }], [2.6, 'fix', 'whoosh', { len: 0.5 }], [3.6, 'ok', 'pop', { pitch: 'A5' }]] };
-  V.glassMistake = { draw(ctx, v) { const k = ez(v, 2.6, 3.4, E.inOutCubic); clipStage(ctx, (c) => { coastB(c); themeBtn(c, 'glass', 540, 470, { label: 'View photo', size: 30, h: 92, padX: 60, backdrop: coastB, tint: 'rgba(255,255,255,0.3)', fg: '#FFFFFF', alpha: 1 - k }); c.save(); c.globalAlpha = k; themeBtn(c, 'glass', 540, 470, { label: 'View photo', size: 30, h: 92, padX: 60, backdrop: coastB, light: true }); c.restore(); }); ok(ctx, 830, 470, k > 0.5, sp(v, k > 0.5 ? 3.6 : 1.4)); tag(ctx, k < 0.5 ? 'White label over a bright sky' : 'Whiter glass and a dark label', 540, 960, 'rgba(15,23,42,0.88)', 1, 22); rr(ctx, 160, 1030, 760, 50, 25, 'rgba(15,23,42,0.88)'); verdict(ctx, 'White text on light glass: unreadable.', 'Check the label on the brightest part.', v); }, hits: [[1.4, 'bad', 'thud', { pitch: 'C3' }], [2.6, 'fix', 'whoosh', { len: 0.5 }], [3.6, 'ok', 'pop', { pitch: 'A5' }]] };
+  V.glassMistake = { draw(ctx, v) { const k = ez(v, 2.6, 3.4, E.inOutCubic); clipStage(ctx, coastB); themeBtn(ctx, 'glass', 540, 650, { label: 'Download app', w: 480, size: 32, h: 110, light: true, t: v, glowX: 0.5, glowStrength: 1.6, glowText: false, fg: '#9AA0AC', alpha: 1 - k }); ctx.save(); ctx.globalAlpha = k; themeBtn(ctx, 'glass', 540, 650, { label: 'Download app', w: 480, size: 32, h: 110, light: true, t: v, glowX: 0.86 }); ctx.restore(); ok(ctx, 850, 560, k > 0.5, sp(v, k > 0.5 ? 3.6 : 1.4)); tag(ctx, k < 0.5 ? 'A strong glow right under the label' : 'The glow moves to the edge', 540, 820, 'rgba(15,23,42,0.88)', 1, 22); rr(ctx, 160, 1030, 760, 50, 25, 'rgba(15,23,42,0.88)'); verdict(ctx, 'The colors behind the text hide it.', 'Keep the label on a calm part of the glass.', v); }, hits: [[1.4, 'bad', 'thud', { pitch: 'C3' }], [2.6, 'fix', 'whoosh', { len: 0.5 }], [3.6, 'ok', 'pop', { pitch: 'A5' }]] };
   V.softMistake = { draw(ctx, v) { stage(ctx, SOFT); const k = ez(v, 2.6, 3.4, E.inOutCubic); [['Save', 'enabled'], ['Save', 'disabled'], ['Save', 'selected']].forEach(([l, s], i) => { const x = 250 + i * 290, fgGood = ['#93C5FD', '#55565E', '#93C5FD'][i]; themeBtn(ctx, 'soft', x, 600, { label: l, w: 220, h: 110, size: 26, fg: mix('#7A7B84', fgGood, k), press: i === 2 ? k : 0 }); T(ctx, s, x, 720, 20, 600, DIM, 'center', F.mono); }); ok(ctx, 900, 440, k > 0.5, sp(v, k > 0.5 ? 3.6 : 1.4)); const c1 = cr('#7A7B84', SOFT).toFixed(1), c2 = cr('#93C5FD', SOFT).toFixed(1); T(ctx, k < 0.5 ? `Gray on gray: ${c1}:1` : `Blue label: ${c2}:1`, 540, 880, 30, 700, k < 0.5 ? '#FCA5A5' : '#86EFAC', 'center', F.mono); verdict(ctx, 'Which one is disabled? Nobody can tell.', 'Color + pressed state make each state clear.', v); }, hits: [[1.4, 'bad', 'thud', { pitch: 'C3' }], [2.6, 'fix', 'whoosh', { len: 0.5 }], [3.6, 'ok', 'pop', { pitch: 'A5' }]] };
   V.brutalMistake = { draw(ctx, v) { stage(ctx); const k = ez(v, 2.6, 3.4, E.inOutCubic); [['Start free', 330, 540], ['Pricing', 720, 540], ['Log in', 330, 700], ['Docs', 720, 700], ['Blog', 330, 860], ['Contact', 720, 860]].forEach(([l, x, y], i) => { const p = sp(v, 0.3 + i * 0.15); if (p <= 0) return; ctx.save(); ctx.globalAlpha = p; if (i === 0) themeBtn(ctx, 'brutal', x, y, { label: l, w: 300, size: 26, h: 80 }); else { if (k < 1) themeBtn(ctx, 'brutal', x, y, { label: l, w: 300, size: 26, h: 80, alpha: 1 - k }); if (k > 0) themeBtn(ctx, 'flat', x, y, { label: l, w: 300, size: 24, h: 72, bg: '#2E2F35', fg: '#C9CAD1', alpha: k }); } ctx.restore(); }); ok(ctx, 930, 420, k > 0.5, sp(v, k > 0.5 ? 3.6 : 1.4)); verdict(ctx, 'Everything shouts, nothing stands out.', 'One brutal button, the rest stays calm.', v); }, hits: [[0.3, 'b', 'tick'], [0.6, 'b', 'tick'], [0.9, 'b', 'tick'], [1.4, 'bad', 'thud', { pitch: 'C3' }], [2.6, 'fix', 'whoosh', { len: 0.5 }], [3.6, 'ok', 'pop', { pitch: 'A5' }]] };
   V.gradientMistake = { draw(ctx, v) { stage(ctx); const k = ez(v, 2.6, 3.4, E.inOutCubic); themeBtn(ctx, 'gradient', 540, 600, { label: 'Confirm transfer', w: 560, size: 30, h: 96, colors: ['#2563EB', '#7DD3FC', '#E0F2FE'], base: '#1E3A8A', alpha: 1 - k }); ctx.save(); ctx.globalAlpha = k; themeBtn(ctx, 'gradient', 540, 600, { label: 'Confirm transfer', w: 560, size: 30, h: 96, press: press(v, 3.9) }); ctx.restore(); ok(ctx, 870, 600, k > 0.5, sp(v, k > 0.5 ? 3.6 : 1.4)); const c1 = cr('#FFFFFF', '#E0F2FE').toFixed(1), c2 = cr('#FFFFFF', '#1E40AF').toFixed(1); T(ctx, k < 0.5 ? `White on the light end: ${c1}:1` : `White on dark blue: ${c2}:1`, 540, 820, 30, 700, k < 0.5 ? '#FCA5A5' : '#86EFAC', 'center', F.mono); verdict(ctx, 'From dark to very light: the label disappears.', 'Two close shades of one color.', v); }, hits: [[1.4, 'bad', 'thud', { pitch: 'C3' }], [2.6, 'fix', 'whoosh', { len: 0.5 }], [3.6, 'ok', 'pop', { pitch: 'A5' }]] };
@@ -113,21 +121,21 @@ export function makeButtons5(M, K) {
   // ---------- key CSS (long) ----------
   const CSS = {
     flat: ['background: #2563EB;', 'border: none;', 'border-radius: 12px;', 'box-shadow: none;'],
-    glass: ['background: rgba(28,30,34,.45);', 'backdrop-filter: blur(16px);', 'border: 1px solid', '  rgba(255,255,255,.35);', 'border-radius: 999px;'],
+    glass: ['background: rgba(255,255,255,.75);', 'backdrop-filter: blur(20px);', 'border-radius: 999px;', 'box-shadow: 0 14px 32px', '  rgba(15,23,42,.16);', '/* glow: blurred radial-gradient */'],
     soft: ['background: #2A2B30;', 'color: #93C5FD;', 'box-shadow:', '  8px 8px 24px #141518,', '  -8px -8px 24px #3A3B41;'],
     brutal: ['background: #60A5FA;', 'border: 3px solid #0B0B0D;', 'border-radius: 10px;', 'box-shadow: 9px 9px 0 #F4F4F5;'],
     gradient: ['background: linear-gradient(', '  #3B82F6, #1E40AF);', 'border-radius: 28px;', 'box-shadow: 0 9px 0 #172554;'],
   };
-  const ACTIVE = { flat: 'background: #1E40AF;', glass: 'background: rgba(60,64,72,.55);', soft: 'box-shadow: inset 6px 6px 16px #141518;', brutal: 'translate: 9px 9px; box-shadow: none;', gradient: 'translate: 0 7px; box-shadow: 0 2px 0 #172554;' };
+  const ACTIVE = { flat: 'background: #1E40AF;', glass: 'transform: scale(.98);', soft: 'box-shadow: inset 6px 6px 16px #141518;', brutal: 'translate: 9px 9px; box-shadow: none;', gradient: 'translate: 0 7px; box-shadow: 0 2px 0 #172554;' };
   ['flat', 'glass', 'soft', 'brutal', 'gradient'].forEach((th) => {
     V[th + 'Code'] = { draw(ctx, v) {
-      if (th === 'glass') clipStage(ctx, coastD); else stage(ctx, th === 'soft' ? SOFT : '#1F2024');
+      if (th === 'glass') clipStage(ctx, coastB); else stage(ctx, th === 'soft' ? SOFT : '#1F2024');
       rr(ctx, 140, 380, 800, 480, 18, 'rgba(22,22,22,0.94)', LINE, 1.5);
       T(ctx, '.button {', 180, 440, 25, 600, '#93C5FD', 'left', F.mono);
       const L = CSS[th]; L.forEach((l, i) => { const p = ez(v, 0.4 + i * 0.25, 0.7 + i * 0.25); if (p <= 0) return; ctx.save(); ctx.globalAlpha = p; const [a, b] = l.includes(':') && !l.startsWith('  ') ? [l.split(':')[0] + ':', l.slice(l.indexOf(':') + 1)] : ['', l]; ctx.font = `600 24px ${F.mono}`; T(ctx, a, 210, 486 + i * 44, 24, 600, '#EDEDF0', 'left', F.mono); T(ctx, b, 210 + ctx.measureText(a).width, 486 + i * 44, 24, 600, '#86EFAC', 'left', F.mono); ctx.restore(); });
       const n = L.length, pa = ez(v, 1.8, 2.2); T(ctx, '}', 180, 486 + n * 44, 25, 600, '#93C5FD', 'left', F.mono);
       if (pa > 0) { ctx.save(); ctx.globalAlpha = pa; T(ctx, '.button:active {', 180, 486 + (n + 1) * 44 + 8, 25, 600, '#93C5FD', 'left', F.mono); T(ctx, ACTIVE[th], 210, 486 + (n + 2) * 44 + 8, 24, 600, '#86EFAC', 'left', F.mono); T(ctx, '}', 180, 486 + (n + 3) * 44 + 8, 25, 600, '#93C5FD', 'left', F.mono); ctx.restore(); }
-      const b = sp(v, 2.6); if (b > 0) { ctx.save(); ctx.globalAlpha = b; themeBtn(ctx, th, 540, 1000, { label: 'Get started', size: 30, h: 88, padX: 60, backdrop: th === 'glass' ? coastD : undefined, press: press(v, 3.6) + press(v, 5) }); ctx.restore(); }
+      const b = sp(v, 2.6); if (b > 0) { ctx.save(); ctx.globalAlpha = b; themeBtn(ctx, th, 540, 1000, { label: 'Get started', size: 30, h: 88, padX: 60, light: th === 'glass', t: v, press: press(v, 3.6) + press(v, 5) }); ctx.restore(); }
     }, hits: [[0.4, 'code', 'type'], [1.8, 'active', 'type'], [2.6, 'button', 'pop', { pitch: 'E5' }], [3.6, 'press', 'tick'], [5, 'press', 'tick']] };
   });
 
@@ -139,8 +147,7 @@ export function makeButtons5(M, K) {
       const p = anim ? Math.min(1, spr(v, i * 0.18, { stiffness: 260, damping: 16 }) + (i === 0 ? 1 : 0)) : 1; if (p <= 0) return;
       const y = 440 + i * 130; ctx.save(); ctx.globalAlpha = Math.min(1, p) * (focus >= 0 && i !== focus ? 0.3 : 1); ctx.translate(0, (1 - Math.min(1, p)) * 40);
       T(ctx, `0${i + 1}`, 240, y + 10, 26, 600, '#5B5B63', 'left', F.mono);
-      if (k === 'glass') photoTile(ctx, y);
-      themeBtn(ctx, k, 560, y, { label: 'Get started', w: 380, size: 28, h: 84, surf: bg, backdrop: k === 'glass' ? (c) => photoTile(c, y) : undefined, press: focus === i ? press(v, 3.4 + Math.floor((v - 3.4) / 0.9) * 0.9 + 0.1) : 0 });
+      themeBtn(ctx, k, 560, y, { label: 'Get started', w: 380, size: 28, h: 84, surf: bg, t: v, press: focus === i ? press(v, 3.4 + Math.floor((v - 3.4) / 0.9) * 0.9 + 0.1) : 0 });
       T(ctx, n, 806, y + 8, 22, 600, DIM, 'left', F.mono); ctx.restore();
     });
     ctx.restore();
@@ -154,7 +161,7 @@ export function buttons5Topic(K, Q, long) {
   // [key, title, en, ar, tip, tipAr, mistake title, mistake en, mistake ar]
   const S = [
     ['flat', ['FLAT', 'BUTTON.'], 'PLAIN COLOR, NO EFFECTS. WORKS EVERYWHERE.', 'الزر المسطّح: لون واحد بلا مؤثرات، يناسب كل مكان.', 'THE SAFEST CHOICE FOR APPS AND DASHBOARDS.', 'الخيار الأكثر أمانًا للتطبيقات ولوحات التحكم.', ['MISTAKE:', 'BADGE OR BUTTON?'], 'FLAT CAN MAKE EVERYTHING LOOK THE SAME.', 'خطأ شائع: الشارة والزر يبدوان متشابهين.'],
-    ['glass', ['GLASS', 'BUTTON.'], 'TRANSLUCENT AND BLURRED, LIKE FROSTED GLASS.', 'الزر الزجاجي: شفاف ومموّه مثل الزجاج المصنفر.', 'USE IT OVER PHOTOS, MAPS AND VIDEO.', 'استخدمه فوق الصور والخرائط والفيديو.', ['MISTAKE:', 'TEXT YOU CAN’T READ.'], 'GLASS TAKES THE COLOR OF WHAT’S BEHIND IT.', 'خطأ شائع: نص لا يُقرأ فوق خلفية فاتحة.'],
+    ['glass', ['GLASS', 'BUTTON.'], 'FROSTED GLASS WITH A SOFT GLOW INSIDE.', 'الزر الزجاجي: زجاج مصنفر بتوهّج لوني ناعم.', 'KEEP THE LABEL ON A CALM PART OF THE GLASS.', 'اترك النص على جزء هادئ من الزجاج.', ['MISTAKE:', 'GLOW UNDER THE LABEL.'], 'THE COLORS BEHIND THE TEXT HIDE IT.', 'خطأ شائع: توهّج خلف النص يخفيه.'],
     ['soft', ['SOFT UI', 'BUTTON.'], 'SAME COLOR AS THE BACKGROUND, GENTLY RAISED.', 'زر الواجهة الناعمة: بلون الخلفية نفسه، بارز بلطف.', 'GOOD FOR CONTROLS AND TOGGLES. KEEP TEXT AT 4.5:1.', 'مناسب لأزرار التحكم والتبديل، مع تباين نص 4.5:1 على الأقل.', ['MISTAKE:', 'NO VISIBLE STATES.'], 'ENABLED, DISABLED, SELECTED: ALL ALIKE.', 'خطأ شائع: لا فرق بين حالات الزر.'],
     ['brutal', ['NEO-BRUTALIST', 'BUTTON.'], 'THICK BORDER, HARD SHADOW, ZERO BLUR.', 'الزر النيو-بروتالي: إطار سميك وظل حاد بلا تمويه.', 'USE IT FOR ONE CALL TO ACTION, NOT THE WHOLE PAGE.', 'استخدمه لزر دعوة واحد، لا للصفحة كلها.', ['MISTAKE:', 'EVERYTHING BRUTAL.'], 'WHEN EVERYTHING SHOUTS, NOTHING STANDS OUT.', 'خطأ شائع: كل العناصر بالأسلوب نفسه.'],
     ['gradient', ['GRADIENT 3D', 'BUTTON.'], 'A GRADIENT AND A BASE: IT LOOKS PRESSABLE.', 'الزر المتدرّج ثلاثي الأبعاد: تدرّج وقاعدة تجعله قابلًا للضغط.', 'TWO CLOSE SHADES OF ONE COLOR.', 'استخدم درجتين متقاربتين من لون واحد.', ['MISTAKE:', 'A GRADIENT TOO WIDE.'], 'THE LIGHT END HIDES THE LABEL.', 'خطأ شائع: تدرّج واسع يخفي النص في طرفه الفاتح.'],
@@ -166,7 +173,6 @@ export function buttons5Topic(K, Q, long) {
   const PN = [['FLAT', 'الزر المسطّح'], ['GLASS', 'الزر الزجاجي'], ['SOFT UI', 'زر الواجهة الناعمة'], ['NEO-BRUTALISM', 'الزر النيو-بروتالي'], ['GRADIENT 3D', 'الزر المتدرّج']];
   return {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'],
-    images: { glassPhoto: 'assets/photo-glass.jpg' },
     span: long ? 32 : 20, hookLen: long ? 8 : 6,
     hook: { style: 'cover', lines: ['THE 5 BEST', 'BUTTONS.'], accent: 'BUTTONS.', ar: 'أفضل 5 أنماط للأزرار، ومتى تستخدم كلًّا منها.', en: 'FIVE BUTTON STYLES, AND WHEN TO USE EACH.', art: Q.hookArt, hits: [[0.18, 'b', 'tick'], [0.36, 'b', 'tick'], [0.54, 'b', 'tick'], [0.72, 'b', 'pop', { pitch: 'A5' }], ...(long ? [[3.4, 'scan', 'whoosh', { len: 0.4 }]] : [])], tags: [] },
     items, parts: long ? PN.map(([en, ar], i) => ({ en, ar, count: `STYLE ${i + 1} / 5` })) : undefined,
