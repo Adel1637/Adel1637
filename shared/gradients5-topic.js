@@ -124,10 +124,40 @@ export function makeGradients5(M, K) {
     ctx.restore();
   }
   function hookArt(ctx, v, t, long) { const kk = long && v > 3.4 ? Math.floor(((v - 3.4) / 0.9) % 5) : -1; ladder(ctx, long ? 1380 : 520, long ? 560 : 1170, long ? 0.92 : 1.22, v, t, true, kk); }
+  // hero hook: one phone with a rich dark gradient screen rising from the bottom, a soft glow behind it (no list, no spoilers)
+  function heroArt(ctx, v, t, long) {
+    const W = long ? 1920 : 1080, H = long ? 1080 : 1920;
+    const pw = long ? 450 : 620, ph = pw * 2.1, cx = long ? 1440 : 540, rise = 1 - Math.min(1, spr(v, 0, { stiffness: 120, damping: 18 }) + 0.6);
+    const top = (long ? 190 : 900) + rise * 80;
+    glow(ctx, cx, top + ph * 0.42, pw * 1.25, false, 0.75 + 0.1 * Math.sin(v * 1.1));
+    const x = cx - pw / 2, R = pw * 0.12, b = pw * 0.028;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 30; rr(ctx, x, top, pw, ph, R, '#2A2B30'); ctx.restore();
+    rr(ctx, x, top, pw, ph, R, '#2A2B30', '#4A4B52', 2);
+    const sx = x + b, sy = top + b, sw = pw - 2 * b, sh = ph - 2 * b;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, R - b); ctx.clip();
+    ctx.fillStyle = '#111318'; ctx.fillRect(sx, sy, sw, sh);
+    const vis = Math.min(sh, H - sy);
+    ctx.filter = `blur(${Math.round(sw * (long ? 0.16 : 0.09))}px)`;
+    [['#1D4ED8', 0.1, 0.55, 0.5], ['#14B8A6', 0.95, 0.48, 0.42], ['#0EA5E9', 0.45, 0.82, 0.45], ['#6EE7B7', 0.88, 0.95, 0.3], ['#2563EB', 0.7, 0.3, 0.3]].forEach(([c, fx, fy, fr], i) => { ctx.globalAlpha = 0.95; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(sx + sw * fx + Math.sin(v * 0.9 + i * 2) * sw * 0.06, sy + vis * fy + Math.cos(v * 0.7 + i) * vis * 0.04, sw * fr, 0, TAU); ctx.fill(); });
+    ctx.filter = 'none'; ctx.globalAlpha = 1;
+    grain(ctx, sx, sy, sw, sh, 0.12);
+    const u = sw / 500;
+    rr(ctx, cx - 60 * u, sy + 18 * u, 120 * u, 34 * u, 17 * u, '#0B0C0F');
+    T(ctx, '9:41', sx + 44 * u, sy + 44 * u, 20 * u, 600, '#FFFFFF');
+    T(ctx, 'Plan your week,', sx + 40 * u, sy + 150 * u, 44 * u, 700, '#FFFFFF'); T(ctx, 'together.', sx + 40 * u, sy + 204 * u, 44 * u, 700, '#FFFFFF');
+    T(ctx, 'Shared tasks for small teams.', sx + 40 * u, sy + 252 * u, 22 * u, 500, '#CBD5E1');
+    ctx.restore();
+  }
   const recapVig = { draw(ctx, v, t) { stage(ctx); ladder(ctx, 540, 740, 1.05, v, t, true, -1); }, hits: [[0, 'ladder', 'riser', { len: 0.9 }]] };
-  return { V, recapVig, hookArt, ladder };
+  return { V, recapVig, hookArt, heroArt, ladder };
 }
 
+const HOOKS = {
+  best: { lines: ['THE 5 BEST', 'GRADIENTS.'], accent: 'GRADIENTS.', ar: 'أفضل 5 تدرّجات في تصميم الواجهات.', en: 'FIVE GRADIENTS, AND WHEN TO USE EACH.' },
+  how: { lines: ['HOW TO USE', 'GRADIENTS', 'THE RIGHT WAY?'], accent: 'GRADIENTS', ar: 'كيف تستخدم التدرّجات بالطريقة الصحيحة؟' },
+  cheap: { lines: ['WHY DOES YOUR', 'GRADIENT LOOK', 'CHEAP?'], accent: 'CHEAP?', ar: 'لماذا يبدو تدرّجك رخيصًا؟' },
+};
+const HOOKV = HOOKS.best;
 export function gradients5Topic(K, Q, long) {
   // [key, title, en, ar, tip, tipAr, mistake title, mistake en, mistake ar]
   const S = [
@@ -146,7 +176,7 @@ export function gradients5Topic(K, Q, long) {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'],
     images: { coast: 'assets/photo-coast.jpg' },
     span: long ? 32 : 20, hookLen: long ? 8 : 6,
-    hook: { style: 'cover', lines: ['THE 5 BEST', 'GRADIENTS.'], accent: 'GRADIENTS.', ar: 'أفضل 5 تدرّجات في تصميم الواجهات.', en: 'FIVE GRADIENTS, AND WHEN TO USE EACH.', art: Q.hookArt, hits: [[0.18, 'g', 'tick'], [0.36, 'g', 'tick'], [0.54, 'g', 'tick'], [0.72, 'g', 'pop', { pitch: 'A5' }], ...(long ? [[3.4, 'scan', 'whoosh', { len: 0.4 }]] : [])], tags: [] },
+    hook: { style: 'cover', lines: HOOKV.lines, accent: HOOKV.accent, ar: HOOKV.ar, en: long ? HOOKV.en : undefined, art: Q.heroArt, hits: [[0, 'phone', 'whoosh', { len: 0.5 }], [0.06, 'title', 'pop', { pitch: 'A5' }], [0.5, 'glow', 'riser', { len: 0.6 }]], tags: [] },
     items, parts: long ? PN.map(([en, ar], i) => ({ en, ar, count: `GRADIENT ${i + 1} / 5` })) : undefined,
     label: (i) => `GRADIENT 0${(long ? items[i].part : i) + 1} / 05`,
     recap: { title: ['FIVE GRADIENTS,', 'ONE RULE: READABLE.'], ar: 'خمسة تدرّجات وقاعدة واحدة: نص مقروء.', en: 'SUBTLE · MESH · GRAINY · SCRIM · GLOW', vig: Q.recapVig, len: 16 },

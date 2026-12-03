@@ -29,7 +29,7 @@ const css = `
 `;
 const swipe = '<div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div>';
 let html = `<div class="s" id="s1"><img src="hook-short.png" style="position:absolute;inset:0;width:1080px;height:1920px">
-<div style="position:absolute;top:1570px;left:0;right:0;height:90px;background:#161616"></div><div style="position:absolute;top:1590px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">5 GRADIENTS →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
+<div style="position:absolute;top:760px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
 steps.forEach((it, i) => {
   const m = mistakes[i];
   html += `<div class="s" id="s${i + 2}"><div class="top"><span>GRADIENT 0${i + 1} / 05</span><span>AG STUDIO</span></div>
