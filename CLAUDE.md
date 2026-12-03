@@ -7,6 +7,7 @@ Dialogue en **français**. Vidéos : titre en anglais + sous-titre arabe (traduc
 - Ne rien lancer sans l'accord explicite d'Adel quand il discute un sujet.
 
 ## Contenu
+- **Titres et accroches en « How to… » / « كيف… »** dès que le sujet s'y prête (décembre 2026 : les deux Shorts qui ont atteint 1 000 vues commençaient par « How »). Garder l'accroche style couverture avec le mot clé en bleu. Vérifier l'effet dans YouTube Studio (vues, « Regardées / Balayées », part de « Recherche YouTube »).
 - Contenu neutre : jamais ses projets (Safaa, kit RH, Tawzen, modèles Excel). Interfaces fictives et génériques.
 - Aucun chiffre inventé (revenus, vues, abonnés, statistiques). Pas de numéro d'épisode ni d'annonce de l'épisode suivant.
 - Chiffres arabes standard **1, 2, 3** (pas ١، ٢، ٣). Une phrase arabe ne commence pas par un mot latin ou un chiffre.
