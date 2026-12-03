@@ -43,26 +43,44 @@ export function makeLogin5(M, K) {
     T(c, a, sx0, y + 112, 18, 500, P.dim); T(c, 'Create an account', sx0 + bw, y + 112, 18, 600, P.link);
     return y + 112;
   }
-  // light / dark halves inside the 920×790 stage
-  function split(ctx, v, half, opt = {}) {
-    [['light', 80], ['dark', 540]].forEach(([m, x0]) => {
-      const P = PAL[m], light = m === 'light';
-      ctx.save(); ctx.beginPath(); ctx.roundRect(x0, 330, 460, 790, light ? [22, 0, 0, 22] : [0, 22, 22, 0]); ctx.clip();
-      ctx.fillStyle = P.bg; ctx.fillRect(x0, 330, 460, 790);
-      const pa = ez(v, 0.2, 0.9, E.outCubic); ctx.globalAlpha = pa; ctx.translate(0, (1 - pa) * 24); half(ctx, x0 + 230, light, P, v); ctx.globalAlpha = 1;
-      ctx.restore(); ctx.save(); ctx.beginPath(); ctx.roundRect(x0, 330, 460, 790, light ? [22, 0, 0, 22] : [0, 22, 22, 0]); ctx.clip();
-      const tg = light ? 'LIGHT' : 'DARK'; ctx.font = `600 18px ${F.mono}`; const tw = ctx.measureText(tg).width + 28; rr(ctx, x0 + 230 - tw / 2, 352, tw, 34, 17, P.tagBg); T(ctx, tg, x0 + 230, 375, 18, 600, P.tagFg, 'center', F.mono);
-      ctx.restore();
-    });
-    ctx.save(); ctx.beginPath(); ctx.roundRect(80, 330, 920, 790, 22); ctx.strokeStyle = LINE; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
-    if (opt.tag) tag(ctx, opt.tag, 540, 1080, 'rgba(15,23,42,0.9)', ez(v, 3.2, 3.8), 21);
+  // web + mobile, light, inside the 920×790 stage: a browser window (two columns: form | blue panel) and a phone in front
+  function webMobile(ctx, v, o, tagText) {
+    const P = PAL.light, pa = ez(v, 0.2, 0.9, E.outCubic), pb = ez(v, 0.45, 1.15, E.outCubic);
+    rr(ctx, 80, 330, 920, 790, 22, '#1F2024', LINE, 1.5);
+    const pill = (s, x, y) => { ctx.font = `600 18px ${F.mono}`; const tw = ctx.measureText(s).width + 28; rr(ctx, x, y, tw, 34, 17, '#2E2F35'); T(ctx, s, x + tw / 2, y + 23, 18, 600, '#E5E7EB', 'center', F.mono); };
+    // browser
+    ctx.save(); ctx.globalAlpha = pa; ctx.translate(0, (1 - pa) * 30);
+    const bx = 110, by = 400, bw = 760, bh = 580;
+    pill('WEB', bx, 352);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18; rr(ctx, bx, by, bw, bh, 14, P.bg); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 14); ctx.clip();
+    ctx.fillStyle = '#E5E7EB'; ctx.fillRect(bx, by, bw, 44);
+    ['#F87171', '#FBBF24', '#34D399'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(bx + 24 + i * 20, by + 22, 6, 0, TAU); ctx.fill(); });
+    rr(ctx, bx + 110, by + 9, 330, 26, 13, '#FFFFFF'); T(ctx, 'example.com/sign-in', bx + 126, by + 28, 15, 500, '#6B7280', 'left', F.mono);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(bx, by + 44, bw, bh - 44);
+    const g = ctx.createLinearGradient(bx + 420, by + 44, bx + bw, by + bh); g.addColorStop(0, '#2563EB'); g.addColorStop(1, '#1E40AF'); ctx.fillStyle = g; ctx.fillRect(bx + 420, by + 44, bw - 420, bh - 44);
+    ctx.save(); ctx.translate(bx + 210, by + 44); const sc = 0.82; ctx.scale(sc, sc); form(ctx, 0, 30, P, o(v, 'web')); ctx.restore();
+    ctx.restore(); rr(ctx, bx, by, bw, bh, 14, 'rgba(0,0,0,0)', '#4A4B52', 1.5);
+    ctx.restore();
+    // phone
+    ctx.save(); ctx.globalAlpha = pb; ctx.translate(0, (1 - pb) * 40);
+    const pw = 300, ph = pw * 2.1, px = 660, py = 420, R = 36, b = 9;
+    pill('MOBILE', px + pw - 112, 352);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24; rr(ctx, px, py, pw, ph, R, '#2A2B30'); ctx.restore();
+    rr(ctx, px, py, pw, ph, R, '#2A2B30', '#4A4B52', 2);
+    const sx = px + b, sy = py + b, sw = pw - 2 * b, sh = ph - 2 * b;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, R - b); ctx.clip(); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(sx, sy, sw, sh);
+    rr(ctx, sx + sw / 2 - 38, sy + 10, 76, 22, 11, '#121316'); T(ctx, '9:41', sx + 22, sy + 27, 13, 600, P.text);
+    const u = sw / 440; ctx.translate(sx + sw / 2, sy); ctx.scale(u, u); form(ctx, 0, 80, P, o(v, 'mobile'));
+    ctx.restore(); ctx.restore();
+    if (tagText) tag(ctx, tagText, 375, 1050, 'rgba(15,23,42,0.92)', ez(v, 3.2, 3.8), 21);
   }
   const typed = (s, v, a, b) => s.slice(0, Math.round(s.length * Math.max(0, Math.min(1, (v - a) / (b - a)))));
   const blink = (v) => Math.floor(v * 2.2) % 2 === 0;
 
   const V = {};
   // 1 LABELS — the label stays above the field while you type
-  V.labels = { draw(ctx, v) { split(ctx, v, (c, cx, light, P, v) => { const e = typed('sam@example.com', v, 1.2, 2.6); form(c, cx, 455, P, { email: e, focus: 'email', caret: blink(v), toggle: true }); }, { tag: 'The label stays visible while you type' }); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], [1.2, 'type', 'type'], [2.0, 'type', 'type'], [3.2, 'tag', 'tick']] };
+  V.labels = { draw(ctx, v) { webMobile(ctx, v, (v) => ({ email: typed('sam@example.com', v, 1.2, 2.6), focus: 'email', caret: blink(v), toggle: true }), 'The label stays visible while you type'); }, hits: [[0.2, 'form', 'whoosh', { len: 0.4 }], [1.2, 'type', 'type'], [2.0, 'type', 'type'], [3.2, 'tag', 'tick']] };
 
   // ---------- hook art: a phone with the sign-in screen (no spoilers) ----------
   function glow(ctx, cx, cy, r, a = 1) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(59,130,246,${0.55 * a})`); g.addColorStop(0.55, `rgba(37,99,235,${0.22 * a})`); g.addColorStop(1, 'rgba(37,99,235,0)'); ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); }
@@ -73,12 +91,12 @@ export function makeLogin5(M, K) {
     const x = cx - pw / 2, R = pw * 0.12, b = pw * 0.028;
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 30; rr(ctx, x, top, pw, ph, R, '#2A2B30'); ctx.restore();
     rr(ctx, x, top, pw, ph, R, '#2A2B30', '#4A4B52', 2);
-    const sx = x + b, sy = top + b, sw = pw - 2 * b, sh = ph - 2 * b, P = PAL.dark;
+    const sx = x + b, sy = top + b, sw = pw - 2 * b, sh = ph - 2 * b, P = PAL.light;
     ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, R - b); ctx.clip();
-    ctx.fillStyle = P.bg; ctx.fillRect(sx, sy, sw, sh);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(sx, sy, sw, sh);
     const u = sw / 460;
     rr(ctx, cx - 60 * u, sy + 18 * u, 120 * u, 34 * u, 17 * u, '#121316');
-    T(ctx, '9:41', sx + 40 * u, sy + 44 * u, 20 * u, 600, '#FFFFFF');
+    T(ctx, '9:41', sx + 40 * u, sy + 44 * u, 20 * u, 600, P.text);
     ctx.translate(sx, sy); ctx.scale(u, u);
     const e = typed('sam@example.com', v, 0.6, 2.2);
     form(ctx, 230, 150, P, { email: e, focus: 'email', caret: blink(v), toggle: true });
