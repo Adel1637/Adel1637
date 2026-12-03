@@ -1,0 +1,43 @@
+VIDÉO LONGUE YOUTUBE — How to design a button the right way
+Format 16:9 · 4:08 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : video.mp4 · Miniature-YouTube.png (1280×720)
+
+TITRE YOUTUBE
+How to design a button the right way (8 steps + mistakes) | كيف تصمّم زرًّا بالطريقة الصحيحة
+
+DESCRIPTION (EN + AR)
+One button, built step by step: the label, the tap size, the padding, the contrast, every state, the loading state, icon + label and the button hierarchy. Each step comes with a practical tip and the common mistake to avoid: Yes/No buttons, tiny targets, cramped text, pale buttons, no focus ring, double submit, mystery icons and three primary buttons.
+
+زر واحد يُبنى خطوة بخطوة: النص، وحجم اللمس، والهوامش، والتباين، وكل الحالات، وحالة التحميل، والأيقونة مع النص، وترتيب الأزرار. لكل خطوة نصيحة عملية والخطأ الشائع الذي يجب تجنّبه.
+
+Chapters / الفصول
+0:00 Label · النص
+0:32 Size · الحجم
+1:01 Padding · الهوامش
+1:30 Contrast · التباين
+2:00 States · الحالات
+2:29 Loading · التحميل
+2:58 Icon + label · أيقونة مع نص
+3:27 One primary · زر أساسي واحد
+3:56 Recap · ملخّص
+
+#uidesign #uxdesign #buttondesign #accessibility #learnuiux
+
+TAGS
+how to design a button, button design, ui button, button states, button size, touch target size, button contrast, button label, primary button, ui design tutorial, learn ui ux, تصميم الأزرار, تصميم واجهات المستخدم
+
+COMMENTAIRE À ÉPINGLER
+Which step do most apps forget? 👇
+ما الخطوة التي تنساها أغلب التطبيقات؟ 👇
+
+PLAYLIST
+Learn UI/UX
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026. Rapports de contraste calculés à partir des couleurs (formule WCAG).
+Libellés (verbe + objet, pas de OK/Yes) : https://uxmovement.com/buttons/5-rules-for-choosing-the-right-words-on-button-labels/ · https://uxcel.com/lessons/button-label-best-practices-673 · https://uiuxatlas.com/lessons/content-design/button-label-and-cta-copy-conventions/
+Taille (44 pt Apple, 48 dp Material, WCAG 2.5.8 = 24 px minimum AA, 2.5.5 = 44 px AAA) : https://testparty.ai/blog/wcag-target-size-guide · https://www.allaccessible.org/blog/wcag-258-target-size-minimum-implementation-guide
+États et focus (3:1 pour l'indicateur de focus, pas de survol sur écran tactile) : https://www.setproduct.com/blog/button-ui-design · https://overlayqa.com/blog/button-states/ · https://www.getpurlize.com/how-to-design-accessible-buttons-for-the-web-size-color-and-contrast-guide/
+Grille de 8 : https://uiuxatlas.com/lessons/visual-design/spacing-rhythm-and-the-8pt-grid/
+Une action principale par écran : https://colorfyi.com/blog/color-hierarchy-in-ui/
+Interfaces et données fictives.

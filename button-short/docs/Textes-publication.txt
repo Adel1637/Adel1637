@@ -1,0 +1,32 @@
+SHORT YOUTUBE + TIKTOK — How to design a button the right way
+Format 9:16 · 61 s · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : video.mp4 · Couverture-TikTok.png · Couverture-YouTube-Shorts.png
+
+TITRE YOUTUBE SHORTS
+How to design a button the right way | كيف تصمّم زرًّا بالطريقة الصحيحة #shorts
+
+DESCRIPTION (EN + AR)
+8 steps to design a button the right way: a clear label (verb + object), an easy tap area (44 pt / 48 dp), padding on the 8-point grid, text contrast of at least 4.5:1, every state, a loading state, icon + label, and one primary button per screen.
+
+ثماني خطوات لتصميم زر بالطريقة الصحيحة: نص واضح (فعل ثم اسم)، ومساحة لمس كافية، وهوامش على شبكة الثمانية، وتباين لا يقل عن 4.5:1، وكل الحالات، وحالة التحميل، وأيقونة مع نص، وزر أساسي واحد في كل شاشة.
+
+#uidesign #uxdesign #buttondesign #webdesign #learnuiux
+
+LÉGENDE TIKTOK
+How to design a button the right way 🔘
+كيف تصمّم زرًّا بالطريقة الصحيحة؟ ثماني خطوات.
+
+#uidesign #uxdesign #buttondesign #learnuiux #تصميم_واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which step do most apps forget? 👇
+ما الخطوة التي تنساها أغلب التطبيقات؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026. Rapports de contraste calculés à partir des couleurs (formule WCAG).
+Libellés (verbe + objet, pas de OK/Yes) : https://uxmovement.com/buttons/5-rules-for-choosing-the-right-words-on-button-labels/ · https://uxcel.com/lessons/button-label-best-practices-673 · https://uiuxatlas.com/lessons/content-design/button-label-and-cta-copy-conventions/
+Taille (44 pt Apple, 48 dp Material, WCAG 2.5.8 = 24 px minimum AA, 2.5.5 = 44 px AAA) : https://testparty.ai/blog/wcag-target-size-guide · https://www.allaccessible.org/blog/wcag-258-target-size-minimum-implementation-guide
+États et focus (3:1 pour l'indicateur de focus, pas de survol sur écran tactile) : https://www.setproduct.com/blog/button-ui-design · https://overlayqa.com/blog/button-states/ · https://www.getpurlize.com/how-to-design-accessible-buttons-for-the-web-size-color-and-contrast-guide/
+Grille de 8 : https://uiuxatlas.com/lessons/visual-design/spacing-rhythm-and-the-8pt-grid/
+Une action principale par écran : https://colorfyi.com/blog/color-hierarchy-in-ui/
+Interfaces et données fictives.
