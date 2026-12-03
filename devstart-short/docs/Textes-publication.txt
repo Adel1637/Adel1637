@@ -1,6 +1,7 @@
-SHORT / TIKTOK — Where should a beginner developer start?
-Format 9:16 · 62 s (≥ 1 min pour TikTok) · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique
-Fichiers : video.mp4 · Couverture-TikTok.png · Couverture-YouTube-Shorts.png
+SHORT YOUTUBE — Where should a beginner developer start?
+Format 9:16 · 62 s · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique
+Fichiers : video.mp4 · Couverture-YouTube-Shorts.png
+TikTok : on publie le carrousel (dossier 1-Carrousel-TikTok), pas cette vidéo.
 Astuce : reliez ce Short à la vidéo longue avec le champ « Vidéo associée ».
 
 TITRE YOUTUBE SHORTS
@@ -12,12 +13,6 @@ The 8 steps for a beginner who wants to build web interfaces, in the right order
 ثماني خطوات للمبتدئ الذي يريد بناء واجهات الويب، بالترتيب الصحيح: اختر هدفًا واحدًا، ثم HTML، ثم CSS، ثم أساسيات JavaScript، واستخدم Git وGitHub منذ الأسبوع الأول، وابنِ مشاريع صغيرة، واقرأ التوثيق ورسائل الخطأ، واستخدم الذكاء الاصطناعي كمعلّم لا كعكّاز.
 
 #webdevelopment #learntocode #frontend #html #css #javascript #learnuiux
-
-LÉGENDE TIKTOK
-Where should a beginner developer start? 💻
-من أين يبدأ المبرمج المبتدئ؟ ثماني خطوات بالترتيب الصحيح.
-
-#webdevelopment #learntocode #frontend #coding #learnuiux #برمجة
 
 COMMENTAIRE À ÉPINGLER
 Which step are you at right now? 👇
