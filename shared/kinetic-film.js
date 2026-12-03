@@ -245,7 +245,7 @@ export function kineticFilm(M, K, cfg) {
     samples: (t) => { const u = t / K.B; return FAST.some((bb) => u > bb - 1.2 && u < bb + 3.2) ? 8 : 3; },
     async init() { await document.fonts.load(`700 60px ${F.ar}`, 'أيّ لغة برمجة').catch(() => {}); await Promise.all((cfg.arFonts || []).map((f) => document.fonts.load(f, 'الإعدادات ادفع').catch(() => {}))); GRAIN = K.makeGrain(LONG ? 960 : 540, LONG ? 540 : 960); },
     draw(ctx, u, t, IMG) {
-      IMGS = IMG || {};
+      IMGS = IMG || {}; K.IMGS = IMGS;
       ctx.save();
       if (COVER) { cover(ctx, COVER); ctx.restore(); return; }
       let s = SCENES[0]; SCENES.forEach((x) => { if (u >= x.b0) s = x; });
