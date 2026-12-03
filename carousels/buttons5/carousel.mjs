@@ -34,12 +34,12 @@ steps.forEach((it, i) => {
   const m = mistakes[i];
   html += `<div class="s" id="s${i + 2}"><div class="top"><span>STYLE 0${i + 1} / 05</span><span>AG STUDIO</span></div>
 <div class="rail">${steps.map((_, k) => `<i class="${k < i ? 'on' : k === i ? 'cur' : ''}"></i>`).join('')}</div>
-<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">${it.title.join('<br>')}</div>
-<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8">${it.en}</div>
-<div class="ar" style="position:absolute;top:650px;left:80px;right:80px;font-size:${it.ar.length > 50 ? 35 : 42}px;white-space:nowrap">${it.ar}</div>
-<img src="vis-${i + 1}.png" style="position:absolute;top:735px;left:260px;width:560px;border-radius:20px">
-<div class="bad" style="top:1240px"><div style="font:600 22px Mono;color:#FCA5A5">${m.title.join(' ')}</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:6px">${m.en}</div></div>
-<div class="tip" style="top:1350px"><div style="font:600 21px Mono;color:#0D99FF">TIP · ${it.tip}</div><div class="ar" style="font-size:28px;margin-top:6px">${it.tipAr}</div></div>${swipe}</div>`;
+<div class="h" style="position:absolute;top:385px;left:76px;font-size:86px">${it.title.join('<br>')}</div>
+<div style="position:absolute;top:582px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8">${it.en}</div>
+<div class="ar" style="position:absolute;top:626px;left:80px;right:80px;font-size:${it.ar.length > 50 ? 35 : 42}px;white-space:nowrap">${it.ar}</div>
+<img src="vis-${i + 1}.png" style="position:absolute;top:722px;left:220px;width:640px;border-radius:20px">
+<div class="bad" style="top:1280px"><div style="font:600 22px Mono;color:#FCA5A5">${m.title.join(' ')}</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:6px">${m.en}</div></div>
+<div class="tip" style="top:1372px"><div style="font:600 21px Mono;color:#0D99FF">TIP · ${it.tip}</div><div class="ar" style="font-size:28px;margin-top:6px">${it.tipAr}</div></div>${swipe}</div>`;
 });
 html += `<div class="s" id="s${2 + steps.length}" style="background:#0C8CE9"><div class="top" style="color:#D6ECFF"><span>LEARN UI/UX</span><span>AG STUDIO</span></div>
 <div class="h" style="position:absolute;top:470px;left:76px;font-size:116px">PICK ONE STYLE.<br>KEEP IT.</div>

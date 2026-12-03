@@ -6,9 +6,9 @@ TITRE YOUTUBE
 The 5 best buttons: 5 styles and when to use each (with CSS) | أفضل 5 أزرار
 
 DESCRIPTION (EN + AR)
-5 button styles, each shown in a real screen, with the mistake to avoid and the key CSS to copy: flat (sign-up form), glass (video player), soft UI (smart-home controls), neo-brutalism (pricing card), gradient 3D (money transfer).
+5 button styles, each shown in a real screen in light and dark mode, with the mistake to avoid and the key CSS to copy: flat (sign-up form), glass (over a map), soft UI (smart-home controls), neo-brutalism (pricing card), gradient 3D (money transfer).
 
-خمسة أنماط للأزرار، كل نمط في شاشة حقيقية، مع الخطأ الذي يجب تجنّبه وأسطر CSS الأساسية: المسطّح، والزجاجي، والواجهة الناعمة، والنيو-بروتالي، والمتدرّج ثلاثي الأبعاد.
+خمسة أنماط للأزرار، كل نمط في شاشة حقيقية بالوضعين الفاتح والداكن، مع الخطأ الذي يجب تجنّبه وأسطر CSS الأساسية: المسطّح، والزجاجي، والواجهة الناعمة، والنيو-بروتالي، والمتدرّج ثلاثي الأبعاد.
 
 Chapters / الفصول
 0:00 Flat · الزر المسطّح
@@ -35,4 +35,4 @@ Recherche du 3 décembre 2026.
 Tendances boutons 2026 (neo-brutalism en accent sur un seul CTA, ombre décalée nette sans flou ; Soft UI / neumorphism avec contraste texte 4.5:1 ; glass + dégradés) :
 https://theplusaddons.com/blog/web-design-trends-2026/ · https://theplusaddons.com/blog/neo-brutalism-web-design/ · https://specificit.com.au/button-design-trends-2026/ · https://www.index.dev/blog/ui-ux-design-trends · https://gezar.dk/en/blog/web-design-trends-2026 · https://en.wikipedia.org/wiki/Neumorphism
 Verre (Liquid Glass) et contraste : https://infinum.com/blog/apples-ios-26-liquid-glass-sleek-shiny-and-questionably-accessible/ · https://css-tricks.com/getting-clarity-on-apples-liquid-glass/ · https://www.phonearena.com/news/liquid-glass-was-so-bad-that-apple-will-give-you-another-way-to-tone-it-down_id178795
-Rapports de contraste affichés = calculés (formule WCAG) à partir des couleurs dessinées. Interfaces fictives (formulaire, lecteur vidéo, tarif, virement : aucun produit réel).
+Rapports de contraste affichés = calculés (formule WCAG) à partir des couleurs dessinées. Interfaces fictives (formulaire, carte, tarif, virement : aucun produit réel).
