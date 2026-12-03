@@ -1,6 +1,7 @@
-SHORT YOUTUBE + TIKTOK — How to design a button the right way
+SHORT YOUTUBE — How to design a button the right way
 Format 9:16 · 61 s · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
-Fichiers : video.mp4 · Couverture-TikTok.png · Couverture-YouTube-Shorts.png
+Fichiers : video.mp4 · Couverture-YouTube-Shorts.png
+TikTok : on publie le carrousel (dossier 1-Carrousel-TikTok).
 
 TITRE YOUTUBE SHORTS
 How to design a button the right way | كيف تصمّم زرًّا بالطريقة الصحيحة #shorts
@@ -11,12 +12,6 @@ DESCRIPTION (EN + AR)
 ثماني خطوات لتصميم زر بالطريقة الصحيحة: نص واضح (فعل ثم اسم)، ومساحة لمس كافية، وهوامش على شبكة الثمانية، وتباين لا يقل عن 4.5:1، وكل الحالات، وحالة التحميل، وأيقونة مع نص، وزر أساسي واحد في كل شاشة.
 
 #uidesign #uxdesign #buttondesign #webdesign #learnuiux
-
-LÉGENDE TIKTOK
-How to design a button the right way 🔘
-كيف تصمّم زرًّا بالطريقة الصحيحة؟ ثماني خطوات.
-
-#uidesign #uxdesign #buttondesign #learnuiux #تصميم_واجهات
 
 COMMENTAIRE À ÉPINGLER
 Which step do most apps forget? 👇

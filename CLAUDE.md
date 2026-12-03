@@ -19,4 +19,5 @@ Dialogue en **français**. Vidéos : titre en anglais + sous-titre arabe (traduc
 - Téléphones avec de vraies proportions (environ 1:2,1).
 - Cohérence avec nos propres leçons : une interface sombre montrée en exemple est en **gris foncé, jamais noir pur** ; éviter le look « généré par IA » (barre latérale + 4 cartes arrondies à ombre + accent violet/bleu).
 - Fin : une seule page bleue « Keep it simple. / اجعلها بسيطة. » + « Follow for more UI/UX tutorials / تابعني لمزيد من دروس UI/UX », sans logo.
+- **Répartition des plateformes (déc. 2026)** : TikTok = **carrousel** (images 1080×1920, « SWIPE → / اسحب للمزيد » sur chaque image, 1re image = couverture, fin « Visit my profile »), YouTube = **Short + vidéo longue**. **TikTok : 5 hashtags maximum** par publication.
 - Livrables : dossier par publication dans `livraisons/` + zip (vidéo, couvertures TikTok/Shorts ou miniature YouTube 1280×720, `Textes-publication.txt` EN + AR, chapitres ≥ 10 s pour les vidéos longues).
