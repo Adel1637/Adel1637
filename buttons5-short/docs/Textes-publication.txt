@@ -1,0 +1,25 @@
+SHORT YOUTUBE — The 5 best buttons
+Format 9:16 · 61 s · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : video.mp4 · Couverture-YouTube-Shorts.png
+TikTok : on publie le carrousel (dossier 1-Carrousel-TikTok).
+
+TITRE YOUTUBE SHORTS
+The 5 best buttons (and when to use each) | أفضل 5 أزرار #shorts
+
+DESCRIPTION (EN + AR)
+The 5 button types every app uses, from the most visible to the quietest: filled for the main action, tonal for important steps, outlined for secondary actions, elevated over busy backgrounds, and text for the quietest actions.
+
+خمسة أنواع من الأزرار، من الأوضح إلى الأهدأ: الزر الممتلئ للإجراء الرئيسي، والملوّن الخفيف للخطوات المهمة، والمحدّد للإجراءات الثانوية، والمرتفع فوق الخلفيات المزدحمة، والنصي للإجراءات الأهدأ.
+
+#uidesign #uxdesign #buttondesign #materialdesign #learnuiux
+
+COMMENTAIRE À ÉPINGLER
+Which button do you overuse? 👇
+أيّ زر تستخدمه أكثر من اللازم؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026.
+Material Design 3, boutons (filled, tonal, outlined, elevated, text ; échelle d'emphase ; outlined peut ressembler à un chip ; elevated = tonal + ombre, seulement si une séparation est nécessaire) : https://m3.material.io/components/buttons/guidelines · https://material-web.dev/components/button/ · https://github.com/material-components/material-web/blob/main/docs/components/button.md
+Icon buttons : https://m3.material.io/components/icon-buttons/guidelines
+Actions destructives et annulation (NN/g) : https://www.nngroup.com/articles/confirmation-dialog/
+Interfaces, prix et données fictifs. « Les 5 meilleurs » = les 5 types de boutons de Material 3, classés du plus visible au plus discret.

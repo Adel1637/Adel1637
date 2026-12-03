@@ -1,0 +1,24 @@
+CARROUSEL TIKTOK (mode Photo) — The 5 best buttons
+9 images 1080×1920, dans l'ordre Slide-01 à Slide-09. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle), ou une exception à décider.
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+The 5 best buttons, and when to use each one 🔘
+
+LÉGENDE (EN + AR)
+Filled, tonal, outlined, elevated, text: the 5 button types and when to use each one, plus 2 bonus buttons. Save it for your next screen.
+خمسة أنواع من الأزرار ومتى تستخدم كلًّا منها، مع زرّين إضافيين. احفظها لشاشتك القادمة.
+
+#uidesign #uxdesign #buttondesign #learnuiux #تصميم_واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which button do you overuse? 👇
+أيّ زر تستخدمه أكثر من اللازم؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026.
+Material Design 3, boutons (filled, tonal, outlined, elevated, text ; échelle d'emphase ; outlined peut ressembler à un chip ; elevated = tonal + ombre, seulement si une séparation est nécessaire) : https://m3.material.io/components/buttons/guidelines · https://material-web.dev/components/button/ · https://github.com/material-components/material-web/blob/main/docs/components/button.md
+Icon buttons : https://m3.material.io/components/icon-buttons/guidelines
+Actions destructives et annulation (NN/g) : https://www.nngroup.com/articles/confirmation-dialog/
+Interfaces, prix et données fictifs. « Les 5 meilleurs » = les 5 types de boutons de Material 3, classés du plus visible au plus discret.
