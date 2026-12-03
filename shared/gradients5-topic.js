@@ -127,8 +127,8 @@ export function makeGradients5(M, K) {
   // hero hook: one phone with a rich dark gradient screen rising from the bottom, a soft glow behind it (no list, no spoilers)
   function heroArt(ctx, v, t, long) {
     const W = long ? 1920 : 1080, H = long ? 1080 : 1920;
-    const pw = long ? 450 : 620, ph = pw * 2.1, cx = long ? 1440 : 540, rise = 1 - Math.min(1, spr(v, 0, { stiffness: 120, damping: 18 }) + 0.6);
-    const top = (long ? 190 : 900) + rise * 80;
+    const pw = long ? 380 : 620, ph = pw * 2.1, cx = long ? 1440 : 540, rise = 1 - Math.min(1, spr(v, 0, { stiffness: 120, damping: 18 }) + 0.6);
+    const top = (long ? (1080 - pw * 2.1) / 2 : 900) + rise * 80;
     glow(ctx, cx, top + ph * 0.42, pw * 1.25, false, 0.75 + 0.1 * Math.sin(v * 1.1));
     const x = cx - pw / 2, R = pw * 0.12, b = pw * 0.028;
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 30; rr(ctx, x, top, pw, ph, R, '#2A2B30'); ctx.restore();
