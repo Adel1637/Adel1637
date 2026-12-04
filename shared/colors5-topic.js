@@ -320,7 +320,7 @@ export function makeColors5(M, K) {
 export function colors5Topic(K, Q, long) {
   // [key, title, en, ar, tip, tipAr, mistake title, mistake en, mistake ar]
   const S = [
-    ['navy', ['NAVY +', 'EMERALD.'], 'TRUST AND GROWTH: FOR MONEY APPS.', 'الكحلي مع الزمرّدي: الثقة والنمو لتطبيقات المال.', 'NAVY TEXT ON EMERALD, NOT WHITE.', 'ضع نصًا كحليًا على الزمرّدي، لا نصًا أبيض.', ['MISTAKE:', 'WHITE ON EMERALD.'], 'WHITE TEXT ON BRIGHT GREEN IS HARD TO READ.', 'خطأ شائع: نص أبيض على أخضر فاتح يصعب قراءته.'],
+    ['navy', ['NAVY +', 'EMERALD.'], 'TRUST AND GROWTH: FOR MONEY APPS.', 'الأزرق الكحلي مع الأخضر الزمرّدي: للثقة والنمو في تطبيقات المال.', 'NAVY TEXT ON EMERALD, NOT WHITE.', 'ضع نصًا كحليًا على الزمرّدي، لا نصًا أبيض.', ['MISTAKE:', 'WHITE ON EMERALD.'], 'WHITE TEXT ON BRIGHT GREEN IS HARD TO READ.', 'خطأ شائع: نص أبيض على أخضر فاتح يصعب قراءته.'],
     ['dark', ['DARK GRAY +', 'ELECTRIC BLUE.'], 'DARK MODE FOR TOOLS AND DASHBOARDS.', 'الرمادي الداكن مع الأزرق الكهربائي: للوضع الداكن.', 'DARK GRAY, NEVER PURE BLACK.', 'رمادي داكن، وليس أسود خالصًا.', ['MISTAKE:', 'PURE BLACK.'], 'HARSH CONTRAST, AND THE CARDS DISAPPEAR.', 'خطأ شائع: أسود خالص، فيقسو التباين وتختفي البطاقات.'],
     ['teal', ['DEEP TEAL +', 'SOFT WHITE.'], 'CALM AND CURRENT: A 2026 TREND.', 'الأزرق المخضرّ الداكن مع الأبيض الناعم: من ألوان 2026.', 'TEAL FOR THE MAIN CARD AND THE BUTTON. NOT EVERYWHERE.', 'استخدمه للبطاقة الرئيسية والزر، لا في كل مكان.', ['MISTAKE:', 'TEAL EVERYWHERE.'], 'WHEN EVERYTHING IS TEAL, NOTHING STANDS OUT.', 'خطأ شائع: اللون نفسه في كل مكان، فلا يبرز شيء.'],
     ['sage', ['SAGE +', 'OFF-WHITE.'], 'SOFT AND NATURAL: FOR HEALTH AND WELLNESS.', 'الأخضر المريمي مع الأبيض الهادئ: للصحة والعافية.', 'SAGE FOR SHAPES, DARK GREEN FOR TEXT.', 'المريمي للأشكال، والأخضر الداكن للنص.', ['MISTAKE:', 'SAGE TEXT.'], 'TOO LIGHT: PEOPLE CAN’T READ IT.', 'خطأ شائع: نص بلون فاتح لا يُقرأ.'],
@@ -330,7 +330,7 @@ export function colors5Topic(K, Q, long) {
   let items;
   if (long) { items = []; S.forEach((s, i) => { items.push({ kind: 'style', part: i, title: s[1], en: s[2], ar: s[3], tip: s[4], tipAr: s[5], tipAt: 13, vig: V[s[0]] }); items.push({ kind: 'mistake', part: i, title: s[6], en: s[7], ar: s[8], vig: V[s[0] + 'Mistake'] }); items.push({ kind: 'code', part: i, title: ['THE KEY', 'CSS.'], en: 'YOUR PALETTE AS CSS VARIABLES.', ar: 'لوحة ألوانك على شكل متغيّرات في CSS.', vig: V[s[0] + 'Code'] }); }); }
   else items = S.map((s) => ({ kind: 'style', title: s[1], en: s[2], ar: s[3], tip: s[4], tipAr: s[5], mistake: s[6], mistakeEn: s[7], vig: V[s[0]] }));
-  const PN = [['NAVY + EMERALD', 'الكحلي والزمرّدي'], ['DARK GRAY + BLUE', 'الرمادي الداكن والأزرق'], ['TEAL + SOFT WHITE', 'الأزرق المخضرّ والأبيض'], ['SAGE + OFF-WHITE', 'المريمي والأبيض الهادئ'], ['ONE BLUE + GRAYS', 'أزرق واحد والرماديات']];
+  const PN = [['NAVY + EMERALD', 'الأزرق الكحلي والزمرّدي'], ['DARK GRAY + BLUE', 'الرمادي الداكن والأزرق'], ['TEAL + SOFT WHITE', 'الأزرق المخضرّ والأبيض'], ['SAGE + OFF-WHITE', 'المريمي والأبيض الهادئ'], ['ONE BLUE + GRAYS', 'أزرق واحد والرماديات']];
   return {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex', '500 20px DMSans', '600 20px DMSans', '700 20px DMSans', '500 20px Roboto', '400 20px Geist', '500 20px Geist', '600 20px Geist', '700 20px Geist', '400 20px Figtree', '500 20px Figtree', '600 20px Figtree', '700 20px Figtree', '500 20px Inter', '600 20px Inter', '700 20px Inter'],
     images: { coast: 'assets/photo-coast.jpg' },

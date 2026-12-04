@@ -15,8 +15,10 @@ export function makeKinetic(M) {
   }
   function maskUp(ctx, s, x, y, size, p, o = {}) {
     if (p <= 0) return;
-    ctx.save(); ctx.beginPath(); ctx.rect(-W, y - size * 1.0, W * 3, size * 1.3); ctx.clip();
-    txt(ctx, s, x, y + (1 - p) * size * 1.15, size, o); ctx.restore();
+    // Arabic needs more room under the baseline (the dots of a final ي, ج, ق...), or the mask cuts them off
+    const deep = o.rtl || o.family === F.ar ? 0.62 : 0.3;
+    ctx.save(); ctx.beginPath(); ctx.rect(-W, y - size * 1.0, W * 3, size * (1 + deep)); ctx.clip();
+    txt(ctx, s, x, y + (1 - p) * size * (0.85 + deep), size, o); ctx.restore();
   }
   function measure(ctx, s, size, w = 700, family = F.title) { ctx.font = `${w} ${size}px ${family}`; return ctx.measureText(s).width; }
   const fit = (ctx, s, max, maxW, w = 700, family = F.title) => Math.min(max, Math.floor(max * maxW / measure(ctx, s, max, w, family)));

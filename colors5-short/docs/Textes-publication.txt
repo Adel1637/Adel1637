@@ -9,7 +9,7 @@ How to pick a color combo that works | كيف تختار تركيبة ألوان
 DESCRIPTION (EN + AR)
 5 color combos that work, each on an app screen, with the 60-30-10 split (60% background, 30% main color, 10% accent) and a contrast check: navy + emerald, dark gray + electric blue, deep teal + soft white, sage + off-white, and one blue + grays.
 
-خمس تركيبات ألوان ناجحة، كل واحدة على شاشة تطبيق، مع قاعدة 60-30-10 (‏60% للخلفية، و30% للون الرئيسي، و10% للون المميّز) وفحص التباين: الكحلي مع الزمرّدي، والرمادي الداكن مع الأزرق الكهربائي، والأزرق المخضرّ مع الأبيض الناعم، والأخضر المريمي مع الأبيض الهادئ، وأزرق واحد مع الرماديات.
+خمس تركيبات ألوان ناجحة، كل واحدة على شاشة تطبيق، مع قاعدة 60-30-10 (‏60% للخلفية، و30% للون الرئيسي، و10% للون المميّز) وفحص التباين: الأزرق الكحلي مع الأخضر الزمرّدي، والرمادي الداكن مع الأزرق الكهربائي، والأزرق المخضرّ مع الأبيض الناعم، والأخضر المريمي مع الأبيض الهادئ، وأزرق واحد مع الرماديات.
 
 #uidesign #colorpalette #uxdesign #appdesign #learnuiux
 
