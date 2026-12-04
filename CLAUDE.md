@@ -11,6 +11,7 @@ Dialogue en **français**. Vidéos : titre en anglais + sous-titre arabe (traduc
 - Contenu neutre : jamais ses projets (Safaa, kit RH, Tawzen, modèles Excel). Interfaces fictives et génériques.
 - Aucun chiffre inventé (revenus, vues, abonnés, statistiques). Pas de numéro d'épisode ni d'annonce de l'épisode suivant.
 - Chiffres arabes standard **1, 2, 3** (pas ١، ٢، ٣). Une phrase arabe ne commence pas par un mot latin ou un chiffre.
+- **ي / ى** : le ي final garde ses points (الكحلي، الزمرّدي، الرمادي) ; ى seulement pour les mots qui s'écrivent avec alif maqsoura (على، إلى، حتى، مستوى). Vérifier sur les images rendues que les points ne sont pas coupés (`maskUp` de `shared/kinetic.js` laisse de la place sous l'arabe depuis le 4 déc. 2026).
 - Logos : seulement les fichiers fournis, jamais redessinés (sinon le nom en texte).
 
 ## Forme
