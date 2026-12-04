@@ -1,0 +1,28 @@
+CARROUSEL TIKTOK (mode Photo) — How to pick a color combo
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle), ou une exception à décider.
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to pick a color combo that works 🎨
+
+LÉGENDE (EN + AR)
+5 color combos that work, each on a real-looking app screen, with the 60-30-10 split and a contrast check: navy + emerald, dark gray + electric blue, deep teal + soft white, sage + off-white, and one blue + grays. Save it for your next app.
+خمس تركيبات ألوان ناجحة، كل واحدة على شاشة تطبيق، مع قاعدة 60-30-10 وفحص التباين: الكحلي مع الزمرّدي، والرمادي الداكن مع الأزرق الكهربائي، والأزرق المخضرّ مع الأبيض الناعم، والأخضر المريمي مع الأبيض الهادئ، وأزرق واحد مع الرماديات. احفظها لتطبيقك القادم.
+
+#uidesign #colorpalette #uxdesign #learnuiux #تصميم_واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which combo would you use for your app? 👇
+أيّ تركيبة ستختار لتطبيقك؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 4 décembre 2026. Les codes hex viennent de blogs de design : ce sont des points de départ, pas des standards.
+Bleu marine + émeraude (finance) : https://www.whixframe.com/blog/best-colors-for-apps
+Gris anthracite + bleu électrique (mode sombre) : https://colorspalete.com/blog/best-ui-color-combinations-apps/ (montré sur gris foncé #1F2024, jamais noir pur)
+Sarcelle profonde (WGSN/Coloro « Transformative Teal » 2026) + blanc doux (Pantone 2026 « Cloud Dancer », hex approximatif, les sources divergent) : https://colorcombinations.org/trends/color-trends-2026/ · https://www.cnn.com/2025/12/04/style/pantone-color-of-the-year-2026-intl-scli · https://lunasites.io/blog/website-color-trends-2026
+Vert sauge + blanc cassé (bien-être) : https://sejda.in/blog/best-color-combinations-ui-design-2026 (fond crème remplacé par un blanc cassé neutre)
+Un bleu + une gamme de gris (choix sûr), règle 60-30-10, contraste texte ≥ 4,5:1 : https://gendesigns.ai/blog/mobile-app-color-schemes-2026 · https://updivision.com/blog/post/ui-color-trends-to-watch-in-2026
+Le bleu + violet recommandé par gendesigns est montré comme l'erreur « look IA » (cohérent avec nos leçons).
+Les ratios de contraste affichés sont calculés à partir des codes hex (formule WCAG 2.x), pas inventés.
+Interfaces fictives (Sam, montants, tâches, voyage) : aucun produit réel. Aucune statistique.

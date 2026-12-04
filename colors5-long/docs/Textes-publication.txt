@@ -1,0 +1,42 @@
+VIDÉO LONGUE YOUTUBE — How to pick a color combo
+Format 16:9 · 4:15 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : How-to-pick-a-color-combo.mp4 · Miniature-YouTube.png (1280×720)
+
+TITRE YOUTUBE
+How to pick a color combo that works (60-30-10, contrast, CSS) | كيف تختار تركيبة ألوان ناجحة؟
+
+DESCRIPTION (EN + AR)
+5 color combos that work, each on an app screen, with the mistake to avoid and the palette as CSS variables: navy + emerald, dark gray + electric blue, deep teal + soft white, sage + off-white, and one blue + grays. The method: split 60-30-10 (background, main color, accent), then check text contrast (at least 4.5:1).
+
+خمس تركيبات ألوان ناجحة، كل واحدة على شاشة تطبيق، مع الخطأ الذي يجب تجنّبه ولوحة الألوان على شكل متغيّرات CSS. الطريقة: قسّم الألوان 60-30-10 (الخلفية، واللون الرئيسي، واللون المميّز)، ثم تحقّق من تباين النص (‏4.5:1 على الأقل).
+
+Chapters / الفصول
+0:00 Navy + emerald · الكحلي والزمرّدي
+0:51 Dark gray + electric blue · الرمادي الداكن والأزرق
+1:39 Deep teal + soft white · الأزرق المخضرّ والأبيض
+2:27 Sage + off-white · المريمي والأبيض الهادئ
+3:15 One blue + grays · أزرق واحد والرماديات
+4:02 Recap · ملخّص
+
+#uidesign #colorpalette #uxdesign #appdesign #learnuiux
+
+TAGS
+color combinations, ui color palette, 60-30-10 rule, color contrast, wcag contrast, dark mode colors, navy and emerald, teal and white, sage green palette, css variables colors, app color scheme, learn ui ux, تركيبات الألوان, تصميم الواجهات
+
+COMMENTAIRE À ÉPINGLER
+Which combo would you use for your app? 👇
+أيّ تركيبة ستختار لتطبيقك؟ 👇
+
+PLAYLIST
+Learn UI/UX
+
+SOURCES (vérification, ne pas publier)
+Recherche du 4 décembre 2026. Les codes hex viennent de blogs de design : ce sont des points de départ, pas des standards.
+Bleu marine + émeraude (finance) : https://www.whixframe.com/blog/best-colors-for-apps
+Gris anthracite + bleu électrique (mode sombre) : https://colorspalete.com/blog/best-ui-color-combinations-apps/ (montré sur gris foncé #1F2024, jamais noir pur)
+Sarcelle profonde (WGSN/Coloro « Transformative Teal » 2026) + blanc doux (Pantone 2026 « Cloud Dancer », hex approximatif, les sources divergent) : https://colorcombinations.org/trends/color-trends-2026/ · https://www.cnn.com/2025/12/04/style/pantone-color-of-the-year-2026-intl-scli · https://lunasites.io/blog/website-color-trends-2026
+Vert sauge + blanc cassé (bien-être) : https://sejda.in/blog/best-color-combinations-ui-design-2026 (fond crème remplacé par un blanc cassé neutre)
+Un bleu + une gamme de gris (choix sûr), règle 60-30-10, contraste texte ≥ 4,5:1 : https://gendesigns.ai/blog/mobile-app-color-schemes-2026 · https://updivision.com/blog/post/ui-color-trends-to-watch-in-2026
+Le bleu + violet recommandé par gendesigns est montré comme l'erreur « look IA » (cohérent avec nos leçons).
+Les ratios de contraste affichés sont calculés à partir des codes hex (formule WCAG 2.x), pas inventés.
+Interfaces fictives (Sam, montants, tâches, voyage) : aucun produit réel. Aucune statistique.
