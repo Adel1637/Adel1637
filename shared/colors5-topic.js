@@ -33,9 +33,10 @@ export function makeColors5(M, K) {
 
   // ---------- app screens, drawn 440 units wide ----------
   // Each fictional app has its own type and platform, like real products (not one template):
-  // finance = Archivo (iOS) · project tool = Roboto, Material 3 (Android) · trips = Fraunces + Work Sans (iOS)
-  // sleep = Instrument Serif + Work Sans (iOS) · tasks = Hanken Grotesk, iOS list (blue only on what you tap).
-  const AF = { arch: 'Archivo', rob: 'Roboto', fra: 'Fraunces', work: 'WorkSans', hk: 'Hanken', ser: 'Serif' };
+  // modern UI faces (2026 shortlists: Inter, Geist, DM Sans, Figtree):
+  // finance = DM Sans (iOS) · project tool = Geist, Material 3 (Android) · trips = Figtree (iOS)
+  // sleep = Inter (iOS) · tasks = Inter, iOS list (blue only on what you tap).
+  const AF = { fin: 'DMSans', rob: 'Roboto', tool: 'Geist', trip: 'Figtree', sleep: 'Inter', task: 'Inter' };
   const ln = (c, col, w, pts, close = false, fill = null) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); if (close) c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } else c.stroke(); c.restore(); };
   function statusIOS(c, col, fam) {
     T(c, '9:41', 44, 41, 17, 600, col, 'left', fam);
@@ -79,7 +80,7 @@ export function makeColors5(M, K) {
   const SCR = {};
   // finance (Archivo, iOS) — navy card, emerald for what grows, navy text on emerald
   SCR.navy = (c, v, o, H) => {
-    const N = '#0A2342', G = '#10B981', dim = '#667085', fa = AF.arch;
+    const N = '#0A2342', G = '#10B981', dim = '#667085', fa = AF.fin;
     c.fillStyle = '#F5F7FA'; c.fillRect(0, 0, 440, H); statusIOS(c, N, fa);
     T(c, 'Wallet', 24, 128, 32, 700, N, 'left', fa); icon.bell(c, 398, 114, N);
     rr(c, 24, 154, 392, 232, 16, N);
@@ -108,9 +109,9 @@ export function makeColors5(M, K) {
   };
   // project tool (Roboto, Material 3, Android) — dark gray layers, blue only for fills (progress, FAB, indicator)
   SCR.dark = (c, v, o, H) => {
-    const blk = o.black, bg = blk ? '#000000' : '#1F2024', sf = blk ? '#000000' : '#2A2B30', A = '#3B82F6', tx = blk ? '#FFFFFF' : '#E6E6EA', dim = '#A3A3AC', fr = AF.rob;
+    const blk = o.black, bg = blk ? '#000000' : '#1F2024', sf = blk ? '#000000' : '#2A2B30', A = '#3B82F6', tx = blk ? '#FFFFFF' : '#E6E6EA', dim = '#A3A3AC', fr = AF.tool;
     c.fillStyle = bg; c.fillRect(0, 0, 440, H); statusAndroid(c, tx);
-    icon.menu(c, 36, 96, tx); T(c, 'Projects', 72, 105, 24, 400, tx, 'left', fr); icon.search(c, 360, 96, tx); icon.dots(c, 408, 96, tx);
+    icon.menu(c, 36, 96, tx); T(c, 'Projects', 72, 105, 23, 600, tx, 'left', fr); icon.search(c, 360, 96, tx); icon.dots(c, 408, 96, tx);
     let x = 24; [['All', true], ['Active'], ['Done']].forEach(([s, on]) => { c.font = `500 15px ${fr}`; const w = c.measureText(s).width + (on ? 52 : 34); rr(c, x, 136, w, 36, 8, on ? (blk ? '#0D0D0D' : '#34363D') : null, on ? null : (blk ? '#262626' : '#4A4B52'), 1.2); if (on) ln(c, tx, 2, [[x + 14, 154], [x + 19, 159], [x + 28, 149]]); T(c, s, x + (on ? 36 : 17), 159, 15, 500, tx, 'left', fr); x += w + 10; });
     const g = o.still ? 1 : ez(v, 1.0, 2.6, E.outCubic);
     [['Website refresh', '12 of 18 tasks', 0.66, 'Dec 12'], ['Mobile app v2', '5 of 20 tasks', 0.25, 'Jan 8'], ['Brand guidelines', '9 of 10 tasks', 0.9, 'Dec 6'], ['Onboarding emails', '3 of 7 tasks', 0.43, 'Jan 15']].forEach(([a, b, f, d], i) => {
@@ -126,38 +127,38 @@ export function makeColors5(M, K) {
   };
   // trips (Fraunces + Work Sans, iOS) — a real photo, a deep teal itinerary, mint for small highlights
   SCR.teal = (c, v, o, H) => {
-    const all = o.tealAll, TL = '#115E59', MINT = '#99F6E4', ink = all ? '#FFFFFF' : '#0F3D3A', dim = all ? '#A7D3CE' : '#5B6664', fs = AF.fra, fw = AF.work;
+    const all = o.tealAll, TL = '#115E59', MINT = '#99F6E4', ink = all ? '#FFFFFF' : '#0F3D3A', dim = all ? '#A7D3CE' : '#5B6664', fs = AF.trip, fw = AF.trip;
     c.fillStyle = all ? TL : '#F0EEE9'; c.fillRect(0, 0, 440, H); statusIOS(c, ink, fw);
-    T(c, 'Trips', 24, 130, 36, 600, ink, 'left', fs); circle(c, 396, 116, 18, null, all ? '#A7D3CE' : '#B8C4C1', 1.6); icon.plus(c, 396, 116, ink, 7);
+    T(c, 'Trips', 24, 130, 33, 700, ink, 'left', fs); circle(c, 396, 116, 18, null, all ? '#A7D3CE' : '#B8C4C1', 1.6); icon.plus(c, 396, 116, ink, 7);
     rr(c, 24, 150, 392, 38, 10, all ? '#0F4F4B' : '#E3E7E4'); rr(c, 27, 153, 193, 32, 8, all ? '#167069' : '#FFFFFF'); T(c, 'Upcoming', 123, 175, 14.5, 600, ink, 'center', fw); T(c, 'Past', 318, 175, 14.5, 500, dim, 'center', fw);
     c.save(); c.beginPath(); c.roundRect(24, 202, 392, 236, 18); c.clip();
     const im = K.IMGS && K.IMGS.coast; if (im) { const s = Math.max(392 / im.width, 236 / im.height) * (1.04 + 0.02 * Math.sin(v * 0.3)), dw = im.width * s, dh = im.height * s; c.drawImage(im, 24 - (dw - 392) / 2, 202 - (dh - 236) * 0.45, dw, dh); } else { c.fillStyle = '#5B6B78'; c.fillRect(24, 202, 392, 236); }
     const g = c.createLinearGradient(0, 290, 0, 438); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.68)'); c.fillStyle = g; c.fillRect(24, 202, 392, 236); c.restore();
     const cp = o.still ? 1 : sp(v, 1.6); if (cp > 0) { c.save(); c.globalAlpha *= cp; c.font = `600 13px ${fw}`; const w = c.measureText('Confirmed').width + 24; rr(c, 40, 218, w, 26, 13, MINT); T(c, 'Confirmed', 52, 236, 13, 600, TL, 'left', fw); c.restore(); }
-    T(c, 'Coastal cabin', 42, 396, 26, 600, '#FFFFFF', 'left', fs); T(c, 'Fri 12 – Sun 14 · 2 guests', 42, 422, 14.5, 500, '#E6ECEB', 'left', fw);
+    T(c, 'Coastal cabin', 42, 396, 24, 700, '#FFFFFF', 'left', fs); T(c, 'Fri 12 – Sun 14 · 2 guests', 42, 422, 14.5, 500, '#E6ECEB', 'left', fw);
     rr(c, 24, 454, 392, 250, 18, all ? '#0F4F4B' : TL);
-    T(c, 'Itinerary', 44, 492, 21, 600, '#FFFFFF', 'left', fs);
+    T(c, 'Itinerary', 44, 492, 19, 700, '#FFFFFF', 'left', fs);
     [['08:20', 'Train to the coast', 'Platform 4'], ['15:00', 'Check-in', 'Keys in the lockbox'], ['Sat 10:00', 'Cliff walk', '6 km loop']].forEach(([tm, a, b], i) => { const y = 516 + i * 60; if (i) rr(c, 44, y - 6, 352, 1, 0, 'rgba(255,255,255,0.16)'); T(c, tm, 44, y + 24, 14, 600, MINT, 'left', fw); T(c, a, 136, y + 24, 16.5, 600, '#FFFFFF', 'left', fw); T(c, b, 136, y + 44, 13, 400, '#BFDCD8', 'left', fw); });
     const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; rr(c, 24, 722, 392, 54, 27, all ? '#0B3F3C' : TL); c.restore(); T(c, 'View booking', 220, 755, 17, 600, '#FFFFFF', 'center', fw);
     tabBar(c, H, [['globe', 'Explore'], ['bag', 'Trips'], ['heart', 'Saved'], ['user', 'Profile']], 1, all ? '#FFFFFF' : TL, all ? '#7FB3AD' : '#8C9593', fw, all ? '#0F4F4B' : '#F7F6F3', all ? '#0B3F3C' : '#E2E0DA'); homeBar(c, H, ink);
   };
   // sleep (Instrument Serif + Work Sans, iOS) — sage for shapes (ring, bars), dark green for text and the button
   SCR.sage = (c, v, o, H) => {
-    const S = '#87A87A', D = '#2F4A3A', st = o.sageText, tx = st ? S : D, dim = st ? '#A9BBA2' : '#5E6F63', fw = AF.work, fs = AF.ser;
+    const S = '#87A87A', D = '#2F4A3A', st = o.sageText, tx = st ? S : D, dim = st ? '#A9BBA2' : '#5E6F63', fw = AF.sleep, fs = AF.sleep;
     c.fillStyle = '#F7F8F5'; c.fillRect(0, 0, 440, H); statusIOS(c, D, fw);
-    T(c, 'Sleep', 24, 134, 46, 400, tx, 'left', fs); T(c, 'Thu, Dec 4', 416, 130, 15, 500, dim, 'right', fw);
+    T(c, 'Sleep', 24, 132, 34, 700, tx, 'left', fs); T(c, 'Thu, Dec 4', 416, 130, 15, 500, dim, 'right', fw);
     const g = o.still ? 1 : ez(v, 1.0, 2.4, E.outCubic), cx = 220, cy = 290;
     c.save(); c.lineCap = 'round'; c.lineWidth = 16; c.strokeStyle = '#E3E9DF'; c.beginPath(); c.arc(cx, cy, 98, 0, TAU); c.stroke(); c.strokeStyle = S; c.beginPath(); c.arc(cx, cy, 98, -Math.PI / 2, -Math.PI / 2 + TAU * 0.96 * g); c.stroke(); c.restore();
-    T(c, '7h 40m', cx, cy + 12, 46, 400, tx, 'center', fs); T(c, 'of 8h goal', cx, cy + 42, 14, 500, dim, 'center', fw);
+    T(c, '7h 40m', cx, cy + 12, 40, 700, tx, 'center', fs); T(c, 'of 8h goal', cx, cy + 42, 14, 500, dim, 'center', fw);
     T(c, 'This week', 24, 440, 16, 600, tx, 'left', fw);
     [0.62, 0.75, 0.55, 0.8, 0.7, 0.85, 0.92].forEach((q, i) => { const x = 34 + i * 56, h = 96 * q * Math.min(1, Math.max(0, g * 1.6 - i * 0.09)); if (h > 1) rr(c, x, 560 - h, 30, h, 15, i === 6 ? D : S); T(c, 'MTWTFSS'[i], x + 15, 584, 13, 600, dim, 'center', fw); });
-    [['moon', 'Bedtime', '22:45', 24], ['sun', 'Wake up', '06:30', 228]].forEach(([k, a, b, x]) => { rr(c, x, 606, 188, 96, 16, '#FFFFFF', '#E4E8E1', 1.2); icon[k](c, x + 26, 636, S, '#FFFFFF'); T(c, a, x + 46, 641, 14, 500, dim, 'left', fw); T(c, b, x + 20, 684, 28, 400, tx, 'left', fs); });
+    [['moon', 'Bedtime', '22:45', 24], ['sun', 'Wake up', '06:30', 228]].forEach(([k, a, b, x]) => { rr(c, x, 606, 188, 96, 16, '#FFFFFF', '#E4E8E1', 1.2); icon[k](c, x + 26, 636, S, '#FFFFFF'); T(c, a, x + 46, 641, 14, 500, dim, 'left', fw); T(c, b, x + 20, 684, 26, 700, tx, 'left', fs); });
     const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; rr(c, 24, 722, 392, 56, 28, st ? S : D); c.restore(); T(c, 'Start wind-down', 220, 756, 17, 600, '#FFFFFF', 'center', fw);
     tabBar(c, H, [['moon', 'Sleep'], ['chart', 'Trends'], ['user', 'Profile']], 0, tx, '#9AA79C', fw, '#FFFFFF', '#E4E8E1'); homeBar(c, H, D);
   };
   // tasks (Hanken Grotesk, iOS list) — white and grays; blue only on what you tap (ai: blue + violet gradients everywhere)
   SCR.blue = (c, v, o, H) => {
-    const B = '#2563EB', ink = '#111827', dim = '#6B7280', ai = o.ai, fh = AF.hk;
+    const B = '#2563EB', ink = '#111827', dim = '#6B7280', ai = o.ai, fh = AF.task;
     const grad = (x, y, w, h) => { const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#7C3AED'); g.addColorStop(1, '#2563EB'); return g; };
     c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, 440, H);
     if (ai) { const g = c.createRadialGradient(360, 90, 0, 360, 90, 280); g.addColorStop(0, 'rgba(124,58,237,0.26)'); g.addColorStop(1, 'rgba(124,58,237,0)'); c.fillStyle = g; c.fillRect(0, 0, 440, 420); }
@@ -331,7 +332,7 @@ export function colors5Topic(K, Q, long) {
   else items = S.map((s) => ({ kind: 'style', title: s[1], en: s[2], ar: s[3], tip: s[4], tipAr: s[5], mistake: s[6], mistakeEn: s[7], vig: V[s[0]] }));
   const PN = [['NAVY + EMERALD', 'الكحلي والزمرّدي'], ['DARK GRAY + BLUE', 'الرمادي الداكن والأزرق'], ['TEAL + SOFT WHITE', 'الأزرق المخضرّ والأبيض'], ['SAGE + OFF-WHITE', 'المريمي والأبيض الهادئ'], ['ONE BLUE + GRAYS', 'أزرق واحد والرماديات']];
   return {
-    fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex', '500 20px Archivo', '600 20px Archivo', '700 20px Archivo', '400 20px Roboto', '500 20px Roboto', '700 20px Roboto', '600 20px Fraunces', '400 20px WorkSans', '500 20px WorkSans', '600 20px WorkSans', '500 20px Hanken', '600 20px Hanken', '700 20px Hanken', '400 40px Serif'],
+    fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex', '500 20px DMSans', '600 20px DMSans', '700 20px DMSans', '500 20px Roboto', '400 20px Geist', '500 20px Geist', '600 20px Geist', '700 20px Geist', '400 20px Figtree', '500 20px Figtree', '600 20px Figtree', '700 20px Figtree', '500 20px Inter', '600 20px Inter', '700 20px Inter'],
     images: { coast: 'assets/photo-coast.jpg' },
     span: long ? 32 : 20, hookLen: long ? 8 : 6,
     hook: { style: 'cover', lines: ['HOW TO PICK', 'A COLOR COMBO?'], accent: 'COLOR COMBO?', ar: 'كيف تختار تركيبة ألوان تنجح في واجهتك؟', en: long ? 'FIVE COMBOS THAT WORK, AND WHY.' : undefined, art: Q.heroArt, hits: Q.hookHits || [], tags: [] },
