@@ -32,118 +32,168 @@ export function makeColors5(M, K) {
   const KEYS = ['navy', 'dark', 'teal', 'sage', 'blue'];
 
   // ---------- app screens, drawn 440 units wide ----------
-  const SCR = {};
-  // finance — navy card, emerald for what grows, navy text on emerald
-  SCR.navy = (c, v, o, H) => {
-    const N = '#0A2342', G = '#10B981', dim = '#5B6478';
-    c.fillStyle = '#F5F7FA'; c.fillRect(0, 0, 440, H);
-    T(c, 'Good morning,', 28, 104, 19, 500, dim); T(c, 'Sam', 28, 140, 30, 700, N);
-    circle(c, 392, 116, 24, N); T(c, 'S', 392, 124, 22, 700, '#FFFFFF', 'center');
-    rr(c, 24, 170, 392, 218, 22, N);
-    T(c, 'Total balance', 48, 214, 17, 500, '#A9B8D0'); T(c, '$12,480.00', 48, 266, 40, 700, '#FFFFFF');
-    pillT(c, '+ $320.00 this month', 48, 284, G, N, 15);
-    const pts = [0.55, 0.62, 0.5, 0.66, 0.6, 0.74, 0.7, 0.86, 0.8, 0.95], p = o.still ? 1 : ez(v, 1.0, 2.6, E.inOutCubic);
-    if (p > 0) {
-      const x0 = 210, w = 182, y0 = 372, h = 70, n = pts.length - 1, upto = p * n;
-      c.save(); c.beginPath(); c.rect(x0, y0 - h - 6, w * p + 4, h + 10); c.clip();
-      c.beginPath(); pts.forEach((q, i) => { const x = x0 + (w * i) / n, y = y0 - q * h; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.lineTo(x0 + w, y0); c.lineTo(x0, y0); c.closePath(); c.fillStyle = 'rgba(16,185,129,0.16)'; c.fill();
-      c.beginPath(); pts.forEach((q, i) => { const x = x0 + (w * i) / n, y = y0 - q * h; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.strokeStyle = G; c.lineWidth = 3.5; c.lineJoin = 'round'; c.stroke(); c.restore();
-      const i0 = Math.min(n, Math.floor(upto)), f = upto - i0, q = i0 < n ? pts[i0] + (pts[i0 + 1] - pts[i0]) * f : pts[n];
-      circle(c, x0 + (w * upto) / n, y0 - q * h, 6, G, '#0A2342', 3);
-    }
-    ['Send', 'Request', 'Top up'].forEach((s, i) => { const x = 24 + i * 136; rr(c, x, 410, 120, 92, 16, '#FFFFFF', '#E2E6EE', 1.5); circle(c, x + 60, 442, 16, '#E7ECF3'); c.save(); c.strokeStyle = N; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); if (i === 0) { c.moveTo(x + 53, 449); c.lineTo(x + 67, 435); c.moveTo(x + 58, 435); c.lineTo(x + 67, 435); c.lineTo(x + 67, 444); } else if (i === 1) { c.moveTo(x + 67, 435); c.lineTo(x + 53, 449); c.moveTo(x + 53, 440); c.lineTo(x + 53, 449); c.lineTo(x + 62, 449); } else { c.moveTo(x + 60, 434); c.lineTo(x + 60, 450); c.moveTo(x + 52, 442); c.lineTo(x + 68, 442); } c.stroke(); c.restore(); T(c, s, x + 60, 486, 16, 600, N, 'center'); });
-    T(c, 'Recent', 28, 552, 22, 700, N);
-    [['Groceries', 'Today', '-$42.10', false], ['Salary', 'Monday', '+$2,400.00', true], ['Coffee', 'Monday', '-$4.50', false]].forEach(([a, b, amt, pos], i) => {
-      const y = 572 + i * 78; rr(c, 24, y, 392, 68, 14, '#FFFFFF'); circle(c, 60, y + 34, 18, pos ? 'rgba(16,185,129,0.18)' : '#E7ECF3');
-      T(c, a, 90, y + 30, 18, 600, N); T(c, b, 90, y + 52, 14, 500, dim);
-      if (pos) { c.font = `700 15px ${F.title}`; const w = c.measureText(amt).width + 21; pillT(c, amt, 400 - w, y + 20, G, N, 15); } else T(c, amt, 400, y + 40, 17, 600, N, 'right');
-    });
-    const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; rr(c, 24, 822, 392, 64, 16, G); c.restore(); T(c, 'Send money', 220, 861, 20, 700, o.btnWhite ? '#FFFFFF' : N, 'center');
+  // Each fictional app has its own type and platform, like real products (not one template):
+  // finance = Archivo (iOS) · project tool = Roboto, Material 3 (Android) · trips = Fraunces + Work Sans (iOS)
+  // sleep = Instrument Serif + Work Sans (iOS) · tasks = Hanken Grotesk, iOS list (blue only on what you tap).
+  const AF = { arch: 'Archivo', rob: 'Roboto', fra: 'Fraunces', work: 'WorkSans', hk: 'Hanken', ser: 'Serif' };
+  const ln = (c, col, w, pts, close = false, fill = null) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); if (close) c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } else c.stroke(); c.restore(); };
+  function statusIOS(c, col, fam) {
+    T(c, '9:41', 44, 41, 17, 600, col, 'left', fam);
+    rr(c, 160, 14, 120, 34, 17, '#0B0B0D');
+    [5, 7.5, 10, 12.5].forEach((h, i) => rr(c, 328 + i * 5.5, 41 - h, 3.6, h, 1, col));
+    c.save(); c.strokeStyle = col; c.lineWidth = 2.4; c.lineCap = 'round'; [10, 6].forEach((r) => { c.beginPath(); c.arc(365, 42, r, -Math.PI * 0.78, -Math.PI * 0.22); c.stroke(); }); c.fillStyle = col; c.beginPath(); c.arc(365, 41, 2, 0, TAU); c.fill(); c.restore();
+    c.save(); c.globalAlpha = 0.4; rr(c, 383, 29, 27, 13, 4, null, col, 1.4); rr(c, 411.5, 33, 2, 5, 1, col); c.restore(); rr(c, 385.5, 31.5, 19, 8, 2, col);
+  }
+  function statusAndroid(c, col) {
+    T(c, '9:41', 30, 38, 16, 500, col, 'left', AF.rob);
+    circle(c, 220, 30, 9, '#050505');
+    c.save(); c.fillStyle = col; c.beginPath(); c.moveTo(370, 38); c.arc(370, 38, 12, -Math.PI * 0.75, -Math.PI * 0.25); c.closePath(); c.fill(); c.restore();
+    rr(c, 392, 25, 10, 15, 2, col); rr(c, 395, 23, 4, 2, 1, col);
+  }
+  const homeBar = (c, H, col) => rr(c, 150, H - 16, 140, 5, 2.5, col);
+  const icon = {
+    bell: (c, x, y, col) => { ln(c, col, 2.2, [[x - 8, y + 6], [x - 6, y + 3], [x - 6, y - 3]]); c.save(); c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); c.arc(x, y - 3, 6, Math.PI, 0); c.stroke(); c.restore(); ln(c, col, 2.2, [[x + 6, y - 3], [x + 6, y + 3], [x + 8, y + 6], [x - 8, y + 6]]); ln(c, col, 2.2, [[x - 2, y + 10], [x + 2, y + 10]]); },
+    home: (c, x, y, col, on) => ln(c, col, 2.2, [[x - 10, y - 1], [x, y - 10], [x + 10, y - 1], [x + 8, y - 1], [x + 8, y + 9], [x - 8, y + 9], [x - 8, y - 1]], true, on ? col : null),
+    card: (c, x, y, col) => { rr(c, x - 11, y - 8, 22, 16, 3, null, col, 2.2); ln(c, col, 2.2, [[x - 11, y - 2], [x + 11, y - 2]]); },
+    chart: (c, x, y, col) => { ln(c, col, 2.4, [[x - 8, y + 8], [x - 8, y + 1]]); ln(c, col, 2.4, [[x, y + 8], [x, y - 8]]); ln(c, col, 2.4, [[x + 8, y + 8], [x + 8, y - 3]]); },
+    user: (c, x, y, col) => { circle(c, x, y - 4, 5, null, col, 2.2); c.save(); c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); c.arc(x, y + 11, 10, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); c.restore(); },
+    search: (c, x, y, col) => { circle(c, x - 2, y - 2, 7, null, col, 2.2); ln(c, col, 2.2, [[x + 3, y + 3], [x + 8, y + 8]]); },
+    menu: (c, x, y, col) => [-6, 0, 6].forEach((d) => ln(c, col, 2.2, [[x - 9, y + d], [x + 9, y + d]])),
+    dots: (c, x, y, col) => [-6, 0, 6].forEach((d) => circle(c, x, y + d, 2, col)),
+    plus: (c, x, y, col, s = 9) => { ln(c, col, 2.6, [[x - s, y], [x + s, y]]); ln(c, col, 2.6, [[x, y - s], [x, y + s]]); },
+    globe: (c, x, y, col) => { circle(c, x, y, 9, null, col, 2.2); ln(c, col, 2, [[x - 9, y], [x + 9, y]]); c.save(); c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, 4, 9, 0, 0, TAU); c.stroke(); c.restore(); },
+    heart: (c, x, y, col) => { c.save(); c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x, y + 8); c.bezierCurveTo(x - 14, y - 2, x - 6, y - 12, x, y - 4); c.bezierCurveTo(x + 6, y - 12, x + 14, y - 2, x, y + 8); c.stroke(); c.restore(); },
+    bag: (c, x, y, col) => { rr(c, x - 9, y - 5, 18, 14, 3, null, col, 2.2); c.save(); c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); c.arc(x, y - 5, 4.5, Math.PI, 0); c.stroke(); c.restore(); },
+    moon: (c, x, y, col, bg) => { circle(c, x, y, 9, col); circle(c, x + 5, y - 4, 8, bg); },
+    sun: (c, x, y, col) => { circle(c, x, y, 5, null, col, 2.2); for (let i = 0; i < 8; i++) { const a = (i * TAU) / 8; ln(c, col, 2, [[x + Math.cos(a) * 8, y + Math.sin(a) * 8], [x + Math.cos(a) * 11, y + Math.sin(a) * 11]]); } },
+    list: (c, x, y, col) => [-6, 0, 6].forEach((d) => { circle(c, x - 8, y + d, 1.8, col); ln(c, col, 2.2, [[x - 3, y + d], [x + 9, y + d]]); }),
+    cal: (c, x, y, col) => { rr(c, x - 9, y - 7, 18, 16, 3, null, col, 2.2); ln(c, col, 2.2, [[x - 9, y - 2], [x + 9, y - 2]]); },
+    gear: (c, x, y, col) => { circle(c, x, y, 4, null, col, 2.2); for (let i = 0; i < 6; i++) { const a = (i * TAU) / 6; ln(c, col, 3, [[x + Math.cos(a) * 7.5, y + Math.sin(a) * 7.5], [x + Math.cos(a) * 10, y + Math.sin(a) * 10]]); } circle(c, x, y, 8, null, col, 2); },
+    inbox: (c, x, y, col) => { ln(c, col, 2.2, [[x - 10, y + 1], [x - 10, y + 8], [x + 10, y + 8], [x + 10, y + 1], [x + 7, y - 8], [x - 7, y - 8], [x - 10, y + 1], [x - 4, y + 1], [x - 2, y + 4], [x + 2, y + 4], [x + 4, y + 1], [x + 10, y + 1]]); },
   };
-  // project tool, dark mode — dark gray layers, blue only for fills (progress, the + button)
-  SCR.dark = (c, v, o, H) => {
-    const blk = o.black, bg = blk ? '#000000' : '#1F2024', sf = blk ? '#000000' : '#2A2B30', A = '#3B82F6', tx = blk ? '#FFFFFF' : '#EDEDF0', dim = '#A3A3AC';
-    c.fillStyle = bg; c.fillRect(0, 0, 440, H);
-    T(c, 'Projects', 28, 124, 30, 700, tx); T(c, '3 active', 28, 154, 17, 500, dim);
-    circle(c, 392, 116, 22, blk ? '#111111' : '#34353B'); T(c, 'S', 392, 124, 20, 700, tx, 'center');
-    rr(c, 24, 180, 392, 52, 12, sf, blk ? '#1A1A1A' : null, 1.5); circle(c, 52, 204, 8, null, '#8A8B93', 2.2); c.save(); c.strokeStyle = '#8A8B93'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(58, 210); c.lineTo(64, 216); c.stroke(); c.restore(); T(c, 'Search projects', 76, 213, 17, 500, '#8A8B93');
-    ['All', 'Active', 'Done'].forEach((s, i) => T(c, s, 28 + [0, 62, 148][i], 278, 17, 600, i === 0 ? tx : dim)); rr(c, 28, 290, 26, 3, 1.5, A); rr(c, 24, 296, 392, 1, 0, blk ? '#161616' : '#34353B');
-    const g = o.still ? 1 : ez(v, 1.0, 2.6, E.outCubic);
-    [['Website refresh', '12 of 18 tasks', 0.66], ['Mobile app', '5 of 20 tasks', 0.25], ['Brand guide', '9 of 10 tasks', 0.9]].forEach(([a, b, f], i) => {
-      const y = 316 + i * 140; rr(c, 24, y, 392, 124, 18, sf, blk ? '#1C1C1C' : null, 1.5);
-      T(c, a, 48, y + 44, 20, 600, tx); T(c, b, 48, y + 70, 15, 500, dim);
-      rr(c, 48, y + 92, 344, 8, 4, blk ? '#151515' : '#3A3B42'); rr(c, 48, y + 92, Math.max(8, 344 * f * g), 8, 4, A);
-      circle(c, 372, y + 40, 13, '#4A4B52', sf, 3); circle(c, 352, y + 40, 13, '#5B5C63', sf, 3);
-    });
-    const pr = o.press || 0; circle(c, 370, 860 + pr * 2, 32 - pr * 2, A); c.save(); c.strokeStyle = '#FFFFFF'; c.lineWidth = 3.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(370, 848); c.lineTo(370, 872); c.moveTo(358, 860); c.lineTo(382, 860); c.stroke(); c.restore();
-  };
-  // trips — a deep teal card on a soft white, mint for the small highlight
-  SCR.teal = (c, v, o, H) => {
-    const all = o.tealAll, TL = '#115E59', MINT = '#99F6E4', ink = all ? '#FFFFFF' : '#134E4A', dim = all ? '#A7D3CE' : '#52605E';
-    c.fillStyle = all ? TL : '#F0EEE9'; c.fillRect(0, 0, 440, H);
-    T(c, 'Your trips', 28, 124, 30, 700, ink); T(c, '1 upcoming', 28, 154, 17, 500, dim);
-    circle(c, 392, 116, 22, all ? '#0F4F4B' : '#DDEBE8'); T(c, 'S', 392, 124, 20, 700, all ? '#FFFFFF' : TL, 'center');
-    c.save(); c.beginPath(); c.roundRect(24, 180, 392, 290, 22); c.clip(); c.fillStyle = all ? '#0F4F4B' : TL; c.fillRect(24, 180, 392, 290);
-    const dr = Math.sin(v * 0.6) * 6;
-    c.fillStyle = 'rgba(20,184,166,0.28)'; c.beginPath(); c.moveTo(24, 470); c.lineTo(24, 404); c.quadraticCurveTo(130 + dr, 350, 250, 396); c.quadraticCurveTo(340, 430, 416, 380); c.lineTo(416, 470); c.fill();
-    c.fillStyle = 'rgba(8,47,44,0.55)'; c.beginPath(); c.moveTo(24, 470); c.lineTo(24, 440); c.quadraticCurveTo(170, 392 - dr, 300, 432); c.quadraticCurveTo(370, 452, 416, 428); c.lineTo(416, 470); c.fill();
-    c.restore();
-    const cp = o.still ? 1 : sp(v, 1.6); if (cp > 0) { c.save(); c.globalAlpha *= cp; pillT(c, 'Confirmed', 48, 204, MINT, TL, 15); c.restore(); }
-    T(c, 'Cabin by the lake', 48, 292, 28, 700, '#FFFFFF'); T(c, 'Fri 12 – Sun 14 · 2 guests', 48, 324, 17, 500, '#CCE7E4');
-    T(c, 'Plan', 28, 516, 22, 700, ink);
-    [['12', 'Train to the coast', 'Fri · 08:20'], ['12', 'Check-in', 'Fri · 15:00'], ['13', 'Lake walk', 'Sat · 10:00']].forEach(([d, a, b], i) => {
-      const y = 536 + i * 84; rr(c, 24, y, 392, 72, 16, all ? '#0F4F4B' : '#FFFFFF'); rr(c, 40, y + 12, 48, 48, 12, all ? '#134E4A' : '#DDEBE8'); T(c, d, 64, y + 43, 19, 700, all ? '#FFFFFF' : TL, 'center');
-      T(c, a, 104, y + 32, 18, 600, ink); T(c, b, 104, y + 54, 14, 500, dim);
-    });
-    const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; rr(c, 24, 822, 392, 64, 16, all ? '#0B3F3C' : TL); c.restore(); T(c, 'View booking', 220, 861, 20, 700, '#FFFFFF', 'center');
-  };
-  // sleep — sage for shapes (bars, icons), dark green for text and the button
-  SCR.sage = (c, v, o, H) => {
-    const S = '#87A87A', D = '#2F4A3A', st = o.sageText, tx = st ? S : D, dim = st ? '#A9BBA2' : '#5E6F63';
-    c.fillStyle = '#F7F8F5'; c.fillRect(0, 0, 440, H);
-    T(c, 'Sleep', 28, 124, 30, 700, tx); T(c, 'This week', 28, 154, 17, 500, dim);
-    circle(c, 392, 116, 22, '#E6EEE2'); T(c, 'S', 392, 124, 20, 700, tx, 'center');
-    rr(c, 24, 180, 392, 290, 22, '#FFFFFF', '#E4E8E1', 1.5);
-    T(c, 'Last night', 48, 222, 17, 500, dim); T(c, '7 h 40 min', 48, 270, 38, 700, tx);
-    const g = o.still ? 1 : ez(v, 1.0, 2.4, E.outCubic);
-    [0.62, 0.75, 0.55, 0.8, 0.7, 0.85, 0.92].forEach((q, i) => { const x = 50 + i * 50, h = 120 * q * Math.min(1, Math.max(0, g * 1.6 - i * 0.09)); if (h > 1) rr(c, x, 430 - h, 32, h, 8, i === 6 ? D : S); T(c, 'MTWTFSS'[i], x + 16, 456, 14, 600, dim, 'center'); });
-    [['Bedtime', '22:45', 24], ['Wake up', '06:30', 230]].forEach(([a, b, x]) => { rr(c, x, 490, 186, 112, 18, '#FFFFFF', '#E4E8E1', 1.5); circle(c, x + 30, 524, 14, S); circle(c, x + 36, 519, 11, '#FFFFFF'); T(c, a, x + 54, 530, 15, 600, dim); T(c, b, x + 22, 582, 28, 700, tx); });
-    rr(c, 24, 622, 392, 100, 18, '#E6EEE2'); T(c, 'Wind down tonight', 48, 664, 19, 700, tx); T(c, 'A 10-minute breathing session.', 48, 694, 15, 500, st ? S : '#4A5E50');
-    const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; rr(c, 24, 822, 392, 64, 16, st ? S : D); c.restore(); T(c, 'Start wind-down', 220, 861, 20, 700, '#FFFFFF', 'center');
-  };
-  // tasks — white and grays; blue only on the button and the link (ai: blue + violet gradients everywhere)
-  SCR.blue = (c, v, o, H) => {
-    const B = '#2563EB', ink = '#111827', dim = '#6B7280', ai = o.ai;
-    const grad = (x, y, w, h) => { const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#7C3AED'); g.addColorStop(1, '#2563EB'); return g; };
-    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, 440, H);
-    if (ai) { const g = c.createRadialGradient(360, 90, 0, 360, 90, 260); g.addColorStop(0, 'rgba(124,58,237,0.28)'); g.addColorStop(1, 'rgba(124,58,237,0)'); c.fillStyle = g; c.fillRect(0, 0, 440, 400); }
-    T(c, 'Today', 28, 124, 30, 700, ink); T(c, '6 tasks · 2 done', 28, 154, 17, 500, dim);
-    circle(c, 392, 116, 22, ai ? grad(370, 94, 44, 44) : '#F3F4F6'); T(c, 'S', 392, 124, 20, 700, ai ? '#FFFFFF' : ink, 'center');
-    let x = 24; [['All', true], ['Work'], ['Personal']].forEach(([s, on]) => { c.font = `600 16px ${F.title}`; const w = c.measureText(s).width + 32; rr(c, x, 180, w, 40, 20, on ? (ai ? grad(x, 180, w, 40) : ink) : (ai ? '#EDE9FE' : '#F3F4F6')); T(c, s, x + w / 2, 206, 16, 600, on ? '#FFFFFF' : (ai ? '#6D28D9' : '#374151'), 'center'); x += w + 10; });
-    const chk = o.still ? 0 : ez(v, 4.0, 4.4);
-    [['Review the new layout', false], ['Reply to the team', true], ['Send the invoice', o.still ? false : chk > 0.5], ['Book the meeting room', true], ['Update the roadmap', false], ['Plan next week', false]].forEach(([s, done], i) => {
-      const y = 250 + i * 70; rr(c, 24, y + 66, 392, 1, 0, '#E5E7EB');
-      if (done) { circle(c, 46, y + 33, 12, ai ? grad(34, y + 21, 24, 24) : '#9CA3AF'); c.save(); c.strokeStyle = '#FFFFFF'; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(40, y + 33); c.lineTo(44.5, y + 37.5); c.lineTo(52, y + 29); c.stroke(); c.restore(); }
-      else circle(c, 46, y + 33, 12, null, ai ? '#A78BFA' : '#D1D5DB', 2);
-      T(c, s, 72, y + 40, 18, 500, done ? '#9CA3AF' : ink); if (done) { c.font = `500 18px ${F.title}`; rr(c, 72, y + 33, c.measureText(s).width, 1.5, 0, '#9CA3AF'); }
-    });
-    T(c, '+ Add a subtask', 28, 702, 17, 600, ai ? '#7C3AED' : B);
-    if (ai) { rr(c, 24, 730, 392, 64, 16, '#F5F3FF', '#DDD6FE', 1.5); circle(c, 56, 762, 14, grad(42, 748, 28, 28)); T(c, 'Smart suggestions', 82, 768, 17, 600, '#6D28D9'); }
-    const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; if (ai) { c.shadowColor = 'rgba(124,58,237,0.5)'; c.shadowBlur = 24; } rr(c, 24, 822, 392, 64, 16, ai ? grad(24, 822, 392, 64) : B); c.restore(); T(c, 'Add task', 220, 861, 20, 700, '#FFFFFF', 'center');
+  const tabBar = (c, H, items, active, onCol, offCol, fam, bg, line) => {
+    rr(c, 0, H - 96, 440, 96, 0, bg); rr(c, 0, H - 96, 440, 1, 0, line);
+    items.forEach(([k, s], i) => { const x = 440 * (i + 0.5) / items.length, col = i === active ? onCol : offCol; icon[k](c, x, H - 70, col, i === active); T(c, s, x, H - 42, 11.5, 500, col, 'center', fam); });
   };
 
-  // ---------- a phone with real proportions (≈1:2.1) ----------
-  function phone(ctx, px, py, pw, draw, darkUI) {
+  const SCR = {};
+  // finance (Archivo, iOS) — navy card, emerald for what grows, navy text on emerald
+  SCR.navy = (c, v, o, H) => {
+    const N = '#0A2342', G = '#10B981', dim = '#667085', fa = AF.arch;
+    c.fillStyle = '#F5F7FA'; c.fillRect(0, 0, 440, H); statusIOS(c, N, fa);
+    T(c, 'Wallet', 24, 128, 32, 700, N, 'left', fa); icon.bell(c, 398, 114, N);
+    rr(c, 24, 154, 392, 232, 16, N);
+    T(c, 'Main account  •••• 4821', 44, 192, 15, 500, '#A9B8D0', 'left', fa);
+    T(c, '$12,480.00', 44, 244, 42, 700, '#FFFFFF', 'left', fa);
+    ln(c, G, 0, [[46, 272], [53, 262], [60, 272]], true, G); T(c, '$320.00 this month', 68, 274, 16, 600, G, 'left', fa);
+    const pts = [0.35, 0.42, 0.3, 0.5, 0.44, 0.6, 0.55, 0.72, 0.66, 0.84, 0.8, 0.95], p = o.still ? 1 : ez(v, 1.0, 2.6, E.inOutCubic);
+    if (p > 0) {
+      const x0 = 44, w = 352, y0 = 370, h = 70, n = pts.length - 1, P = pts.map((q, i) => [x0 + (w * i) / n, y0 - q * h]);
+      c.save(); c.beginPath(); c.rect(x0 - 4, y0 - h - 8, w * p + 8, h + 12); c.clip();
+      ln(c, null, 0, [...P, [x0 + w, y0], [x0, y0]], true, 'rgba(16,185,129,0.14)'); ln(c, G, 3, P); c.restore();
+      const k = p * n, i0 = Math.min(n - 1, Math.floor(k)), f = k - i0; circle(c, P[i0][0] + (P[i0 + 1][0] - P[i0][0]) * f, P[i0][1] + (P[i0 + 1][1] - P[i0][1]) * f, 5.5, G, N, 3);
+    }
+    const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; rr(c, 24, 406, 188, 54, 27, G); c.restore();
+    const bt = o.btnWhite ? '#FFFFFF' : N; ln(c, bt, 2.4, [[82, 440], [94, 428]]); ln(c, bt, 2.4, [[86, 428], [94, 428], [94, 436]]); T(c, 'Send', 104, 440, 19, 700, bt, 'left', fa);
+    rr(c, 228, 406, 188, 54, 27, '#FFFFFF', '#CBD3E1', 1.5); ln(c, N, 2.4, [[288, 428], [276, 440]]); ln(c, N, 2.4, [[276, 432], [276, 440], [284, 440]]); T(c, 'Request', 296, 440, 19, 600, N, 'left', fa);
+    T(c, 'Transactions', 24, 512, 20, 700, N, 'left', fa); T(c, 'See all', 416, 512, 15, 600, '#3B4A66', 'right', fa);
+    rr(c, 24, 530, 392, 222, 16, '#FFFFFF');
+    [['FM', 'Fresh Market', 'Groceries · Today', '−$42.10', false, '#E8EEF7'], ['PR', 'Payroll', 'Salary · Mon', '+$2,400.00', true, '#D7F5EA'], ['CC', 'Corner Café', 'Coffee · Mon', '−$4.50', false, '#EEF0F3']].forEach(([ini, a, b, amt, pos, tint], i) => {
+      const y = 530 + i * 74; if (i) rr(c, 76, y, 324, 1, 0, '#EEF1F5');
+      rr(c, 38, y + 16, 40, 40, 10, tint); T(c, ini, 58, y + 42, 14, 700, N, 'center', fa);
+      T(c, a, 92, y + 33, 17, 600, N, 'left', fa); T(c, b, 92, y + 54, 13.5, 500, dim, 'left', fa);
+      if (pos) { c.font = `700 14px ${fa}`; const w = c.measureText(amt).width + 20; rr(c, 402 - w, y + 22, w, 28, 14, G); T(c, amt, 402 - w / 2, y + 41, 14, 700, N, 'center', fa); } else T(c, amt, 402, y + 42, 16, 600, N, 'right', fa);
+    });
+    tabBar(c, H, [['home', 'Home'], ['card', 'Cards'], ['chart', 'Insights'], ['user', 'Profile']], 0, N, '#8A94A6', fa, '#FFFFFF', '#E6EAF0'); homeBar(c, H, N);
+  };
+  // project tool (Roboto, Material 3, Android) — dark gray layers, blue only for fills (progress, FAB, indicator)
+  SCR.dark = (c, v, o, H) => {
+    const blk = o.black, bg = blk ? '#000000' : '#1F2024', sf = blk ? '#000000' : '#2A2B30', A = '#3B82F6', tx = blk ? '#FFFFFF' : '#E6E6EA', dim = '#A3A3AC', fr = AF.rob;
+    c.fillStyle = bg; c.fillRect(0, 0, 440, H); statusAndroid(c, tx);
+    icon.menu(c, 36, 96, tx); T(c, 'Projects', 72, 105, 24, 400, tx, 'left', fr); icon.search(c, 360, 96, tx); icon.dots(c, 408, 96, tx);
+    let x = 24; [['All', true], ['Active'], ['Done']].forEach(([s, on]) => { c.font = `500 15px ${fr}`; const w = c.measureText(s).width + (on ? 52 : 34); rr(c, x, 136, w, 36, 8, on ? (blk ? '#0D0D0D' : '#34363D') : null, on ? null : (blk ? '#262626' : '#4A4B52'), 1.2); if (on) ln(c, tx, 2, [[x + 14, 154], [x + 19, 159], [x + 28, 149]]); T(c, s, x + (on ? 36 : 17), 159, 15, 500, tx, 'left', fr); x += w + 10; });
+    const g = o.still ? 1 : ez(v, 1.0, 2.6, E.outCubic);
+    [['Website refresh', '12 of 18 tasks', 0.66, 'Dec 12'], ['Mobile app v2', '5 of 20 tasks', 0.25, 'Jan 8'], ['Brand guidelines', '9 of 10 tasks', 0.9, 'Dec 6'], ['Onboarding emails', '3 of 7 tasks', 0.43, 'Jan 15']].forEach(([a, b, f, d], i) => {
+      const y = 192 + i * 136; rr(c, 16, y, 408, 120, 12, sf, blk ? '#1A1A1A' : null, 1);
+      T(c, a, 36, y + 40, 18, 500, tx, 'left', fr); T(c, b, 36, y + 64, 14, 400, dim, 'left', fr);
+      T(c, d, 404, y + 40, 13, 500, dim, 'right', fr);
+      rr(c, 36, y + 88, 368, 4, 2, blk ? '#161616' : '#3A3B42'); rr(c, 36, y + 88, Math.max(4, 368 * f * g), 4, 2, A);
+    });
+    const pr = o.press || 0; rr(c, 348 + pr, H - 196 + pr, 56 - 2 * pr, 56 - 2 * pr, 16, A); icon.plus(c, 376, H - 168, '#FFFFFF', 10);
+    rr(c, 0, H - 104, 440, 104, 0, blk ? '#000000' : '#26272C');
+    [['list', 'Projects'], ['inbox', 'Inbox'], ['gear', 'Settings']].forEach(([k, s], i) => { const cx = 440 * (i + 0.5) / 3, on = i === 0; if (on) rr(c, cx - 32, H - 92, 64, 32, 16, 'rgba(59,130,246,0.28)'); icon[k](c, cx, H - 76, on ? tx : dim); T(c, s, cx, H - 40, 12.5, on ? 700 : 500, on ? tx : dim, 'center', fr); });
+    homeBar(c, H, '#8A8B93');
+  };
+  // trips (Fraunces + Work Sans, iOS) — a real photo, a deep teal itinerary, mint for small highlights
+  SCR.teal = (c, v, o, H) => {
+    const all = o.tealAll, TL = '#115E59', MINT = '#99F6E4', ink = all ? '#FFFFFF' : '#0F3D3A', dim = all ? '#A7D3CE' : '#5B6664', fs = AF.fra, fw = AF.work;
+    c.fillStyle = all ? TL : '#F0EEE9'; c.fillRect(0, 0, 440, H); statusIOS(c, ink, fw);
+    T(c, 'Trips', 24, 130, 36, 600, ink, 'left', fs); circle(c, 396, 116, 18, null, all ? '#A7D3CE' : '#B8C4C1', 1.6); icon.plus(c, 396, 116, ink, 7);
+    rr(c, 24, 150, 392, 38, 10, all ? '#0F4F4B' : '#E3E7E4'); rr(c, 27, 153, 193, 32, 8, all ? '#167069' : '#FFFFFF'); T(c, 'Upcoming', 123, 175, 14.5, 600, ink, 'center', fw); T(c, 'Past', 318, 175, 14.5, 500, dim, 'center', fw);
+    c.save(); c.beginPath(); c.roundRect(24, 202, 392, 236, 18); c.clip();
+    const im = K.IMGS && K.IMGS.coast; if (im) { const s = Math.max(392 / im.width, 236 / im.height) * (1.04 + 0.02 * Math.sin(v * 0.3)), dw = im.width * s, dh = im.height * s; c.drawImage(im, 24 - (dw - 392) / 2, 202 - (dh - 236) * 0.45, dw, dh); } else { c.fillStyle = '#5B6B78'; c.fillRect(24, 202, 392, 236); }
+    const g = c.createLinearGradient(0, 290, 0, 438); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.68)'); c.fillStyle = g; c.fillRect(24, 202, 392, 236); c.restore();
+    const cp = o.still ? 1 : sp(v, 1.6); if (cp > 0) { c.save(); c.globalAlpha *= cp; c.font = `600 13px ${fw}`; const w = c.measureText('Confirmed').width + 24; rr(c, 40, 218, w, 26, 13, MINT); T(c, 'Confirmed', 52, 236, 13, 600, TL, 'left', fw); c.restore(); }
+    T(c, 'Coastal cabin', 42, 396, 26, 600, '#FFFFFF', 'left', fs); T(c, 'Fri 12 – Sun 14 · 2 guests', 42, 422, 14.5, 500, '#E6ECEB', 'left', fw);
+    rr(c, 24, 454, 392, 250, 18, all ? '#0F4F4B' : TL);
+    T(c, 'Itinerary', 44, 492, 21, 600, '#FFFFFF', 'left', fs);
+    [['08:20', 'Train to the coast', 'Platform 4'], ['15:00', 'Check-in', 'Keys in the lockbox'], ['Sat 10:00', 'Cliff walk', '6 km loop']].forEach(([tm, a, b], i) => { const y = 516 + i * 60; if (i) rr(c, 44, y - 6, 352, 1, 0, 'rgba(255,255,255,0.16)'); T(c, tm, 44, y + 24, 14, 600, MINT, 'left', fw); T(c, a, 136, y + 24, 16.5, 600, '#FFFFFF', 'left', fw); T(c, b, 136, y + 44, 13, 400, '#BFDCD8', 'left', fw); });
+    const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; rr(c, 24, 722, 392, 54, 27, all ? '#0B3F3C' : TL); c.restore(); T(c, 'View booking', 220, 755, 17, 600, '#FFFFFF', 'center', fw);
+    tabBar(c, H, [['globe', 'Explore'], ['bag', 'Trips'], ['heart', 'Saved'], ['user', 'Profile']], 1, all ? '#FFFFFF' : TL, all ? '#7FB3AD' : '#8C9593', fw, all ? '#0F4F4B' : '#F7F6F3', all ? '#0B3F3C' : '#E2E0DA'); homeBar(c, H, ink);
+  };
+  // sleep (Instrument Serif + Work Sans, iOS) — sage for shapes (ring, bars), dark green for text and the button
+  SCR.sage = (c, v, o, H) => {
+    const S = '#87A87A', D = '#2F4A3A', st = o.sageText, tx = st ? S : D, dim = st ? '#A9BBA2' : '#5E6F63', fw = AF.work, fs = AF.ser;
+    c.fillStyle = '#F7F8F5'; c.fillRect(0, 0, 440, H); statusIOS(c, D, fw);
+    T(c, 'Sleep', 24, 134, 46, 400, tx, 'left', fs); T(c, 'Thu, Dec 4', 416, 130, 15, 500, dim, 'right', fw);
+    const g = o.still ? 1 : ez(v, 1.0, 2.4, E.outCubic), cx = 220, cy = 290;
+    c.save(); c.lineCap = 'round'; c.lineWidth = 16; c.strokeStyle = '#E3E9DF'; c.beginPath(); c.arc(cx, cy, 98, 0, TAU); c.stroke(); c.strokeStyle = S; c.beginPath(); c.arc(cx, cy, 98, -Math.PI / 2, -Math.PI / 2 + TAU * 0.96 * g); c.stroke(); c.restore();
+    T(c, '7h 40m', cx, cy + 12, 46, 400, tx, 'center', fs); T(c, 'of 8h goal', cx, cy + 42, 14, 500, dim, 'center', fw);
+    T(c, 'This week', 24, 440, 16, 600, tx, 'left', fw);
+    [0.62, 0.75, 0.55, 0.8, 0.7, 0.85, 0.92].forEach((q, i) => { const x = 34 + i * 56, h = 96 * q * Math.min(1, Math.max(0, g * 1.6 - i * 0.09)); if (h > 1) rr(c, x, 560 - h, 30, h, 15, i === 6 ? D : S); T(c, 'MTWTFSS'[i], x + 15, 584, 13, 600, dim, 'center', fw); });
+    [['moon', 'Bedtime', '22:45', 24], ['sun', 'Wake up', '06:30', 228]].forEach(([k, a, b, x]) => { rr(c, x, 606, 188, 96, 16, '#FFFFFF', '#E4E8E1', 1.2); icon[k](c, x + 26, 636, S, '#FFFFFF'); T(c, a, x + 46, 641, 14, 500, dim, 'left', fw); T(c, b, x + 20, 684, 28, 400, tx, 'left', fs); });
+    const pr = o.press || 0; c.save(); c.globalAlpha = 1 - 0.2 * pr; rr(c, 24, 722, 392, 56, 28, st ? S : D); c.restore(); T(c, 'Start wind-down', 220, 756, 17, 600, '#FFFFFF', 'center', fw);
+    tabBar(c, H, [['moon', 'Sleep'], ['chart', 'Trends'], ['user', 'Profile']], 0, tx, '#9AA79C', fw, '#FFFFFF', '#E4E8E1'); homeBar(c, H, D);
+  };
+  // tasks (Hanken Grotesk, iOS list) — white and grays; blue only on what you tap (ai: blue + violet gradients everywhere)
+  SCR.blue = (c, v, o, H) => {
+    const B = '#2563EB', ink = '#111827', dim = '#6B7280', ai = o.ai, fh = AF.hk;
+    const grad = (x, y, w, h) => { const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#7C3AED'); g.addColorStop(1, '#2563EB'); return g; };
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, 440, H);
+    if (ai) { const g = c.createRadialGradient(360, 90, 0, 360, 90, 280); g.addColorStop(0, 'rgba(124,58,237,0.26)'); g.addColorStop(1, 'rgba(124,58,237,0)'); c.fillStyle = g; c.fillRect(0, 0, 440, 420); }
+    statusIOS(c, ink, fh);
+    ln(c, ai ? '#7C3AED' : B, 2.6, [[30, 84], [22, 92], [30, 100]]); T(c, 'Lists', 38, 98, 17, 500, ai ? '#7C3AED' : B, 'left', fh); T(c, 'Edit', 416, 98, 17, 500, ai ? '#7C3AED' : B, 'right', fh);
+    T(c, 'Today', 24, 150, 34, 700, ink, 'left', fh); T(c, '6 tasks', 416, 148, 15, 500, dim, 'right', fh);
+    if (ai) { let x = 24; ['All', 'Work', 'Personal'].forEach((s, i) => { c.font = `600 14px ${fh}`; const w = c.measureText(s).width + 28; rr(c, x, 168, w, 32, 16, i ? '#EDE9FE' : grad(x, 168, w, 32)); T(c, s, x + w / 2, 189, 14, 600, i ? '#6D28D9' : '#FFFFFF', 'center', fh); x += w + 8; }); }
+    const chk = o.still ? 0 : ez(v, 4.0, 4.4), y0 = ai ? 214 : 176;
+    const rows = [['MORNING'], ['Review the new layout', false, 'Work'], ['Reply to the team', true], ['Send the invoice', !o.still && chk > 0.5, 'Work'], ['AFTERNOON'], ['Book the meeting room', true], ['Update the roadmap', false, 'Work'], ['Plan next week', false]];
+    let y = y0; rows.forEach(([s, done, tg]) => {
+      if (done === undefined) { T(c, s, 24, y + 30, 12.5, 600, '#8B919B', 'left', fh); y += 42; return; }
+      if (done) { circle(c, 40, y + 28, 11, ai ? grad(29, y + 17, 22, 22) : '#9CA3AF'); ln(c, '#FFFFFF', 2.4, [[35, y + 28], [39, y + 32], [46, y + 24]]); }
+      else circle(c, 40, y + 28, 11, null, ai ? '#A78BFA' : '#C7CBD1', 1.8);
+      T(c, s, 64, y + 34, 17, 500, done ? '#9CA3AF' : ink, 'left', fh);
+      if (tg && !done) { c.font = `500 17px ${fh}`; const tx0 = 64 + c.measureText(s).width + 10; c.font = `600 12px ${fh}`; const w = c.measureText(tg).width + 16; rr(c, tx0, y + 17, w, 22, 6, ai ? '#EDE9FE' : '#F3F4F6'); T(c, tg, tx0 + w / 2, y + 32, 12, 600, ai ? '#6D28D9' : '#4B5563', 'center', fh); }
+      rr(c, 64, y + 55, 352, 1, 0, '#ECEEF1'); y += 56;
+    });
+    if (ai) { rr(c, 24, y + 14, 392, 60, 14, '#F5F3FF', '#DDD6FE', 1.4); circle(c, 54, y + 44, 13, grad(41, y + 31, 26, 26)); T(c, 'Smart suggestions', 78, y + 50, 16, 600, '#6D28D9', 'left', fh); }
+    const pr = o.press || 0, by = H - 92;
+    rr(c, 0, by - 14, 440, 1, 0, '#ECEEF1');
+    c.save(); if (ai) { c.shadowColor = 'rgba(124,58,237,0.5)'; c.shadowBlur = 18; } circle(c, 40, by + 14, 14 - pr, ai ? grad(26, by, 28, 28) : B); c.restore(); icon.plus(c, 40, by + 14, '#FFFFFF', 7);
+    T(c, 'New task', 64, by + 20, 17, 700, ai ? '#7C3AED' : B, 'left', fh);
+    homeBar(c, H, ink);
+  };
+
+  // ---------- a phone with real proportions (≈1:2.1); each screen draws its own status bar ----------
+  function phone(ctx, px, py, pw, draw) {
     const ph = pw * 2.1, R = pw * 0.12, b = pw * 0.03;
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24; rr(ctx, px, py, pw, ph, R, '#2A2B30'); ctx.restore();
     rr(ctx, px, py, pw, ph, R, '#2A2B30', '#4A4B52', 2);
     const sx = px + b, sy = py + b, sw = pw - 2 * b, sh = ph - 2 * b, u = sw / 440;
     ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, R - b); ctx.clip(); ctx.translate(sx, sy); ctx.scale(u, u);
     draw(ctx, sh / u);
-    rr(ctx, 160, 14, 120, 34, 17, '#121316'); T(ctx, '9:41', 34, 40, 20, 600, darkUI ? '#FFFFFF' : '#111827');
     ctx.restore();
   }
-  const appPhone = (ctx, px, py, pw, key, v, o = {}) => phone(ctx, px, py, pw, (c, H) => SCR[key](c, v, o, H), CB[key].darkUI || o.tealAll);
+  const appPhone = (ctx, px, py, pw, key, v, o = {}) => phone(ctx, px, py, pw, (c, H) => SCR[key](c, v, o, H));
 
   // ---------- the palette panel (right column, x 480..960) ----------
   function palette(ctx, v, key, o = {}) {
@@ -260,7 +310,7 @@ export function makeColors5(M, K) {
     phone(ctx, cx - pw / 2, top, pw, (c, H) => {
       if (w < 1) { SCR[CYC[prev]](c, v, o, H); c.save(); c.beginPath(); c.rect(0, H * (1 - w), 440, H * w + 1); c.clip(); SCR[CYC[n]](c, v, o, H); c.restore(); }
       else SCR[CYC[n]](c, v, o, H);
-    }, CB[CYC[w < 0.5 ? prev : n]].darkUI);
+    });
   }
   const hookHits = [[0, 'phone', 'whoosh', { len: 0.5 }], [0.06, 'title', 'pop', { pitch: 'A5' }], ...[0, 1, 2, 3].map((i) => [SW0 + i * SWD, 'recolor', 'whoosh', { len: 0.3 }]), ...[0, 1, 2, 3].map((i) => [SW0 + i * SWD + 0.3, 'recolor', 'pop', { pitch: ['D5', 'E5', 'A5', 'B5'][i] }])];
   return { V, recapVig, heroArt, ladder, hookHits, CB, cr };
@@ -281,7 +331,8 @@ export function colors5Topic(K, Q, long) {
   else items = S.map((s) => ({ kind: 'style', title: s[1], en: s[2], ar: s[3], tip: s[4], tipAr: s[5], mistake: s[6], mistakeEn: s[7], vig: V[s[0]] }));
   const PN = [['NAVY + EMERALD', 'الكحلي والزمرّدي'], ['DARK GRAY + BLUE', 'الرمادي الداكن والأزرق'], ['TEAL + SOFT WHITE', 'الأزرق المخضرّ والأبيض'], ['SAGE + OFF-WHITE', 'المريمي والأبيض الهادئ'], ['ONE BLUE + GRAYS', 'أزرق واحد والرماديات']];
   return {
-    fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'],
+    fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex', '500 20px Archivo', '600 20px Archivo', '700 20px Archivo', '400 20px Roboto', '500 20px Roboto', '700 20px Roboto', '600 20px Fraunces', '400 20px WorkSans', '500 20px WorkSans', '600 20px WorkSans', '500 20px Hanken', '600 20px Hanken', '700 20px Hanken', '400 40px Serif'],
+    images: { coast: 'assets/photo-coast.jpg' },
     span: long ? 32 : 20, hookLen: long ? 8 : 6,
     hook: { style: 'cover', lines: ['HOW TO PICK', 'A COLOR COMBO?'], accent: 'COLOR COMBO?', ar: 'كيف تختار تركيبة ألوان تنجح في واجهتك؟', en: long ? 'FIVE COMBOS THAT WORK, AND WHY.' : undefined, art: Q.heroArt, hits: Q.hookHits || [], tags: [] },
     items, parts: long ? PN.map(([en, ar], i) => ({ en, ar, count: `COMBO ${i + 1} / 5` })) : undefined,
