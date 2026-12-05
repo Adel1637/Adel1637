@@ -182,8 +182,12 @@ if (args[0] === '--demo') {
   seq.forEach((s) => { const name = s === 'tap' ? 'tick' : s === 'pluck' ? 'pop' : s === 'glass' ? 'blip' : s === 'felt' ? 'thud' : s === 'key' ? 'type' : s; hits.push({ t: s === 'riser' ? t + 1 : t, sfx: name, label: s, opts: name === 'type' ? { n: 10, len: 0.9 } : {} }); t += s === 'riser' ? 1.6 : s === 'motif' ? 1.6 : 0.9; });
   const { L, R } = place(hits, t + 1.5); writeWav(args[1] || 'sfx-demo.wav', L, R); console.log('demo ->', args[1]); process.exit(0);
 }
+if (args[0] === '--hits') {                                              // --hits hits.json duration out.wav (stand-alone pieces: stories...)
+  const hits = JSON.parse(fs.readFileSync(args[1], 'utf8')), { L, R, placed } = place(hits, Number(args[2]) + 1);
+  writeWav(args[3], L, R); console.log(`AG sound palette: ${placed} sounds -> ${args[3]}`); process.exit(0);
+}
 const film = args[0];
-if (!film) { console.error('usage: sfx-ag.mjs <film> | --demo out.wav'); process.exit(1); }
+if (!film) { console.error('usage: sfx-ag.mjs <film> | --demo out.wav | --hits hits.json duration out.wav'); process.exit(1); }
 const ROOT = process.cwd(), SYNC = '/root/.claude/plugins/synced';
 const SKILL = process.env.MOTION_REEL_SKILL || fs.readdirSync(SYNC).filter((a) => fs.statSync(`${SYNC}/${a}`).isDirectory()).flatMap((a) => fs.readdirSync(`${SYNC}/${a}`).map((b) => `${SYNC}/${a}/${b}/skills/motion-reel`)).find((p) => fs.existsSync(p));
 const r = spawnSync('node', [path.join(SKILL, 'scripts', 'render.mjs'), '--film', film, '--hits'], { cwd: ROOT, encoding: 'utf8' });
