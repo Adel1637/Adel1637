@@ -415,14 +415,17 @@ export function makeDevkit(M, K) {
     const sx = x0 + b, sy = top + b, sw = mw - 2 * b, sh = mh - 2 * b, u = sw / 1000;
     ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 12); ctx.clip(); ctx.translate(sx, sy); ctx.scale(u, u);
     const g = ctx.createLinearGradient(0, 0, 1000, 625); g.addColorStop(0, '#262A33'); g.addColorStop(1, '#1C1E23'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 625);
-    HW.forEach(([fn, x, y, s], i) => {
-      const p = i === 0 ? 1 : Math.min(1, spr(v, POP[i], { stiffness: 260, damping: 15 })); if (p <= 0) return;
+    // long only: a 5th window (the assistant) and a slow push-in keep the hook moving between 1.5 s and 3 s
+    const zk = 1 + 0.1 * ez(v, 2.0, 7.5, E.inOutCubic); ctx.translate(500, 312); ctx.scale(zk, zk); ctx.translate(-500, -312);
+    [...HW, [(c) => ai(c, 0, { still: true }), 250, 150, 0.56]].forEach(([fn, x, y, s], i) => {
+      const p = i === 0 ? 1 : Math.min(1, spr(v, [...POP, 4.8][i], { stiffness: 260, damping: 15 })); if (p <= 0) return;
       ctx.save(); ctx.translate(x + WW * s / 2, y + WH * s / 2); ctx.scale(s * (0.85 + 0.15 * p), s * (0.85 + 0.15 * p)); ctx.globalAlpha = Math.min(1, p * 1.5); ctx.translate(-WW / 2, -WH / 2); fn(ctx); ctx.restore();
     });
     ctx.restore();
   }
   const hookHits = [[0, 'screen', 'whoosh', { len: 0.5 }], [0.06, 'title', 'pop', { pitch: 'A5' }], ...POP.slice(1).map((b, i) => [b, 'window', 'pop', { pitch: ['D5', 'E5', 'A5'][i] }]), ...POP.slice(1).map((b) => [b, 'window', 'whoosh', { len: 0.25 }])];
-  return { V, recapVig, heroArt, kit, hookHits };
+  const hookHitsLong = [...hookHits, [4.8, 'window', 'pop', { pitch: 'B5' }], [4.8, 'window', 'whoosh', { len: 0.25 }]];
+  return { V, recapVig, heroArt, kit, hookHits, hookHitsLong };
 }
 
 export function devkitTopic(K, Q, long) {
@@ -453,7 +456,7 @@ export function devkitTopic(K, Q, long) {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex', '400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '400 20px Code', '500 20px Code'],
     images: { vscode: 'assets/vscode.png', chrome: 'assets/chrome.png', github: 'assets/github-white.png', git: 'assets/git.png', wterm: 'assets/windows-terminal.png', mterm: 'assets/macos-terminal.png', copilot: 'assets/copilot.png', prettier: 'assets/prettier.png', eslint: 'assets/eslint.png' },
     span: long ? 32 : 20, hookLen: long ? 8 : 6,
-    hook: { style: 'cover', lines: ['HOW TO SET UP', 'YOUR DEV KIT?'], accent: 'DEV KIT?', ar: 'كيف تجهّز أدواتك كمبرمج مبتدئ؟', en: long ? 'FIVE TOOLS, AND THE MISTAKE TO AVOID WITH EACH.' : undefined, art: Q.heroArt, hits: Q.hookHits || [], tags: [] },
+    hook: { style: 'cover', lines: ['HOW TO SET UP', 'YOUR DEV KIT?'], accent: 'DEV KIT?', ar: 'كيف تجهّز أدواتك كمبرمج مبتدئ؟', en: long ? 'FIVE TOOLS, AND THE MISTAKE TO AVOID WITH EACH.' : undefined, art: Q.heroArt, hits: (long ? Q.hookHitsLong : Q.hookHits) || [], tags: [] },
     items, parts: long ? PN.map(([en, ar], i) => ({ en, ar, count: `TOOL ${i + 1} / 5` })) : undefined,
     label: (i) => `TOOL 0${(long ? items[i].part : i) + 1} / 05`,
     recap: { title: ['ADD A TOOL', 'WHEN YOU NEED IT.'], ar: 'أضف أداة جديدة فقط عندما تحتاجها.', en: 'EDITOR · DEVTOOLS · TERMINAL · GIT · AI', vig: Q.recapVig, len: 16 },
