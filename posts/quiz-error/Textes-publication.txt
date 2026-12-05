@@ -1,0 +1,15 @@
+POST YOUTUBE (onglet Posts) — type « Quiz » — anglais uniquement
+Image : Quiz-error-message.png (1080x1080, format carré conseillé par YouTube)
+
+QUESTION
+Which error message would you understand?
+
+RÉPONSES (30 caractères max. quand une image est ajoutée)
+A — Something went wrong
+B — This card has expired   ← bonne réponse
+
+EXPLICATION (affichée après le vote)
+B. A good error message says what happened and what to do next. "Something went wrong" leaves people guessing, so they try again and fail again. "This card has expired" names the problem, and "Update the date or use another card" gives the way out. Write errors in plain words, next to the field that caused them.
+
+HASHTAGS
+#uxdesign #uidesign #learnuiux
