@@ -28,7 +28,9 @@ const css = `
 .chip{position:absolute;background:#2E2F35;color:#fff;font:600 34px Plex;padding:14px 28px;border-radius:40px}
 `;
 const swipe = '<div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div>';
-let html = `<div class="s" id="s1"><img src="hook-teaser.png" style="position:absolute;inset:0;width:1080px;height:1920px">
+let html = `<div class="s" id="s1"><div class="top" style="top:96px"><span>LEARN UI/UX</span><span>AG STUDIO</span></div>
+<div class="h" style="position:absolute;top:560px;left:72px;font-size:178px;line-height:.95;letter-spacing:-2px">THE 5<br>BEST<br><span style="color:#0D99FF">BUTTONS.</span></div>
+<div class="ar" style="position:absolute;top:1130px;left:80px;right:80px;font-size:44px;color:#fff;white-space:nowrap">أفضل 5 أنماط للأزرار، ومتى تستخدم كلًّا منها.</div>
 <div style="position:absolute;top:1590px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">5 STYLES →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
 steps.forEach((it, i) => {
   const m = mistakes[i];
