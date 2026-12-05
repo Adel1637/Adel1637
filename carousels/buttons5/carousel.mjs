@@ -30,6 +30,8 @@ const css = `
 const swipe = '<div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div>';
 let html = `<div class="s" id="s1"><div class="top" style="top:96px"><span>LEARN UI/UX</span><span>AG STUDIO</span></div>
 <div class="h" style="position:absolute;top:560px;left:72px;font-size:178px;line-height:.95;letter-spacing:-2px">THE 5<br>BEST<br><span style="color:#0D99FF">BUTTONS.</span></div>
+<div style="position:absolute;left:968px;top:1000px;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:2.5px solid rgba(13,153,255,.6)"></div><div style="position:absolute;left:968px;top:1000px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(13,153,255,.35)"></div>
+<svg style="position:absolute;left:962px;top:994px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))" width="74" height="104" viewBox="0 0 24 34"><path d="M2 2 L2 27 L8.2 21.2 L12.6 31.2 L17 29.3 L12.7 19.6 L21 19.6 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
 <div class="ar" style="position:absolute;top:1130px;left:80px;right:80px;font-size:44px;color:#fff;white-space:nowrap">أفضل 5 أنماط للأزرار، ومتى تستخدم كلًّا منها.</div>
 <div style="position:absolute;top:1590px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">5 STYLES →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
 steps.forEach((it, i) => {
