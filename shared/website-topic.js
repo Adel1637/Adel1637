@@ -69,18 +69,36 @@ export function makeWebsite(M, K) {
   }
   function drawFinal(c, w, h, L) {
     c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h);
-    brand(c, L.P, 37, L.m ? 17 : 18); navLinks(c, w, L);
+    const O = L.o || {};
+    if (O.navMany) { let x = w - L.P; ['Contact', 'Events', 'Rent', 'Shop', 'FAQ', 'Gallery', 'News', 'Blog', 'Team', 'Prices', 'Services', 'Home'].forEach((s2) => { c.font = `500 14px ${SF}`; T(c, s2, x, 36, 14, 500, S_DIM, 'right', SF); x -= c.measureText(s2).width + 16; }); brand(c, L.P, 37, 18); }
+    else { brand(c, L.P, 37, L.m ? 17 : 18); navLinks(c, w, L); }
     c.fillStyle = S_LINE; c.fillRect(0, 58, w, 1);
     const [hx, hy, hw, hh] = L.hero; img(c, 'hero', hx, hy, hw, hh, 0, L.m ? 0.62 : 0.5, 0.55);
     const g = L.m ? c.createLinearGradient(0, hy, 0, hy + hh) : c.createLinearGradient(0, 0, hw, 0);
     g.addColorStop(0, 'rgba(12,12,14,0.86)'); g.addColorStop(L.m ? 0.75 : 0.5, 'rgba(12,12,14,0.55)'); g.addColorStop(1, 'rgba(12,12,14,0.05)'); c.fillStyle = g; c.fillRect(hx, hy, hw, hh);
     const [tx, ty] = L.title, fs = L.m ? 30 : 40;
-    T(c, 'BIKE REPAIR · CITY CENTER', tx, ty - 12, 11.5, 700, 'rgba(255,255,255,0.7)', 'left', SF);
-    T(c, 'Bike repairs', tx, ty + fs * 0.95, fs, 700, '#FFFFFF', 'left', SF); T(c, 'in 24 hours.', tx, ty + fs * 2.05, fs, 700, '#FFFFFF', 'left', SF);
-    const sub = L.m ? ['Flat tire, brakes, gears. Drop it off', 'in the morning, ride home tonight.'] : ['Flat tire, brakes, gears. Drop it off in', 'the morning, ride home tonight.'];
-    sub.forEach((s, i) => T(c, s, L.sub[0], L.sub[1] + 16 + i * 22, L.m ? 14 : 16, 500, 'rgba(255,255,255,0.82)', 'left', SF));
-    const [bx, by, bw, bh] = L.b1; rr(c, bx, by, bw, bh, 10, S_BLUE); T(c, 'Book a repair', bx + bw / 2, by + bh / 2 + 5, 14, 600, '#FFFFFF', 'center', SF);
-    if (L.b2 && !L.noB2) { const [x2, y2, w2, h2] = L.b2; rr(c, x2, y2, w2, h2, 10, 'rgba(255,255,255,0.12)', 'rgba(255,255,255,0.45)', 1.2); T(c, 'Our services', x2 + w2 / 2, y2 + h2 / 2 + 5, 14, 600, '#FFFFFF', 'center', SF); }
+    if (O.wrong) {
+      T(c, 'PEDAL POINT', w / 2, hy + hh / 2 + 22, 64, 700, '#FFFFFF', 'center', SF);
+    } else if (O.lorem || O.longTitle) {
+      const TL = O.longTitle ? ['Professional bicycle repair', 'and maintenance services', 'for every kind of bike', 'and every kind of rider.'] : ['Lorem ipsum', 'dolor sit amet.'];
+      TL.forEach((s2, k) => T(c, s2, tx, ty + fs * 0.95 + k * fs * 1.1, fs, 700, '#FFFFFF', 'left', SF));
+      ['Lorem ipsum dolor sit amet, consectetur', 'adipiscing elit, sed do eiusmod.'].forEach((s2, k) => T(c, s2, L.sub[0], L.sub[1] + 16 + k * 22, 16, 500, 'rgba(255,255,255,0.82)', 'left', SF));
+      const [bx, by, bw, bh] = L.b1; rr(c, bx, by, bw, bh, 10, S_BLUE); T(c, 'Lorem ipsum', bx + bw / 2, by + bh / 2 + 5, 14, 600, '#FFFFFF', 'center', SF);
+    } else if (O.busy) {
+      T(c, 'BIKE REPAIR · CITY CENTER', tx, ty - 12, 11.5, 700, 'rgba(255,255,255,0.7)', 'left', SF);
+      T(c, 'Bike repairs', tx, ty + fs * 0.95, fs, 700, '#FFFFFF', 'left', SF); T(c, 'in 24 hours.', tx, ty + fs * 2.05, fs, 700, '#FFFFFF', 'left', SF);
+      const sub = L.m ? ['Flat tire, brakes, gears. Drop it off', 'in the morning, ride home tonight.'] : ['Flat tire, brakes, gears. Drop it off in', 'the morning, ride home tonight.'];
+      sub.forEach((s, i) => T(c, s, L.sub[0], L.sub[1] + 16 + i * 22, L.m ? 14 : 16, 500, 'rgba(255,255,255,0.82)', 'left', SF));
+      const B = [['Book a repair', S_BLUE], ['Shop bikes', '#16A34A'], ['Rent a bike', '#DB2777'], ['Our blog', '#0EA5E9'], ['Newsletter', '#CA8A04']];
+      let bx2 = L.P, by2 = 258; B.forEach(([s2, col]) => { c.font = `600 13px ${SF}`; const bw2 = c.measureText(s2).width + 26; if (bx2 + bw2 > 470) { bx2 = L.P; by2 += 40; } rr(c, bx2, by2, bw2, 32, 8, col); T(c, s2, bx2 + bw2 / 2, by2 + 21, 13, 600, '#FFFFFF', 'center', SF); bx2 += bw2 + 8; });
+    } else {
+      T(c, 'BIKE REPAIR · CITY CENTER', tx, ty - 12, 11.5, 700, 'rgba(255,255,255,0.7)', 'left', SF);
+      T(c, 'Bike repairs', tx, ty + fs * 0.95, fs, 700, '#FFFFFF', 'left', SF); T(c, 'in 24 hours.', tx, ty + fs * 2.05, fs, 700, '#FFFFFF', 'left', SF);
+      const sub = L.m ? ['Flat tire, brakes, gears. Drop it off', 'in the morning, ride home tonight.'] : ['Flat tire, brakes, gears. Drop it off in', 'the morning, ride home tonight.'];
+      sub.forEach((s, i) => T(c, s, L.sub[0], L.sub[1] + 16 + i * 22, L.m ? 14 : 16, 500, 'rgba(255,255,255,0.82)', 'left', SF));
+      const [bx, by, bw, bh] = L.b1; rr(c, bx, by, bw, bh, 10, S_BLUE); T(c, 'Book a repair', bx + bw / 2, by + bh / 2 + 5, 14, 600, '#FFFFFF', 'center', SF);
+      if (L.b2 && !L.noB2) { const [x2, y2, w2, h2] = L.b2; rr(c, x2, y2, w2, h2, 10, 'rgba(255,255,255,0.12)', 'rgba(255,255,255,0.45)', 1.2); T(c, 'Our services', x2 + w2 / 2, y2 + h2 / 2 + 5, 14, 600, '#FFFFFF', 'center', SF); }
+    }
     T(c, 'Services', L.svc[0], L.svc[1] + 20, L.m ? 20 : 22, 700, S_INK, 'left', SF);
     L.cards.forEach(([x, y, cw, ch], i) => {
       const [n, d, k, fx, fy] = SVC[i];
@@ -90,11 +108,13 @@ export function makeWebsite(M, K) {
       T(c, n, x + 16, y + 118, 16, 700, S_INK, 'left', SF); T(c, d, x + 16, y + 140, 13.5, 500, S_DIM, 'left', SF);
       T(c, '→', x + cw - 18, y + 118, 16, 600, S_BLUE, 'right', SF);
     });
+    if (O.wrong) { T(c, 'Bike repairs in 24 hours. Flat tire, brakes, gears.', L.P, L.svc[1] - 6, 12, 500, S_DIM, 'left', SF); }
     const [ox, oy, ow, oh] = L.hours; rr(c, ox, oy, ow, oh, 10, '#F4F4F5');
     circle(c, ox + 22, oy + oh / 2, 5, '#22A06B'); T(c, 'Open Mon–Sat · 9:00–19:00', ox + 36, oy + oh / 2 + 5, 14, 600, S_INK, 'left', SF);
     if (!L.m) T(c, '14 Market Street', ox + ow - 16, oy + oh / 2 + 5, 14, 500, S_DIM, 'right', SF);
     if (L.how) {
       const [x, y, hw2] = L.how; T(c, 'How it works', x, y + 20, 22, 700, S_INK, 'left', SF);
+      if (O.wrong) T(c, 'book a repair', x + hw2, y + 110, 11, 500, '#9CA3AF', 'right', SF);
       ['Book online', 'Drop it off', 'Ride home'].forEach((s, i) => { const cx = x + i * (hw2 / 3); rr(c, cx, y + 50, 34, 34, 9, '#EEF3FE'); T(c, String(i + 1), cx + 17, y + 73, 15, 700, S_BLUE, 'center', SF); T(c, s, cx + 48, y + 73, 16, 600, S_INK, 'left', SF); });
     }
   }
@@ -115,8 +135,9 @@ export function makeWebsite(M, K) {
   }
   // o: { wire: true } gray boxes; { wipe: 0..1, from: 'left'|'right' } finished part revealed over the wireframe
   function site(c, w, h, o = {}) {
-    const L = layout(w); L.noB2 = o.noB2;
+    const L = layout(w); L.noB2 = o.noB2; L.o = o;
     c.save(); c.beginPath(); c.rect(0, 0, w, h); c.clip();
+    if (o.parked) { c.fillStyle = '#F4F4F5'; c.fillRect(0, 0, w, h); T(c, URL, w / 2, 170, 30, 700, S_INK, 'center', SF); T(c, 'This domain is registered.', w / 2, 214, 18, 500, S_DIM, 'center', SF); T(c, 'There is no website here yet.', w / 2, 242, 18, 500, S_DIM, 'center', SF); rr(c, w / 2 - 110, 280, 220, 2, 1, S_LINE); T(c, 'Domain parked by your registrar', w / 2, 316, 13, 500, '#9CA3AF', 'center', SF); c.restore(); return; }
     if (o.wipe === undefined) { if (o.wire) drawWire(c, w, h, L, o.rv); else drawFinal(c, w, h, L); c.restore(); return; }
     drawWire(c, w, h, L, o.rv);
     const k = Math.max(0, Math.min(1, o.wipe)), right = o.from === 'right', x0 = right ? w * (1 - k) : 0, x1 = right ? w : w * k;
@@ -260,6 +281,44 @@ export function makeWebsite(M, K) {
   const V = {};
   Object.keys(DRAW).forEach((key) => { V[key] = { draw(ctx, v) { stage(ctx); label(ctx, LB[key], 112, 378, ez(v, 0.3, 1.0)); at(ctx, v, () => DRAW[key](ctx, v)); }, hits: [[0.2, 'window', 'whoosh', { len: 0.4 }], [0.4, 'label', 'tick'], ...HT[key]] }; });
 
+  // ---------- mistakes (long): the bad state, then the fix ----------
+  const FX = 8;
+  const verdict = (ctx, bad, good, v, a = FX) => { const k = ez(v, a, a + 0.6); ctx.font = `600 23px ${F.title}`; const s = k < 0.5 ? bad : good, w = ctx.measureText(s).width + 48; rr(ctx, 540 - w / 2, 1046, w, 50, 25, 'rgba(15,17,21,0.94)'); T(ctx, s, 540, 1079, 23, 600, k < 0.5 ? '#FCA5A5' : '#86EFAC', 'center'); };
+  const ML = { goal: 'Your homepage', content: 'Your homepage', pages: 'Your menu', wire: 'Your homepage', build: 'Your domain' };
+  const mistake = (key, bad, good, badT, goodT) => ({ draw(ctx, v) {
+    stage(ctx); label(ctx, ML[key], 112, 378, ez(v, 0.3, 1.0));
+    const k = ez(v, FX, FX + 0.6) > 0.5;
+    at(ctx, v, () => (k ? good : bad)(ctx, k ? 99 : v));
+    ok(ctx, 940, 378, k, sp(v, k ? FX + 0.8 : 4.6), 24);
+    verdict(ctx, badT, goodT, v);
+  }, hits: [[0.2, 'window', 'whoosh', { len: 0.4 }], [1.4, 'bad', 'tick'], [4.6, 'bad', 'thud', { pitch: 'C3' }], [FX, 'fix', 'whoosh', { len: 0.5 }], [FX + 0.8, 'ok', 'pop', { pitch: 'A5' }]] });
+  const good = (c) => browserSite(c, 0, {});
+  V.goalMistake = mistake('goal', (c) => browserSite(c, 0, { busy: true }), good, 'Five buttons: where do I click?', 'One main button: Book a repair.');
+  V.contentMistake = mistake('content', (c, v) => browserSite(c, 0, v < 3.2 ? { lorem: true } : { longTitle: true }), good, 'Designed with fake text: the real one breaks it.', 'Designed around the real words.');
+  V.pagesMistake = mistake('pages', (c) => browserSite(c, 0, { navMany: true }), good, '12 links: nobody reads the menu.', '3 links and one button.');
+  V.wireMistake = mistake('wire', (c) => browserSite(c, 0, { wrong: true }), good, 'Nice colors, but the button is hidden.', 'The right order first, then the colors.');
+  V.buildMistake = mistake('build', (c) => browserSite(c, 0, { parked: true, url: URL }), (c) => browserSite(c, 0, {}), 'A domain alone: nothing to show.', 'Domain + hosting: the site is live.');
+
+  // ---------- templates (long) ----------
+  function codeCard(ctx, v, file, lines, note) {
+    stage(ctx);
+    const fs = Math.min(26, Math.floor(700 / (Math.max(...lines.map((l) => l.length)) * 0.6)));
+    rr(ctx, 120, 380, 840, 690, 18, '#1B1C20', LINE, 1.5);
+    [0, 1, 2].forEach((i) => circle(ctx, 152 + i * 22, 414, 7, '#5A5B63'));
+    T(ctx, file, 540, 421, 18, 600, '#7C7F88', 'center', F.mono);
+    const lh = fs * 1.85, y0 = 380 + (690 - lines.length * lh) / 2 + fs;
+    lines.forEach((l, i) => { const p = ez(v, 0.3 + i * 0.32, 0.6 + i * 0.32); if (p <= 0 || !l) return; md(ctx, l, 160, y0 + i * lh, fs, p); });
+    const p = sp(v, 3.6); if (p > 0) { ctx.save(); ctx.globalAlpha *= p; T(ctx, note, 160, 1010, 18, 500, DIM, 'left', UI); ctx.restore(); }
+  }
+  const CODES = {
+    goal: ['goal.txt', ['Who is it for: people with a broken bike', 'What should they do: book a repair', 'Main button: Book a repair', 'Everything else: secondary'], 'One sentence. If you can’t write it, don’t design yet.'],
+    content: ['content.md', ['# Headline: what you do, for whom', 'Intro: two lines, plain words', '## Services: a name + one line each', 'Hours, address, contact', 'Photos: real ones, yours if possible'], 'Write it in a document first, then design around it.'],
+    pages: ['sitemap.txt', ['Home', '  - Services', '  - About', '  - Contact', '', 'Menu: Services · About · Contact', 'Button: Book a repair'], 'Add a page only when the content needs one.'],
+    wire: ['wireframe.txt', ['1. Headline + main button', '2. Photo', '3. Services', '4. Hours and address', '5. How it works'], 'On paper or in Figma: gray boxes only.'],
+    build: ['launch-checklist.md', ['[ ] Open it on a real phone', '[ ] Speed: PageSpeed Insights', '[ ] A title on every page', '[ ] No broken links', '[ ] Contrast and alt text'], 'Check the links again every month.'],
+  };
+  Object.entries(CODES).forEach(([key, [file, lines, note]]) => { V[key + 'Code'] = { draw(ctx, v) { codeCard(ctx, v, file, lines, note); }, hits: [[0.3, 'code', 'type'], ...Array.from({ length: Math.min(6, lines.length - 1) }, (_, i) => [0.62 + i * 0.32, 'code', 'type'])] }; });
+
   // ---------- the steps as a checklist (recap, cover) ----------
   const IC = '#C8E1FF';
   const ICON = {
@@ -321,14 +380,24 @@ export function websiteTopic(K, Q, long) {
       ['MISTAKE:', 'DOMAIN = HOSTING?'], 'TWO DIFFERENT THINGS, OFTEN BOUGHT SEPARATELY.', 'خطأ شائع: الخلط بين النطاق والاستضافة.'],
   ];
   const V = Q.V;
-  const items = S.map((s) => ({ kind: 'step', title: s[1], en: s[2], ar: s[3], tip: s[4], tipAr: s[5], mistake: s[6], mistakeEn: s[7], mistakeAr: s[8], vig: V[s[0]] }));
+  const C = {
+    goal: [['YOUR GOAL,', 'IN ONE LINE.'], 'A SIMPLE TEMPLATE TO FILL IN.', 'قالب بسيط: هدف موقعك في سطر واحد.'],
+    content: [['THE CONTENT', 'CHECKLIST.'], 'WRITE THESE BEFORE ANY DESIGN.', 'اكتب هذه العناصر قبل أي تصميم.'],
+    pages: [['A SMALL', 'SITEMAP.'], 'FOUR PAGES AND ONE BUTTON.', 'أربع صفحات وزر واحد.'],
+    wire: [['THE ORDER', 'OF THE BOXES.'], 'FROM TOP TO BOTTOM, BY IMPORTANCE.', 'من الأعلى إلى الأسفل، حسب الأهمية.'],
+    build: [['BEFORE YOU', 'LAUNCH.'], 'FIVE CHECKS BEFORE YOU SHARE THE LINK.', 'خمسة فحوص قبل أن تشارك الرابط.'],
+  };
+  let items;
+  if (long) { items = []; S.forEach((s, i) => { items.push({ kind: 'step', part: i, title: s[1], en: s[2], ar: s[3], tip: s[4], tipAr: s[5], tipAt: 13, vig: V[s[0]] }); items.push({ kind: 'mistake', part: i, title: s[6], en: s[7], ar: s[8], vig: V[s[0] + 'Mistake'] }); const c = C[s[0]]; items.push({ kind: 'code', part: i, title: c[0], en: c[1], ar: c[2], vig: V[s[0] + 'Code'] }); }); }
+  else items = S.map((s) => ({ kind: 'step', title: s[1], en: s[2], ar: s[3], tip: s[4], tipAr: s[5], mistake: s[6], mistakeEn: s[7], mistakeAr: s[8], vig: V[s[0]] }));
+  const PN = [['ONE GOAL', 'هدف واحد'], ['CONTENT FIRST', 'المحتوى أولًا'], ['4 TO 5 PAGES', 'خريطة الصفحات'], ['GRAY BOXES', 'المخطط قبل الألوان'], ['BUILD & PUBLISH', 'البناء والنشر']];
   return {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex', '400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '400 20px Code', '500 20px Code', '500 20px Geist', '600 20px Geist', '700 20px Geist'],
     images: { hero: 'assets/hero.jpg', wheel: 'assets/wheel.jpg', brakes: 'assets/brakes.jpg', gears: 'assets/gears.jpg', tools: 'assets/tools.jpg', bike: 'assets/bike.jpg' },
     span: long ? 32 : 20, hookLen: long ? 8 : 6,
     hook: { style: 'cover', lines: ['HOW TO START', 'A WEBSITE?'], accent: 'WEBSITE?', ar: 'كيف تبدأ موقعك بالطريقة الصحيحة؟', en: long ? 'FIVE STEPS, AND THE MISTAKE TO AVOID AT EACH.' : undefined, art: Q.heroArt, hits: (long ? Q.hookHitsLong : Q.hookHits) || [], tags: [] },
-    items,
-    label: (i) => `STEP 0${i + 1} / 05`,
+    items, parts: long ? PN.map(([en, ar], i) => ({ en, ar, count: `STEP ${i + 1} / 5` })) : undefined,
+    label: (i) => `STEP 0${(long ? items[i].part : i) + 1} / 05`,
     recap: { title: ['GOAL FIRST,', 'CODE LAST.'], ar: 'الهدف أولًا، والكود في النهاية.', en: 'GOAL · CONTENT · PAGES · GRAY BOXES · BUILD', vig: Q.recapVig, len: 16 },
     cover: { lines: ['HOW TO START', 'A WEBSITE?'], ar: 'كيف تبدأ موقعك بالطريقة الصحيحة؟', art: (ctx, x, y, w, h) => { Q.checklist(ctx, x + w / 2, y + h / 2, Math.min(w / 860, h / 720), 9, false); } },
   };

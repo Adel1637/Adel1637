@@ -1,0 +1,44 @@
+VIDÉO LONGUE YOUTUBE — How to start a website the right way
+Format 16:9 · 4:15 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : How-to-start-a-website-the-right-way.mp4 · Miniature-YouTube.png (1280×720)
+
+TITRE YOUTUBE
+How to start a website the right way (before you write any code) | كيف تبدأ موقعك بالطريقة الصحيحة؟
+
+DESCRIPTION (EN + AR)
+Start any website in 5 steps. For each one: what to do, the beginner mistake to avoid, and a template to copy. Pick one goal and one main button, write the real content before the design, map 4 to 5 pages (your sitemap becomes your menu), sketch gray boxes before colors, then choose how to build it (a visual builder to go fast, code to learn) and publish it with a domain and hosting. Ends with a 5-point launch checklist. Goal first, code last.
+
+ابدأ أي موقع في خمس خطوات. لكل خطوة: ماذا تفعل، والخطأ الشائع لدى المبتدئين، وقالب تنسخه. اختر هدفًا واحدًا وزرًّا رئيسيًا واحدًا، واكتب المحتوى الحقيقي قبل التصميم، وارسم خريطة من 4 إلى 5 صفحات تصبح قائمة موقعك، وارسم مربعات رمادية قبل الألوان، ثم اختر طريقة البناء وانشره بنطاق واستضافة. في النهاية: خمسة فحوص قبل الإطلاق. الهدف أولًا، والكود في النهاية.
+
+Chapters / الفصول
+0:00 One goal · هدف واحد
+0:51 Content before design · المحتوى أولًا
+1:39 4 to 5 pages · خريطة الصفحات
+2:27 Gray boxes before colors · المخطط قبل الألوان
+3:15 Build and publish + launch checklist · البناء والنشر
+4:02 Recap · ملخّص
+
+The website in this video is a fictional example. Photos: CC0 (Unsplash, via Wikimedia Commons).
+الموقع في هذا الفيديو مثال خيالي، والصور حرّة الاستخدام.
+
+#webdesign #webdevelopment #learntocode #website #learnuiux
+
+TAGS
+how to start a website, how to make a website, website for beginners, website planning, sitemap, wireframe, content first, website builder vs code, domain vs hosting, website launch checklist, web design, learn web development, إنشاء موقع, تصميم المواقع
+
+COMMENTAIRE À ÉPINGLER
+What's the one goal of your website? 👇
+ما الهدف الوحيد لموقعك؟ 👇
+
+PLAYLIST
+Learn UI/UX
+
+SOURCES (vérification, ne pas publier)
+Recherche du 5 décembre 2026. Ce sont surtout des guides d'hébergeurs, d'outils et d'agences : on garde les conseils sur lesquels ils s'accordent, on ne cite aucun chiffre ni aucun prix (les tarifs et limites changent et se contredisent).
+Ordre des étapes (but, public, plan des pages, puis outil, domaine, hébergement) : https://www.networksolutions.com/blog/know-how-to-build-website/ · https://www.godaddy.com/resources/skills/how-to-start-a-website-from-a-to-z · https://www.wix.com/blog/how-to-build-website-from-scratch-guide · https://techjury.net/guides/how-to-create-a-website/ (4 à 5 pages pour commencer) · https://www.bluehost.com/blog/how-to-create-a-website/
+Le contenu avant le design : https://designacademy.io/content-first/ · https://www.perrill.com/content-come-design/ · https://designups.com/design-process-content-before-design/ · https://kukoocreative.com/blog/content-before-design/
+Éditeur visuel ou code : https://www.hostafrica.com/blog/websites/website-builder-vs-coding/ · https://www.magier.com/blog/webflow-vs-framer
+Domaine (loué, renouvelé chaque année) et hébergement (souvent gratuit pour un site statique) : https://scrimba.com/articles/how-to-deploy-your-first-website-2026/ · https://bootstrap.build/articles/how-to-host-a-website-for-free/ · https://www.sofast.host/blog/free-static-website-hosting/
+Checklist de lancement (téléphone, vitesse PageSpeed Insights, titres, liens cassés, contraste et texte alternatif) : https://www.quiru.net/blog/checklist-lanzamiento-web-2026-25-puntos?lang=en · https://yourwebteam.io/website-launch-checklist-2026/ · https://waidastudio.com/learn/website-launch-checklist
+Photos réelles, toutes CC0 (domaine public), Wikimedia Commons / Unsplash : Bicycle (Unsplash).jpg · Bicycle wheel (Unsplash).jpg · Bicycle handlebars (Unsplash).jpg · Wheel and gears of bicycle (Unsplash).jpg · Workshop Tools (Unsplash).jpg · White bicycle (Unsplash).jpg — https://commons.wikimedia.org
+Site fictif : « Pedal Point », ses textes, son adresse et son nom de domaine sont inventés (aucune entreprise réelle). Les outils (Framer, Webflow, WordPress, PageSpeed Insights, Figma) sont cités en texte, sans logo.
