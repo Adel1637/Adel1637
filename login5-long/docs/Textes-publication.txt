@@ -1,0 +1,42 @@
+VIDÉO LONGUE YOUTUBE — How to design a login page
+Format 16:9 · 4:15 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : How-to-design-a-login-page.mp4 · Miniature-YouTube.png (1280×720)
+
+TITRE YOUTUBE
+How to design a login page the right way (web + mobile, with HTML) | كيف تصمّم صفحة تسجيل دخول؟
+
+DESCRIPTION (EN + AR)
+5 steps for a login page people get through, each shown on web and mobile, with the mistake to avoid and the key HTML to copy: visible labels, a "Show" button, autofill and paste that work (autocomplete="username" / "current-password"), passkeys in the same form (autocomplete="username webauthn"), and an error that helps.
+
+خمس خطوات لصفحة تسجيل دخول سهلة، كل خطوة على الويب والجوال، مع الخطأ الذي يجب تجنّبه وأسطر HTML الأساسية: تسميات ظاهرة، وزر «إظهار»، وملء تلقائي ولصق يعملان، ومفاتيح مرور في النموذج نفسه، ورسالة خطأ تساعد.
+
+Chapters / الفصول
+0:00 Visible labels · التسميات
+0:51 Show password · إظهار كلمة المرور
+1:39 Autofill · الملء التلقائي
+2:27 Passkeys · مفاتيح المرور
+3:15 Errors · رسائل الخطأ
+4:02 Recap · ملخّص
+
+#uidesign #uxdesign #loginpage #webdesign #learnuiux
+
+TAGS
+login page design, sign in page, login form ux, show password button, autocomplete current-password, password manager, passkeys, webauthn, login error message, wcag 3.3.8, web and mobile login, learn ui ux, صفحة تسجيل الدخول, تصميم الواجهات
+
+COMMENTAIRE À ÉPINGLER
+Which step does your login page miss? 👇
+ما الخطوة التي تنقص صفحة الدخول لديك؟ 👇
+
+PLAYLIST
+Learn UI/UX
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026.
+Étiquettes visibles, bouton « Show », messages d'erreur (« Incorrect email or password », garder l'e-mail, lien « Forgot password? » proche) :
+https://courseux.com/ux-login-signup-password-guidelines/ · https://www.authgear.com/post/login-signup-ux-guide/ · https://www.descope.com/blog/post/login-ui-design · https://www.booking-wp-plugin.com/blog/how-to-design-an-effective-login-page-and-what-mistakes-to-avoid/
+Gestionnaires de mots de passe, autocomplete, coller autorisé, WCAG 2.2 critère 3.3.8 (niveau AA) :
+https://auth0.com/blog/an-accessible-guide-to-wcag-3-3-8-authentication-without-frustration/ · https://www.allaccessible.org/blog/wcag-338-accessible-authentication-minimum-guide · https://wcag22aa.org/new-criteria/accessible-authentication/
+Passkeys dans le même formulaire (autocomplete="username webauthn", mediation "conditional"), mot de passe en secours :
+https://www.authsignal.com/blog/articles/the-passkey-ux-patterns-that-drive-adoption-in-2026 · https://www.corbado.com/blog/webauthn-autocomplete · https://dev.to/alanwest/passkeys-are-ready-here-is-how-to-add-them-to-your-app-3iam · https://kvassiliou.com/tech/why-passkeys-are-becoming-the-default-sign-in-architecture-for-saas-in-2026
+Connexion Google/Apple : sources contradictoires sur l'emplacement, volontairement non traitée comme une règle (https://uxpatterns.dev/patterns/authentication/social-login · https://blog.michaelsam94.com/auth-ux-social-login-buttons/).
+Interfaces fictives (example.com, sam@example.com) : aucun produit réel. Aucun chiffre ni statistique.

@@ -1,0 +1,38 @@
+VIDÉO LONGUE YOUTUBE — How to build your first portfolio website
+Format 16:9 · 4:15 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : How-to-build-your-first-portfolio-website.mp4 · Miniature-YouTube.png (1280×720)
+
+TITRE YOUTUBE
+How to build your first portfolio website (HTML, CSS, GitHub Pages) | كيف تبني أول موقع لعرض أعمالك؟
+
+DESCRIPTION (EN + AR)
+Build your first portfolio website in 5 steps. For each one: what to do, the beginner mistake to avoid, and a template or code to copy. Write your intro before you design (a 5-line template), show 3 real projects with the problem, your role, a demo and the code (a 4-line template), keep it to HTML, CSS and a little JavaScript (the page skeleton), check it on a phone (the viewport tag and one media query), and put it online for free on GitHub Pages with a README for each project. Ship it, then improve it.
+
+ابنِ أول موقع لعرض أعمالك في خمس خطوات. لكل خطوة: ماذا تفعل، والخطأ الشائع لدى المبتدئين، وقالب أو شيفرة تنسخها. اكتب تعريفك قبل التصميم، واعرض ثلاثة مشاريع حقيقية مع المشكلة ودورك ورابط التجربة والشيفرة، واكتفِ بـHTML وCSS وقليل من JavaScript، وجرّبه على الهاتف، ثم انشره مجانًا على GitHub Pages مع ملف README لكل مشروع. انشره، ثم حسّنه.
+
+Chapters / الفصول
+0:00 Write first, design after · اكتب أولًا
+0:51 3 real projects · ثلاثة مشاريع
+1:39 HTML, CSS, a little JS · تقنية بسيطة
+2:27 Check it on a phone · اختبار الهاتف
+3:15 Put it online (GitHub Pages) · النشر على الإنترنت
+4:02 Recap · ملخّص
+
+#portfolio #webdevelopment #learntocode #frontend #learnuiux
+
+TAGS
+developer portfolio, first portfolio website, portfolio for beginners, web developer portfolio, html css portfolio, github pages, deploy website free, responsive design, media query, readme, junior developer, learn to code, موقع أعمال, تعلم البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Drop your portfolio link and say what you'd improve first 👇
+ضع رابط موقعك، وقل ما أول شيء ستحسّنه 👇
+
+PLAYLIST
+Learn UI/UX
+
+SOURCES (vérification, ne pas publier)
+Recherche du 5 décembre 2026. Ce sont surtout des blogs (plateformes de cours, outils de portfolio) : on garde les conseils, on ne cite aucun chiffre (les « 60 % des recruteurs » et « 30 secondes » ne sont pas vérifiables).
+Guides : https://www.greatfrontend.com/blog/how-to-build-frontend-developer-portfolio-with-no-experience · https://scrimba.com/articles/how-to-build-a-web-developer-portfolio-that-gets-you-hired/ · https://dev.to/__be2942592/how-to-build-a-developer-portfolio-that-actually-gets-you-hired-2026-6kn · https://dev.to/adhikareeprayush/how-to-build-your-first-portfolio-website-even-if-youre-not-a-designer-19ho · https://www.codermantra.com/create-first-coding-portfolio-website/ · https://niteducation.com/resources/how-to-build-a-coding-portfolio/
+Erreurs (clones de tutoriels, liens cassés, bio générique, mobile, README) : https://hakia.com/skills/building-portfolio/ · https://www.codetalenthub.io/5-portfolio-mistakes-killing-job-offers/ · https://devbio.me/blogs/developer-portfolio-guide-2026 · https://showproof.io/guides/developer-portfolio/
+Mise en ligne gratuite (GitHub Pages : Settings › Pages › Deploy from a branch ; public sur l'offre gratuite) : https://scrimba.com/articles/how-to-deploy-your-first-website-2026/ · https://www.vibecoders.ph/blog/deploy-your-first-website-free · https://docs.github.com/en/pages/getting-started-with-github-pages
+Portfolio fictif : « Nora Lane », ses projets et ses liens sont inventés (aucune personne ni aucun produit réel). Le logo GitHub est le fichier fourni, non modifié.

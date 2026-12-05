@@ -1,0 +1,27 @@
+CARROUSEL TIKTOK (mode Photo) — Where should a beginner developer start?
+11 images 1080×1920, dans l'ordre Slide-01 à Slide-11. La 1re image reprend la couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : choisissez un son original sans musique (notre règle), ou décidez d'une exception.
+
+TITRE
+Where should a beginner developer start? 💻
+
+LÉGENDE (EN + AR)
+The 9 steps, in the right order, with the mistake to avoid at each one. Save this roadmap.
+من أين يبدأ المبرمج المبتدئ؟ تسع خطوات بالترتيب الصحيح، مع الخطأ الذي يجب تجنّبه في كل خطوة. احفظ خريطة الطريق.
+
+#webdevelopment #learntocode #frontend #coding #learnuiux #برمجة
+
+COMMENTAIRE À ÉPINGLER
+Which step are you at right now? 👇
+في أي خطوة أنت الآن؟ 👇
+
+=================================================================
+SOURCES (vérification, ne pas publier)
+==================================================================
+Recherche du 26 novembre 2026.
+Ordre HTML/CSS → JavaScript → Git → projets → un framework ensuite : https://biteofcode.com/web-dev-roadmap-2026/ · https://www.souysoeng.com/2026/10/the-web-developer-roadmap-for-beginners.html · https://academy.codeles.codes/blog/web-development-roadmap/ · https://codewithdeb.in/how-to-learn-web-development-in-2026-complete-beginners-roadmap/ · https://www.blog.brightcoding.dev/2026/09/04/full-stack-development-roadmap-for-beginners
+(Les sources ne s'accordent pas sur le moment d'apprendre Git : nous recommandons dès la première semaine.)
+MDN comme référence : recommandée par plusieurs feuilles de route ci-dessus.
+IA et apprentissage (Stack Overflow Developer Survey 2025) : https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/ · https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/ · https://www.techelevator.com/learning-to-code-in-2025-insights-from-the-stack-overflow-developer-survey/
+La vidéo ne cite aucun pourcentage : seulement les tendances (usage de l'IA pour apprendre en hausse, confiance faible, temps passé à corriger du code « presque juste »).
+Page « Fresh Coffee », code et prénoms : fictifs.

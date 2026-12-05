@@ -1,0 +1,24 @@
+CARROUSEL TIKTOK (mode Photo) — How to build your first portfolio website
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle), ou une exception à décider.
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to build your first portfolio website 💼
+
+LÉGENDE (EN + AR)
+5 steps to your first portfolio, and the mistake to avoid at each: write before you design, 3 real projects with context, HTML + CSS + a little JS, check it on a phone, put it online for free. Save it for your first portfolio.
+خمس خطوات لأول موقع لعرض أعمالك، مع الخطأ الذي يجب تجنّبه في كل خطوة: اكتب قبل أن تصمّم، وثلاثة مشاريع حقيقية مع شرحها، وHTML وCSS وقليل من JavaScript، وجرّبه على الهاتف، ثم انشره مجانًا. احفظها لموقعك الأول.
+
+#portfolio #webdevelopment #learntocode #frontend #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Drop your portfolio link and say what you'd improve first 👇
+ضع رابط موقعك، وقل ما أول شيء ستحسّنه 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 5 décembre 2026. Ce sont surtout des blogs (plateformes de cours, outils de portfolio) : on garde les conseils, on ne cite aucun chiffre (les « 60 % des recruteurs » et « 30 secondes » ne sont pas vérifiables).
+Guides : https://www.greatfrontend.com/blog/how-to-build-frontend-developer-portfolio-with-no-experience · https://scrimba.com/articles/how-to-build-a-web-developer-portfolio-that-gets-you-hired/ · https://dev.to/__be2942592/how-to-build-a-developer-portfolio-that-actually-gets-you-hired-2026-6kn · https://dev.to/adhikareeprayush/how-to-build-your-first-portfolio-website-even-if-youre-not-a-designer-19ho · https://www.codermantra.com/create-first-coding-portfolio-website/ · https://niteducation.com/resources/how-to-build-a-coding-portfolio/
+Erreurs (clones de tutoriels, liens cassés, bio générique, mobile, README) : https://hakia.com/skills/building-portfolio/ · https://www.codetalenthub.io/5-portfolio-mistakes-killing-job-offers/ · https://devbio.me/blogs/developer-portfolio-guide-2026 · https://showproof.io/guides/developer-portfolio/
+Mise en ligne gratuite (GitHub Pages : Settings › Pages › Deploy from a branch ; public sur l'offre gratuite) : https://scrimba.com/articles/how-to-deploy-your-first-website-2026/ · https://www.vibecoders.ph/blog/deploy-your-first-website-free · https://docs.github.com/en/pages/getting-started-with-github-pages
+Portfolio fictif : « Nora Lane », ses projets et ses liens sont inventés (aucune personne ni aucun produit réel). Le logo GitHub est le fichier fourni, non modifié.

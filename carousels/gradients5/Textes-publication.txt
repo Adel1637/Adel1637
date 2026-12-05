@@ -1,0 +1,26 @@
+CARROUSEL TIKTOK (mode Photo) — The 5 best gradients
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle), ou une exception à décider.
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+The 5 best gradients in UI design, and when to use each one 🎨
+
+LÉGENDE (EN + AR)
+Subtle, mesh, grainy, scrim and glow: 5 gradients in light and dark mode, when to use each one and the mistake to avoid. One rule for all of them: keep the text readable. Save it for your next app.
+خمسة تدرّجات بالوضعين الفاتح والداكن: الخفيف والشبكي والمحبّب وتدرّج التظليل والتوهّج، ومتى تستخدم كلًّا منها، والخطأ الذي يجب تجنّبه. والقاعدة واحدة: نص مقروء دائمًا. احفظها لتطبيقك القادم.
+
+#uidesign #uxdesign #gradients #learnuiux #تصميم_واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which gradient would you use in your next app? 👇
+أيّ تدرّج ستستخدم في تطبيقك القادم؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026.
+Tendances dégradés 2026 (mesh / aurora, grain, dégradés subtils, glow) :
+https://bushe.co/blog/gradient-design-trends-for-2026-whats-in-and-whats-out/ · https://dev.to/will_indie/css-gradient-trends-in-2026-and-how-developers-actually-use-them-3hec · https://kreativagroup.com/post/gradient-design-trends-2026-strategy-tools-benefits · https://www.floow.design/blog/how-to-design-gradients-for-mobile-interfaces · https://www.inkydesignworks.com/posts/mesh-gradient-generator-guide · https://polishmypixel.com/css-gradient-best-practices · https://colorarchive.org/guides/gradient-design-guide/
+Interpolation « in oklch » (milieu gris évité) : https://developer.mozilla.org/en-US/docs/Web/CSS/color-interpolation-method · https://caniuse.com/mdn-css_types_gradient_linear-gradient_interpolation_color_space · https://web-platform-dx.github.io/web-features-explorer/features/gradient-interpolation
+Contraste du texte : règle WCAG 4.5:1 (énoncée comme règle, aucun chiffre inventé).
+Photo de la côte : Wikimedia Commons, domaine public CC0 — https://commons.wikimedia.org/wiki/File:Granite_sea_cliffs_and_surf_along_Ocean_Path_in_a_portrait_view,_Acadia_National_Park,_Maine.jpg
+Interfaces fictives (carte Pro, accueil, connexion, carte de randonnée, tarifs : aucun produit réel).
