@@ -1,0 +1,32 @@
+CARROUSEL TIKTOK (mode Photo) — How to set up your beginner dev kit
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle), ou une exception à décider.
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to set up your beginner dev kit 🧰
+
+LÉGENDE (EN + AR)
+The 5 tools to set up before your first line of code, and the mistake to avoid with each: a code editor with 2 extensions, the browser DevTools, the terminal, Git + GitHub, and an AI assistant once you know the basics. Save it for your first project.
+خمس أدوات تجهّزها قبل أول سطر من الشيفرة، مع الخطأ الذي يجب تجنّبه في كل واحدة: محرّر شيفرة مع إضافتين، وأدوات المطوّر في المتصفح، والطرفية، ونظام Git مع GitHub، ومساعد الذكاء الاصطناعي بعد تعلّم الأساسيات. احفظها لمشروعك الأول.
+
+#coding #webdevelopment #learntocode #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Which tool did you install first? 👇
+ما أول أداة ثبّتها؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 5 décembre 2026 (les guides 2026 s'accordent sur un petit noyau d'outils, le reste vient plus tard) :
+https://daily.dev/blog/essential-developer-tools-every-engineer/
+https://dev.to/eva_clari_289d85ecc68da48/the-modern-developer-stack-in-2026-tools-you-actually-need-and-ones-you-dont-4i1
+https://dev.to/akshaykurve/my-complete-developer-setup-in-2026-laptop-tools-workflow-184
+https://medium.com/@developerajd/7-free-tools-every-beginner-developer-should-use-in-2026-2e31789a11e6
+https://github.com/Yuzu-Peel/developer-starter-pack-2026
+https://priygop.com/blog/15-essential-tools-every-developer-must-use-in-2026
+https://www.jobaaj.com/blog/top-10-tools-for-developers
+Raccourcis Chrome DevTools (F12 / Ctrl+Shift+I, Cmd+Option+I ; Ctrl+Shift+C ; Ctrl+Shift+J / Cmd+Option+J) : https://developer.chrome.com/docs/devtools/open
+Réglage VS Code (editor.formatOnSave, extension esbenp.prettier-vscode) : https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode
+« code . » : sur Mac il faut d'abord « Shell Command: Install code command in PATH » dans VS Code ; sous Windows l'installateur l'ajoute.
+Logos : uniquement les fichiers fournis par Adel (shared/logos-dev), non modifiés ; Copilot posé sur une pastille claire.
+Interfaces fictives (my-site, newsletter, commits, fichiers) : aucun produit réel imité. Aucune statistique, aucun chiffre inventé.

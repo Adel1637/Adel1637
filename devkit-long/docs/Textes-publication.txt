@@ -1,0 +1,46 @@
+VIDÉO LONGUE YOUTUBE — How to set up your beginner dev kit
+Format 16:9 · 4:15 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : How-to-set-up-your-beginner-dev-kit.mp4 · Miniature-YouTube.png (1280×720)
+
+TITRE YOUTUBE
+How to set up your beginner dev kit (VS Code, DevTools, Terminal, Git) | كيف تجهّز أدواتك كمبرمج مبتدئ؟
+
+DESCRIPTION (EN + AR)
+The 5 tools to set up before your first line of code. For each one: what it does, the beginner mistake to avoid, and the first settings or commands to copy. A code editor with 2 extensions (VS Code + Prettier + ESLint, format on save), the browser DevTools (inspect, console, shortcuts), the terminal (pwd, ls, cd, mkdir, code .), Git + GitHub (from an empty folder to your first push), and an AI assistant once you know the basics (prompts that teach you). Add a tool only when you need it.
+
+خمس أدوات تجهّزها قبل أول سطر من الشيفرة. لكل أداة: ما الذي تفعله، والخطأ الشائع لدى المبتدئين، وأول إعدادات أو أوامر تنسخها. محرّر شيفرة مع إضافتين والتنسيق عند الحفظ، وأدوات المطوّر في المتصفح واختصاراتها، والطرفية وأوامرها الأولى، ونظام Git مع GitHub من مجلد فارغ إلى أول رفع، ومساعد الذكاء الاصطناعي بعد تعلّم الأساسيات مع طلبات تعلّمك بدل أن تفكّر عنك. أضف أداة جديدة فقط عندما تحتاجها.
+
+Chapters / الفصول
+0:00 Code editor + 2 extensions · محرّر الشيفرة
+0:51 Browser DevTools · أدوات المطوّر
+1:39 Terminal · الطرفية
+2:27 Git + GitHub · نظام Git وموقع GitHub
+3:15 AI assistant, after the basics · مساعد الذكاء الاصطناعي
+4:02 Recap · ملخّص
+
+#coding #webdevelopment #learntocode #vscode #learnuiux
+
+TAGS
+beginner developer tools, dev setup, vs code extensions, prettier, eslint, chrome devtools, terminal commands for beginners, git and github for beginners, first commit, ai coding assistant, github copilot, learn to code, أدوات المبرمج المبتدئ, تعلم البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Which tool did you install first? 👇
+ما أول أداة ثبّتها؟ 👇
+
+PLAYLIST
+Learn UI/UX
+
+SOURCES (vérification, ne pas publier)
+Recherche du 5 décembre 2026 (les guides 2026 s'accordent sur un petit noyau d'outils, le reste vient plus tard) :
+https://daily.dev/blog/essential-developer-tools-every-engineer/
+https://dev.to/eva_clari_289d85ecc68da48/the-modern-developer-stack-in-2026-tools-you-actually-need-and-ones-you-dont-4i1
+https://dev.to/akshaykurve/my-complete-developer-setup-in-2026-laptop-tools-workflow-184
+https://medium.com/@developerajd/7-free-tools-every-beginner-developer-should-use-in-2026-2e31789a11e6
+https://github.com/Yuzu-Peel/developer-starter-pack-2026
+https://priygop.com/blog/15-essential-tools-every-developer-must-use-in-2026
+https://www.jobaaj.com/blog/top-10-tools-for-developers
+Raccourcis Chrome DevTools (F12 / Ctrl+Shift+I, Cmd+Option+I ; Ctrl+Shift+C ; Ctrl+Shift+J / Cmd+Option+J) : https://developer.chrome.com/docs/devtools/open
+Réglage VS Code (editor.formatOnSave, extension esbenp.prettier-vscode) : https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode
+« code . » : sur Mac il faut d'abord « Shell Command: Install code command in PATH » dans VS Code ; sous Windows l'installateur l'ajoute.
+Logos : uniquement les fichiers fournis par Adel (shared/logos-dev), non modifiés ; Copilot posé sur une pastille claire.
+Interfaces fictives (my-site, newsletter, commits, fichiers) : aucun produit réel imité. Aucune statistique, aucun chiffre inventé.
