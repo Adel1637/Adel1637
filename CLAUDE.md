@@ -1,6 +1,6 @@
 # AG Studio — règles de production (chaîne d'Adel, série Learn UI/UX)
 
-Dialogue en **français**. Vidéos : titre en anglais + sous-titre arabe (traduction professionnelle, jamais mot à mot).
+Dialogue en **français**. **Thèmes de la chaîne : UI/UX, design et développement** (carrière dev comprise), pas seulement UI/UX. Vidéos : titre en anglais + sous-titre arabe (traduction professionnelle, jamais mot à mot).
 
 ## Avant de proposer un sujet
 - **Toujours faire une recherche en ligne** (WebSearch, mode extended) avant de proposer ou de produire un sujet de tendances, d'actualité ou d'outils, et citer les sources. Ne jamais se fier seulement à ses connaissances.
