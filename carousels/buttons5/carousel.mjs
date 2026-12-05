@@ -28,8 +28,8 @@ const css = `
 .chip{position:absolute;background:#2E2F35;color:#fff;font:600 34px Plex;padding:14px 28px;border-radius:40px}
 `;
 const swipe = '<div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div>';
-let html = `<div class="s" id="s1"><img src="hook-short.png" style="position:absolute;inset:0;width:1080px;height:1920px">
-<div style="position:absolute;top:935px;left:280px;right:0;height:640px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);background:rgba(22,22,22,0.55)"></div>${[1012,1170,1329,1488].map((y)=>`<div style="position:absolute;top:${y-50}px;left:313px;width:463px;height:100px;border:2px dashed #4A4B52;border-radius:22px;display:flex;align-items:center;justify-content:center;font:700 46px Plex;color:#8A8B93">?</div><div style="position:absolute;top:${y-20}px;left:845px;font:600 28px Mono;color:#5B5C63">? ? ?</div>`).join('')}<div style="position:absolute;top:1570px;left:0;right:0;height:90px;background:#161616"></div><div style="position:absolute;top:1590px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">5 STYLES →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
+let html = `<div class="s" id="s1"><img src="hook-teaser.png" style="position:absolute;inset:0;width:1080px;height:1920px">
+<div style="position:absolute;top:1590px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center"><span class="sp">5 STYLES →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div>`;
 steps.forEach((it, i) => {
   const m = mistakes[i];
   html += `<div class="s" id="s${i + 2}"><div class="top"><span>STYLE 0${i + 1} / 05</span><span>AG STUDIO</span></div>
