@@ -46,59 +46,56 @@ export function makeWebsite(M, K) {
   function layout(w) {
     const m = w < 600, P = m ? 22 : 40;
     if (!m) {
-      const ix = Math.round(w * 0.55), cw = (w - 2 * P - 40) / 3;
-      return { m, P, nav: [P, 18, w - 2 * P, 26], title: [P, 92, ix - P - 30, 92], sub: [P, 196, ix - P - 40, 46], b1: [P, 262, 150, 40], b2: [P + 162, 262, 112, 40],
-        img: [ix, 80, w - P - ix, 222], svc: [P, 340, 120, 24], cards: [0, 1, 2].map((i) => [P + i * (cw + 20), 376, cw, 128]), hours: [P, 528, w - 2 * P, 44],
-        how: [P, 600, w - 2 * P, 150] };
+      const cw = (w - 2 * P - 40) / 3;
+      return { m, P, nav: [P, 18, w - 2 * P, 26], hero: [0, 59, w, 262], title: [P, 100, 420, 92], sub: [P, 204, 400, 46], b1: [P, 264, 150, 40], b2: [P + 162, 264, 128, 40],
+        svc: [P, 348, 120, 24], cards: [0, 1, 2].map((i) => [P + i * (cw + 20), 384, cw, 160]), hours: [P, 566, w - 2 * P, 44], how: [P, 636, w - 2 * P, 120] };
     }
-    return { m, P, nav: [P, 18, w - 2 * P, 26], title: [P, 84, w - 2 * P, 76], sub: [P, 172, w - 2 * P, 66], b1: [P, 254, 176, 46], b2: null,
-      img: [P, 322, w - 2 * P, 176], svc: [P, 528, 120, 24], cards: [0, 1, 2].map((i) => [P, 566 + i * 124, w - 2 * P, 108]), hours: [P, 940, w - 2 * P, 44], how: null };
+    return { m, P, nav: [P, 18, w - 2 * P, 26], hero: [0, 59, w, 300], title: [P, 140, w - 2 * P, 76], sub: [P, 226, w - 2 * P, 46], b1: [P, 290, 176, 46], b2: null,
+      svc: [P, 392, 120, 24], cards: [0, 1, 2].map((i) => [P, 428 + i * 112, w - 2 * P, 96]), hours: [P, 822, w - 2 * P, 44], how: null };
   }
-  function bike(c, cx, cy, s, col) {
-    const r = 26 * s, d = 44 * s;
-    c.save(); c.strokeStyle = col; c.lineWidth = 4 * s; c.lineCap = 'round'; c.lineJoin = 'round';
-    [-1, 1].forEach((k) => { c.beginPath(); c.arc(cx + k * d, cy, r, 0, TAU); c.stroke(); });
-    c.beginPath(); c.moveTo(cx - d, cy); c.lineTo(cx - 8 * s, cy - 2 * s); c.lineTo(cx + 22 * s, cy - 34 * s); c.lineTo(cx - 18 * s, cy - 34 * s); c.lineTo(cx - 8 * s, cy - 2 * s);
-    c.moveTo(cx + 22 * s, cy - 34 * s); c.lineTo(cx + d, cy); c.moveTo(cx - 18 * s, cy - 34 * s); c.lineTo(cx - 22 * s, cy - 44 * s); c.moveTo(cx - 30 * s, cy - 44 * s); c.lineTo(cx - 14 * s, cy - 44 * s);
-    c.moveTo(cx + 22 * s, cy - 34 * s); c.lineTo(cx + 26 * s, cy - 48 * s); c.lineTo(cx + 36 * s, cy - 50 * s); c.stroke();
-    c.restore();
+  // real photos (CC0, Wikimedia Commons / Unsplash), cover-fitted
+  function img(c, key, x, y, w, h, r = 0, fx = 0.5, fy = 0.5) {
+    const im = K.IMGS && K.IMGS[key];
+    c.save(); c.beginPath(); c.roundRect(x, y, w, h, r); c.clip();
+    if (!im) { c.fillStyle = '#C9CDD3'; c.fillRect(x, y, w, h); c.restore(); return; }
+    const k = Math.max(w / im.width, h / im.height), dw = im.width * k, dh = im.height * k;
+    c.drawImage(im, x - (dw - w) * fx, y - (dh - h) * fy, dw, dh); c.restore();
   }
-  const SVC = [['Flat tire', 'Fixed while you wait.'], ['Brakes', 'Checked and adjusted.'], ['Gears', 'Tuned to shift smoothly.']];
-  function svcIcon(c, i, x, y, col) {
-    if (i === 0) { circle(c, x, y, 9, null, col, 2.4); circle(c, x, y, 3, col); }
-    if (i === 1) { c.save(); c.strokeStyle = col; c.lineWidth = 2.4; c.beginPath(); c.arc(x, y, 9, 0.6, TAU - 0.6); c.stroke(); c.restore(); ln(c, col, 2.4, [[x + 2, y], [x + 10, y]]); }
-    if (i === 2) { c.save(); c.strokeStyle = col; c.lineWidth = 2.4; c.beginPath(); for (let k = 0; k < 8; k++) { const a = (k / 8) * TAU; c.moveTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); c.lineTo(x + Math.cos(a) * 10, y + Math.sin(a) * 10); } c.stroke(); c.restore(); circle(c, x, y, 5, null, col, 2.4); }
-  }
-  function brand(c, x, y, fs) { circle(c, x + 9, y - fs * 0.32, 9, null, S_INK, 2.4); ln(c, S_INK, 2, [[x + 9, y - fs * 0.32 - 9], [x + 9, y - fs * 0.32 + 9]]); ln(c, S_INK, 2, [[x, y - fs * 0.32], [x + 18, y - fs * 0.32]]); T(c, 'Pedal Point', x + 26, y, fs, 700, S_INK, 'left', SF); }
-  function navLinks(c, w, L, o = {}) {
+  const SVC = [['Flat tire', 'Fixed while you wait.', 'wheel', 0.5, 0.5], ['Brakes', 'Checked and adjusted.', 'brakes', 0.6, 0.85], ['Gears', 'Tuned to shift smoothly.', 'gears', 0.45, 0.5]];
+  function brand(c, x, y, fs, col = S_INK) { const s = fs * 1.35; rr(c, x, y - fs * 0.32 - s / 2, s, s, s * 0.28, col); T(c, 'P', x + s / 2, y - fs * 0.32 + s * 0.24, s * 0.66, 700, col === S_INK ? '#FFFFFF' : S_INK, 'center', SF); T(c, 'Pedal Point', x + s + 9, y, fs, 700, col, 'left', SF); }
+  function navLinks(c, w, L) {
     if (L.m) { [-6, 0, 6].forEach((d) => ln(c, S_INK, 2.2, [[w - L.P - 18, 31 + d], [w - L.P, 31 + d]])); return; }
     let x = w - L.P; ['Contact', 'About', 'Services'].forEach((s) => { c.font = `500 14px ${SF}`; T(c, s, x, 36, 14, 500, S_DIM, 'right', SF); x -= c.measureText(s).width + 26; });
   }
   function drawFinal(c, w, h, L) {
-    c.fillStyle = '#FAFAF9'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h);
     brand(c, L.P, 37, L.m ? 17 : 18); navLinks(c, w, L);
     c.fillStyle = S_LINE; c.fillRect(0, 58, w, 1);
+    const [hx, hy, hw, hh] = L.hero; img(c, 'hero', hx, hy, hw, hh, 0, L.m ? 0.62 : 0.5, 0.55);
+    const g = L.m ? c.createLinearGradient(0, hy, 0, hy + hh) : c.createLinearGradient(0, 0, hw, 0);
+    g.addColorStop(0, 'rgba(12,12,14,0.86)'); g.addColorStop(L.m ? 0.75 : 0.5, 'rgba(12,12,14,0.55)'); g.addColorStop(1, 'rgba(12,12,14,0.05)'); c.fillStyle = g; c.fillRect(hx, hy, hw, hh);
     const [tx, ty] = L.title, fs = L.m ? 30 : 40;
-    T(c, 'Bike repairs', tx, ty + fs * 0.95, fs, 700, S_INK, 'left', SF); T(c, 'in 24 hours.', tx, ty + fs * 2.05, fs, 700, S_INK, 'left', SF);
-    const sub = L.m ? ['Flat tire, brakes, gears. Drop it', 'off in the morning, ride home', 'tonight.'] : ['Flat tire, brakes, gears. Drop it off in', 'the morning, ride home tonight.'];
-    sub.forEach((s, i) => T(c, s, L.sub[0], L.sub[1] + 16 + i * 22, L.m ? 15 : 16, 500, S_DIM, 'left', SF));
-    const [bx, by, bw, bh] = L.b1; rr(c, bx, by, bw, bh, bh / 2, S_BLUE); T(c, 'Book a repair', bx + bw / 2, by + bh / 2 + 5, 14, 600, '#FFFFFF', 'center', SF);
-    if (L.b2 && !L.noB2) { const [x2, y2, w2, h2] = L.b2; rr(c, x2, y2, w2, h2, h2 / 2, null, '#D4D4D8', 1.5); T(c, 'Services', x2 + w2 / 2, y2 + h2 / 2 + 5, 14, 600, S_INK, 'center', SF); }
-    const [ix, iy, iw, ih] = L.img; rr(c, ix, iy, iw, ih, 14, '#E6ECF3'); circle(c, ix + iw * 0.78, iy + ih * 0.26, ih * 0.11, '#F6D38A'); rr(c, ix, iy + ih * 0.78, iw, ih * 0.22, 0, '#D5DDE8'); c.save(); c.beginPath(); c.roundRect(ix, iy, iw, ih, 14); c.clip(); rr(c, ix, iy + ih * 0.78, iw, ih * 0.22, 0, '#D5DDE8'); c.restore();
-    bike(c, ix + iw / 2, iy + ih * 0.66, ih / 150, '#1F2A3A');
+    T(c, 'BIKE REPAIR · CITY CENTER', tx, ty - 12, 11.5, 700, 'rgba(255,255,255,0.7)', 'left', SF);
+    T(c, 'Bike repairs', tx, ty + fs * 0.95, fs, 700, '#FFFFFF', 'left', SF); T(c, 'in 24 hours.', tx, ty + fs * 2.05, fs, 700, '#FFFFFF', 'left', SF);
+    const sub = L.m ? ['Flat tire, brakes, gears. Drop it off', 'in the morning, ride home tonight.'] : ['Flat tire, brakes, gears. Drop it off in', 'the morning, ride home tonight.'];
+    sub.forEach((s, i) => T(c, s, L.sub[0], L.sub[1] + 16 + i * 22, L.m ? 14 : 16, 500, 'rgba(255,255,255,0.82)', 'left', SF));
+    const [bx, by, bw, bh] = L.b1; rr(c, bx, by, bw, bh, 10, S_BLUE); T(c, 'Book a repair', bx + bw / 2, by + bh / 2 + 5, 14, 600, '#FFFFFF', 'center', SF);
+    if (L.b2 && !L.noB2) { const [x2, y2, w2, h2] = L.b2; rr(c, x2, y2, w2, h2, 10, 'rgba(255,255,255,0.12)', 'rgba(255,255,255,0.45)', 1.2); T(c, 'Our services', x2 + w2 / 2, y2 + h2 / 2 + 5, 14, 600, '#FFFFFF', 'center', SF); }
     T(c, 'Services', L.svc[0], L.svc[1] + 20, L.m ? 20 : 22, 700, S_INK, 'left', SF);
     L.cards.forEach(([x, y, cw, ch], i) => {
+      const [n, d, k, fx, fy] = SVC[i];
       rr(c, x, y, cw, ch, 12, '#FFFFFF', S_LINE, 1.2);
-      if (L.m) { rr(c, x + 16, y + 24, 40, 40, 10, '#EEF3FE'); svcIcon(c, i, x + 36, y + 44, S_BLUE); T(c, SVC[i][0], x + 72, y + 44, 16, 700, S_INK, 'left', SF); T(c, SVC[i][1], x + 72, y + 68, 13.5, 500, S_DIM, 'left', SF); return; }
-      rr(c, x + 16, y + 16, 40, 40, 10, '#EEF3FE'); svcIcon(c, i, x + 36, y + 36, S_BLUE);
-      T(c, SVC[i][0], x + 16, y + 84, 16, 700, S_INK, 'left', SF); T(c, SVC[i][1], x + 16, y + 106, 13.5, 500, S_DIM, 'left', SF);
+      if (L.m) { img(c, k, x + 8, y + 8, 110, ch - 16, 8, fx, fy); T(c, n, x + 134, y + 42, 16, 700, S_INK, 'left', SF); T(c, d, x + 134, y + 66, 13.5, 500, S_DIM, 'left', SF); return; }
+      img(c, k, x + 1, y + 1, cw - 2, 92, 11, fx, fy); c.fillStyle = '#FFFFFF'; c.fillRect(x + 1, y + 82, cw - 2, 11);
+      T(c, n, x + 16, y + 118, 16, 700, S_INK, 'left', SF); T(c, d, x + 16, y + 140, 13.5, 500, S_DIM, 'left', SF);
+      T(c, '→', x + cw - 18, y + 118, 16, 600, S_BLUE, 'right', SF);
     });
-    const [hx, hy, hw, hh] = L.hours; rr(c, hx, hy, hw, hh, 10, '#F1F3F6');
-    T(c, 'Open Mon–Sat · 9:00–19:00', hx + 16, hy + hh / 2 + 5, 14, 600, S_INK, 'left', SF);
-    if (!L.m) T(c, '14 Market Street', hx + hw - 16, hy + hh / 2 + 5, 14, 500, S_DIM, 'right', SF);
+    const [ox, oy, ow, oh] = L.hours; rr(c, ox, oy, ow, oh, 10, '#F4F4F5');
+    circle(c, ox + 22, oy + oh / 2, 5, '#22A06B'); T(c, 'Open Mon–Sat · 9:00–19:00', ox + 36, oy + oh / 2 + 5, 14, 600, S_INK, 'left', SF);
+    if (!L.m) T(c, '14 Market Street', ox + ow - 16, oy + oh / 2 + 5, 14, 500, S_DIM, 'right', SF);
     if (L.how) {
       const [x, y, hw2] = L.how; T(c, 'How it works', x, y + 20, 22, 700, S_INK, 'left', SF);
-      ['Book online', 'Drop it off', 'Ride home'].forEach((s, i) => { const cx = x + i * (hw2 / 3); circle(c, cx + 18, y + 70, 18, S_INK); T(c, String(i + 1), cx + 18, y + 76, 16, 700, '#FFFFFF', 'center', SF); T(c, s, cx + 48, y + 76, 16, 600, S_INK, 'left', SF); });
+      ['Book online', 'Drop it off', 'Ride home'].forEach((s, i) => { const cx = x + i * (hw2 / 3); rr(c, cx, y + 50, 34, 34, 9, '#EEF3FE'); T(c, String(i + 1), cx + 17, y + 73, 15, 700, S_BLUE, 'center', SF); T(c, s, cx + 48, y + 73, 16, 600, S_INK, 'left', SF); });
     }
   }
   // gray boxes in the same places; rv(i) = how far box i has sprung in
@@ -110,11 +107,11 @@ export function makeWebsite(M, K) {
       c.save(); c.globalAlpha *= Math.min(1, p); c.translate(x + bw / 2, y + bh / 2); c.scale(0.9 + 0.1 * Math.min(1, p), 0.9 + 0.1 * Math.min(1, p)); c.translate(-(x + bw / 2), -(y + bh / 2));
       rr(c, x, y, bw, bh, opt.r || 8, opt.fill || '#ECECEF'); c.setLineDash([6, 5]); rr(c, x, y, bw, bh, opt.r || 8, null, opt.stroke || '#B4B4BB', 1.5); c.setLineDash([]);
       if (opt.cross) { ln(c, '#C9C9CF', 1.5, [[x + 10, y + 10], [x + bw - 10, y + bh - 10]]); ln(c, '#C9C9CF', 1.5, [[x + bw - 10, y + 10], [x + 10, y + bh - 10]]); }
-      if (lab) { c.font = `500 12px ${CODE}`; const tw = c.measureText(lab).width + 14; rr(c, x + bw / 2 - tw / 2, y + bh / 2 - 12, tw, 22, 6, '#FAFAF9'); T(c, lab, x + bw / 2, y + bh / 2 + 4, 12, 500, opt.stroke === '#93B4F5' ? S_BLUE : '#7A7A83', 'center', CODE); }
+      if (lab) { c.font = `500 12px ${CODE}`; const tw = c.measureText(lab).width + 14; const lx = x + bw * (opt.lx || 0.5); rr(c, lx - tw / 2, y + bh / 2 - 12, tw, 22, 6, '#FAFAF9'); T(c, lab, lx, y + bh / 2 + 4, 12, 500, opt.stroke === '#93B4F5' ? S_BLUE : '#7A7A83', 'center', CODE); }
       c.restore();
     };
-    box(L.nav, 'Logo · menu'); box(L.title, 'Headline'); box(L.sub, 'Text'); box(L.b1, 'Main button', { stroke: '#93B4F5', fill: '#EEF3FE', r: 20 }); box(L.b2, 'Link', { r: 20 });
-    box(L.img, 'Photo', { cross: true }); box(L.svc, 'Title'); L.cards.forEach((r) => box(r, 'Service')); box(L.hours, 'Hours · address'); box(L.how, '3 steps');
+    box(L.nav, 'Logo · menu'); box(L.hero, 'Photo', { cross: true, r: 0, lx: L.m ? 0.5 : 0.8 }); box(L.title, 'Headline'); box(L.sub, 'Text'); box(L.b1, 'Main button', { stroke: '#93B4F5', fill: '#EEF3FE', r: 20 }); box(L.b2, 'Link', { r: 20 });
+    box(L.svc, 'Title'); L.cards.forEach((r) => box(r, 'Service')); box(L.hours, 'Hours · address'); box(L.how, '3 steps');
   }
   // o: { wire: true } gray boxes; { wipe: 0..1, from: 'left'|'right' } finished part revealed over the wireframe
   function site(c, w, h, o = {}) {
@@ -180,13 +177,7 @@ export function makeWebsite(M, K) {
   }
   // 2. the real words before the design
   const CONTENT = ['# Bike repairs in 24 hours.', 'Flat tire, brakes, gears. Drop it off', 'in the morning, ride home tonight.', '## Services', 'Flat tire · Brakes · Gears', 'Open: Mon–Sat, 9:00–19:00', 'Address: 14 Market Street'];
-  function photo(c, k, x, y, w, h) {
-    c.save(); c.beginPath(); c.roundRect(x, y, w, h, 8); c.clip();
-    if (k === 0) { c.fillStyle = '#DCE4EE'; c.fillRect(x, y, w, h); rr(c, x + w * 0.15, y + h * 0.3, w * 0.7, h * 0.7, 4, '#F4F1EA'); rr(c, x + w * 0.15, y + h * 0.22, w * 0.7, h * 0.14, 3, '#2563EB'); rr(c, x + w * 0.42, y + h * 0.55, w * 0.16, h * 0.45, 2, '#8A6F55'); rr(c, x + w * 0.2, y + h * 0.48, w * 0.16, h * 0.22, 2, '#BFD3EA'); rr(c, x + w * 0.64, y + h * 0.48, w * 0.16, h * 0.22, 2, '#BFD3EA'); }
-    if (k === 1) { c.fillStyle = '#E9E4DA'; c.fillRect(x, y, w, h); rr(c, x, y + h * 0.62, w, h * 0.12, 0, '#8A6F55'); [0.2, 0.32, 0.44, 0.56].forEach((q, i) => ln(c, '#4A4B52', 3, [[x + w * q, y + h * 0.18], [x + w * q, y + h * (0.4 + (i % 2) * 0.08)]])); circle(c, x + w * 0.78, y + h * 0.4, h * 0.14, null, '#4A4B52', 3); }
-    if (k === 2) { c.fillStyle = '#E6ECF3'; c.fillRect(x, y, w, h); rr(c, x, y + h * 0.8, w, h * 0.2, 0, '#D5DDE8'); bike(c, x + w / 2, y + h * 0.66, h / 130, '#1F2A3A'); }
-    c.restore();
-  }
+  const photo = (c, k, x, y, w, h) => img(c, ['tools', 'bike', 'wheel'][k], x, y, w, h, 8);
   function contentWin(c, v, o = {}) {
     chrome(c, WW, WH, 'content.md — pedal-point');
     const st = o.still, cut = st ? 1 : ez(v, 0.6, 1.2), gone = st ? 1 : ez(v, 1.6, 2.0);
@@ -195,7 +186,7 @@ export function makeWebsite(M, K) {
     CONTENT.forEach((s, i) => { const a = t; t += s.length * 0.03 + 0.2; if (!st && v < a) return; const y = 100 + i * 40; T(c, String(i + 1), 24, y, 15, 400, '#5B5E68', 'right', CODE); md(c, st ? s : typed(s, v, a, s.length * 0.03), 40, y, 20); });
     const pp = st ? 1 : ez(v, t + 0.2, t + 0.5);
     if (pp > 0) { c.save(); c.globalAlpha *= pp; T(c, 'PHOTOS', 40, 410, 13, 700, DIM, 'left', UI); c.restore(); }
-    ['shop-front.jpg', 'workbench.jpg', 'bike.jpg'].forEach((n, i) => { const p = st ? 1 : sp(v, t + 0.3 + i * 0.3); if (p <= 0) return; const x = 40 + i * 262; c.save(); c.globalAlpha *= Math.min(1, p); c.translate(0, (1 - Math.min(1, p)) * 18); photo(c, i, x, 426, 244, 122); T(c, n, x, 574, 13, 500, DIM, 'left', CODE); c.restore(); });
+    ['workshop.jpg', 'bike.jpg', 'wheel.jpg'].forEach((n, i) => { const p = st ? 1 : sp(v, t + 0.3 + i * 0.3); if (p <= 0) return; const x = 40 + i * 262; c.save(); c.globalAlpha *= Math.min(1, p); c.translate(0, (1 - Math.min(1, p)) * 18); photo(c, i, x, 426, 244, 122); T(c, n, x, 574, 13, 500, DIM, 'left', CODE); c.restore(); });
     endChrome(c, WW, WH);
   }
   // 3. the pages, then the menu they become
@@ -333,7 +324,7 @@ export function websiteTopic(K, Q, long) {
   const items = S.map((s) => ({ kind: 'step', title: s[1], en: s[2], ar: s[3], tip: s[4], tipAr: s[5], mistake: s[6], mistakeEn: s[7], mistakeAr: s[8], vig: V[s[0]] }));
   return {
     fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex', '400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '400 20px Code', '500 20px Code', '500 20px Geist', '600 20px Geist', '700 20px Geist'],
-    images: {},
+    images: { hero: 'assets/hero.jpg', wheel: 'assets/wheel.jpg', brakes: 'assets/brakes.jpg', gears: 'assets/gears.jpg', tools: 'assets/tools.jpg', bike: 'assets/bike.jpg' },
     span: long ? 32 : 20, hookLen: long ? 8 : 6,
     hook: { style: 'cover', lines: ['HOW TO START', 'A WEBSITE?'], accent: 'WEBSITE?', ar: 'كيف تبدأ موقعك بالطريقة الصحيحة؟', en: long ? 'FIVE STEPS, AND THE MISTAKE TO AVOID AT EACH.' : undefined, art: Q.heroArt, hits: (long ? Q.hookHitsLong : Q.hookHits) || [], tags: [] },
     items,
