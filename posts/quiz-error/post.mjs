@@ -35,5 +35,9 @@ const html = `<div class="s" id="post">
 ${card(64, 'A', 'Something went wrong.<br>Please try again.')}
 ${card(564, 'B', 'This card has expired.<br>Update the date or use<br>another card.')}
 </div>`;
+// one 1:1 image per quiz answer (YouTube puts quiz images on the answers): the card alone, scaled up
+const one = (id, tag, msg) => `<div class="s" id="${id}"><div style="position:absolute;left:0;top:0;width:452px;height:595px;transform:translate(${(1080 - 452 * 1.62) / 2}px,${(1080 - 595 * 1.62) / 2 + 14}px) scale(1.62);transform-origin:0 0">${card(0, tag, msg).replace('left:0px', 'left:0px;top:0')}</div></div>`;
+const answers = one('ansA', 'A', 'Something went wrong.<br>Please try again.') + one('ansB', 'B', 'This card has expired.<br>Update the date or use<br>another card.');
+fs.writeFileSync(path.join(here, 'answers.html'), `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${answers}</body></html>`);
 fs.writeFileSync(path.join(here, 'post.html'), `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`);
 console.log('post ok');
