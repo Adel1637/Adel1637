@@ -59,15 +59,15 @@ function slap(o = {}) {
   const x = buf(0.22), e = env(0.22, 0.0006, 0.009);
   const body = filt(Float32Array.from({ length: x.length }, (_, i) => gauss() * e(i)), 'bp', o.tone || 1300, 0.6); add(x, body, 1);
   let ph = 0; for (let i = 0; i < x.length; i++) { const t = i / SR; ph += TAU * (120 - 50 * Math.min(1, t / 0.04)) / SR; x[i] += 0.5 * Math.sin(ph) * Math.exp(-t / 0.035); }
-  add(x, grains(0.08, 900, (p) => 1 - p), 0.25);
-  return norm(x, 1);
+  add(x, grains(0.08, 500, (p) => 1 - p), 0.08);
+  return norm(filt(x, 'lp', 2400), 1);
 }
 // paper sliding through the air (anchored on its peak)
 function rustle(o = {}) {
   const len = o.len || 0.5, x = buf(len), bp = new Biquad('bp', 2000, 0.7);
-  for (let i = 0; i < x.length; i++) { const p = i / x.length; if (i % 32 === 0) bp.set(1400 + 2600 * Math.sin(Math.PI * p), 0.7); x[i] = bp.tick(gauss()) * Math.sin(Math.PI * p) ** 2; }
-  add(x, grains(len, 1400, (p) => Math.sin(Math.PI * p) ** 1.5), 0.8);
-  return norm(x, 0.85);
+  for (let i = 0; i < x.length; i++) { const p = i / x.length; if (i % 32 === 0) bp.set(600 + 1000 * Math.sin(Math.PI * p), 0.6); x[i] = bp.tick(gauss()) * Math.sin(Math.PI * p) ** 2; }
+  add(x, grains(len, 500, (p) => Math.sin(Math.PI * p) ** 1.5), 0.15);
+  return norm(filt(x, 'lp', 2800), 0.85);
 }
 // page turn: a fast rustle with a few crisp folds and a soft landing
 function flip() { const x = buf(0.55); add(x, rustle({ len: 0.35 }), 0.8); add(x, grains(0.3, 2600, (p) => bell1(p, 0.55, 0.35), { grain: 0.0008 }), 0.7); add(x, slap({ tone: 1800 }), 0.35, Math.round(0.34 * SR)); return norm(x, 1); }
@@ -76,21 +76,20 @@ function crumple(o = {}) {
   const len = o.len || 0.55, centers = Array.from({ length: 5 }, () => rnd() * 0.8 + 0.1);
   const x = grains(len, 4000, (p) => Math.min(1, centers.reduce((s, c) => s + bell1(p, c, 0.09), 0) + 0.1), { grain: 0.002, hp: 900 });
   add(x, filt(Float32Array.from({ length: x.length }, (_, i) => gauss() * Math.sin(Math.PI * i / x.length)), 'lp', 600), 0.15);
-  return fadeOut(norm(x, 0.9), 0.02);
+  return fadeOut(norm(filt(x, 'lp', 3500), 0.9), 0.02);
 }
 // marker or chalk writing: friction strokes (a few per second), grit, a faint felt-tip squeak
 function scribble(o = {}) {
-  const len = o.len || 0.5, x = buf(len), rate = o.rate || 7, bp = new Biquad('bp', 3200, 1.6); let ph = 0, sq = 0;
+  const len = o.len || 0.5, x = buf(len), rate = o.rate || 7, bp = new Biquad('bp', 1600, 0.9); let ph = 0, sq = 0;
   const jit = Array.from({ length: 64 }, () => 0.7 + rnd() * 0.6);
   for (let i = 0; i < x.length; i++) {
     const t = i / SR, k = Math.floor(t * rate), s = (t * rate) % 1, stroke = Math.sin(Math.PI * s) ** 0.6 * jit[k % 64];
-    if (i % 64 === 0) bp.set(2600 + 1400 * stroke, 1.6);
-    ph += TAU * (1900 + 300 * stroke + 60 * Math.sin(TAU * 31 * t)) / SR; sq = 0.06 * Math.sin(ph) * stroke * (k % 3 === 1 ? 1 : 0.2);
+    if (i % 64 === 0) bp.set(1300 + 700 * stroke, 0.9);
+    ph += TAU * (1900 + 300 * stroke + 60 * Math.sin(TAU * 31 * t)) / SR; sq = 0.02 * Math.sin(ph) * stroke * (k % 3 === 1 ? 1 : 0.2);
     x[i] = bp.tick(gauss()) * stroke + sq;
   }
-  add(x, grains(len, 1800, () => 0.8, { hp: 3000 }), 0.25);
   for (let i = 0; i < Math.min(x.length, 0.01 * SR); i++) x[i] *= i / (0.01 * SR);
-  return fadeOut(norm(x, 0.8), 0.03);
+  return fadeOut(norm(filt(x, 'lp', 3000), 0.8), 0.03);
 }
 // one short pencil tick
 function pencil() { const x = buf(0.05), e = env(0.05, 0.0005, 0.007); for (let i = 0; i < x.length; i++) x[i] = gauss() * e(i); filt(x, 'bp', 4200, 1.4); add(x, marimba({ pitch: 'A7', len: 0.05 }), 0.08); return norm(x, 1); }
@@ -104,7 +103,7 @@ function snip() {
 function tear(o = {}) {
   const len = o.len || 0.8, x = grains(len, 5000, (p) => 0.05 + 0.95 * p ** 1.8, { grain: 0.0009, hp: 700 }), bp = new Biquad('bp', 900, 1.2);
   for (let i = 0; i < x.length; i++) { const p = i / x.length; if (i % 32 === 0) bp.set(800 + 2800 * p, 1.2); x[i] += 0.5 * bp.tick(gauss()) * p ** 1.5; }
-  return fadeOut(norm(x, 0.9), 0.004);
+  return fadeOut(norm(filt(x, 'lp', 3000), 0.9), 0.004);
 }
 // rubber stamp on paper: low thump, rubber knock, paper slap
 function stamp() {
@@ -130,15 +129,15 @@ function motif() { const x = buf(1.8); add(x, notes(['D5', 'F#5', 'A5'], 0.12, 1
 
 const P = {
   // paper & ink
-  slap: { fn: (o) => slap(o), gain: 0.42 },
-  rustle: { fn: (o) => rustle(o), gain: 0.3, anchor: 'peak', peak: (o) => (o.len || 0.5) / 2 },
-  flip: { fn: () => flip(), gain: 0.32 },
-  crumple: { fn: (o) => crumple(o), gain: 0.3 },
-  scribble: { fn: (o) => scribble(o), gain: 0.26 },
-  pencil: { fn: () => pencil(), gain: 0.22 },
-  snip: { fn: () => snip(), gain: 0.22 },
-  tear: { fn: (o) => tear(o), gain: 0.26, anchor: 'end' },
-  stamp: { fn: () => stamp(), gain: 0.55 },
+  slap: { fn: (o) => slap(o), gain: 0.22 },
+  rustle: { fn: (o) => rustle(o), gain: 0.12, anchor: 'peak', peak: (o) => (o.len || 0.5) / 2 },
+  flip: { fn: () => flip(), gain: 0.14 },
+  crumple: { fn: (o) => crumple(o), gain: 0.1 },
+  scribble: { fn: (o) => scribble(o), gain: 0.09 },
+  pencil: { fn: () => pencil(), gain: 0.14 },
+  snip: { fn: () => snip(), gain: 0.14 },
+  tear: { fn: (o) => tear(o), gain: 0.1, anchor: 'end' },
+  stamp: { fn: () => stamp(), gain: 0.35 },
   touch: { fn: (o) => touch(o), gain: 0.4 },
   softkeys: { fn: (o) => softkeys(o), gain: 0.3 },
   note: { fn: (o) => marimba(o), gain: 0.3 },
@@ -147,17 +146,17 @@ const P = {
   motif: { fn: () => motif(), gain: 0.34 },
   // the older names, mapped to the paper sounds
   click: { fn: (o) => touch(o), gain: 0.4 },
-  tick: { fn: () => pencil(), gain: 0.22 },
+  tick: { fn: () => pencil(), gain: 0.14 },
   tok: { fn: (o) => marimba({ pitch: 'D4', len: 0.35, ...o }), gain: 0.3 },
   pop: { fn: (o) => marimba({ pitch: 'A5', len: 0.6, ...o }), gain: 0.26 },
   blip: { fn: (o) => marimba({ pitch: 'F#6', len: 0.5, ...o }), gain: 0.16 },
   bell: { fn: () => notes(['D5', 'F#5', 'A5', 'D6'], 0.07, 1.1), gain: 0.3 },
   coins: { fn: () => notes(['A5', 'D6', 'F#6'], 0.05, 0.8), gain: 0.25 },
-  thud: { fn: (o) => slap(o), gain: 0.42 },
-  whoosh: { fn: (o) => rustle(o), gain: 0.3, anchor: 'peak', peak: (o) => (o.len || 0.5) / 2 },
-  crash: { fn: (o) => crumple({ len: 1, ...o }), gain: 0.28 },
-  riser: { fn: (o) => tear(o), gain: 0.26, anchor: 'end' },
-  swell: { fn: (o) => tear({ len: 1.2, ...o }), gain: 0.2, anchor: 'end' },
+  thud: { fn: (o) => slap(o), gain: 0.22 },
+  whoosh: { fn: (o) => rustle(o), gain: 0.12, anchor: 'peak', peak: (o) => (o.len || 0.5) / 2 },
+  crash: { fn: (o) => crumple({ len: 1, ...o }), gain: 0.1 },
+  riser: { fn: (o) => tear(o), gain: 0.1, anchor: 'end' },
+  swell: { fn: (o) => tear({ len: 1.2, ...o }), gain: 0.08, anchor: 'end' },
   sub: { fn: () => stamp(), gain: 0.5 },
   impact: { fn: () => stamp(), gain: 0.6 },
   boing: { fn: () => notes(['B4', 'F#4'], 0.13, 0.6), gain: 0.3 },
