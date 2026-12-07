@@ -27,7 +27,7 @@ Référence : `proposals/style-bc/test.mjs` (test de 22,5 s sur les formulaires)
 1. `node <dossier>/X.mjs` → `X.html` + `hits.json`, puis vérifier des images fixes (Playwright, `setT(t)`).
 2. Capturer toutes les images à 30 i/s en **4 processus en parallèle** (un seul processus est trop lent), puis encoder avec ffmpeg en h264 yuv420p.
 3. `node shared/sfx-paper.mjs --hits hits.json <durée> sfx.wav` → gain pour -14 LUFS → mux en AAC.
-4. Short et vidéo longue : même structure, plus de leçons pour la vidéo longue (16:9 : titre à gauche, téléphone à droite). Le carrousel TikTok suit le même style (modèle : `proposals/style-bc/carousel.mjs`, validé le 7 déc. 2026) :
+4. Short et vidéo longue : même structure, plus de leçons pour la vidéo longue (16:9 : titre à gauche, téléphone à droite). Le carrousel TikTok suit le même style (modèle : `proposals/style-bc/carousel.mjs`, style demandé par Adel le 7 déc. 2026) :
    - image 1 = couverture en papier découpé (flèche et soulignement à la craie déjà dessinés) ;
    - une image par leçon : étiquette FIX, titre en bandes de papier, arabe, deux téléphones penchés BEFORE / AFTER côte à côte, notes manuscrites rouges ou bleues écrites sur les écrans (en anglais et en arabe), étiquettes papier si besoin (« 6 fields / 3 fields ») ;
    - « SWIPE → » sur une étiquette papier + « اسحب للمزيد » en bas de chaque image ;
