@@ -88,7 +88,7 @@
   "sfx": "softkeys",
   "label": "typing",
   "opts": {
-   "n": 9,
+   "n": 12,
    "len": 0.8
   }
  },

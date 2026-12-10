@@ -1,5 +1,5 @@
 // TikTok pinned video: introduce the AG Studio YouTube channel (paper style). 9:16, loops seamlessly (last frame = first frame).
-// Hook = search "AG Studio" + chalk arrow ; channel page with the real thumbnails ; Subscribe ; back to the search (loop).
+// Hook = search "@AGStudioDev" + link in bio + chalk arrow ; channel page with the real thumbnails ; Subscribe ; back to the search (loop).
 // Every frame is a pure function of t: window.setT(t). Sounds (shared/sfx-paper.mjs) -> hits.json.
 import fs from 'fs';
 import path from 'path';
@@ -67,13 +67,13 @@ const sb = `<div class="sb"><span>9:41</span><span class="isl"></span><span>●�
 
 // ---------- phone screens (logical 390 x 819) ----------
 const searchScr = `<div class="scr" id="SR">${sb}
-  <div class="back">‹</div><div class="field"><span id="SRq">AG Studio</span><i class="caret" id="SRcar"></i></div><div class="mic"></div>
-  <div id="SRsug" style="position:absolute;inset:0;opacity:0"><div style="position:absolute;left:0;width:390px;top:122px;height:24px;font-size:17px;color:#0F0F0F"><svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;left:22px;top:2px"><circle cx="8" cy="8" r="6" fill="none" stroke="#606060" stroke-width="2"/><path d="M12.5 12.5L18 18" stroke="#606060" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;left:62px;top:0">ag studio</span></div><div style="position:absolute;left:0;width:390px;top:174px;height:24px;font-size:17px;color:#0F0F0F"><svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;left:22px;top:2px"><circle cx="8" cy="8" r="6" fill="none" stroke="#606060" stroke-width="2"/><path d="M12.5 12.5L18 18" stroke="#606060" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;left:62px;top:0">ag studio ui ux</span></div><div style="position:absolute;left:0;width:390px;top:226px;height:24px;font-size:17px;color:#0F0F0F"><svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;left:22px;top:2px"><circle cx="8" cy="8" r="6" fill="none" stroke="#606060" stroke-width="2"/><path d="M12.5 12.5L18 18" stroke="#606060" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;left:62px;top:0">ag studio design</span></div><div style="position:absolute;left:0;width:390px;top:278px;height:24px;font-size:17px;color:#0F0F0F"><svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;left:22px;top:2px"><circle cx="8" cy="8" r="6" fill="none" stroke="#606060" stroke-width="2"/><path d="M12.5 12.5L18 18" stroke="#606060" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;left:62px;top:0">ag studio tutorials</span></div></div>
+  <div class="back">‹</div><div class="field"><span id="SRq">@AGStudioDev</span><i class="caret" id="SRcar"></i></div><div class="mic"></div>
+  <div id="SRsug" style="position:absolute;inset:0;opacity:0"><div style="position:absolute;left:0;width:390px;top:122px;height:24px;font-size:17px;color:#0F0F0F"><svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;left:22px;top:2px"><circle cx="8" cy="8" r="6" fill="none" stroke="#606060" stroke-width="2"/><path d="M12.5 12.5L18 18" stroke="#606060" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;left:62px;top:0">@agstudiodev</span></div><div style="position:absolute;left:0;width:390px;top:174px;height:24px;font-size:17px;color:#0F0F0F"><svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;left:22px;top:2px"><circle cx="8" cy="8" r="6" fill="none" stroke="#606060" stroke-width="2"/><path d="M12.5 12.5L18 18" stroke="#606060" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;left:62px;top:0">@agstudiodev ui ux</span></div><div style="position:absolute;left:0;width:390px;top:226px;height:24px;font-size:17px;color:#0F0F0F"><svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;left:22px;top:2px"><circle cx="8" cy="8" r="6" fill="none" stroke="#606060" stroke-width="2"/><path d="M12.5 12.5L18 18" stroke="#606060" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;left:62px;top:0">ag studio dev</span></div><div style="position:absolute;left:0;width:390px;top:278px;height:24px;font-size:17px;color:#0F0F0F"><svg width="20" height="20" viewBox="0 0 20 20" style="position:absolute;left:22px;top:2px"><circle cx="8" cy="8" r="6" fill="none" stroke="#606060" stroke-width="2"/><path d="M12.5 12.5L18 18" stroke="#606060" stroke-width="2" stroke-linecap="round"/></svg><span style="position:absolute;left:62px;top:0">ag studio ui ux tutorials</span></div></div>
   <div id="SRres">
     <div id="SRcard" style="position:absolute;left:8px;top:118px;width:374px;height:200px;border-radius:16px"></div>
     <div class="av" style="left:153px;top:126px;width:84px;height:84px"><img src="avatar.png"></div>
     <div style="position:absolute;left:0;width:390px;top:218px;text-align:center;font-size:22px;font-weight:700">AG Studio</div>
-    <div class="grey" style="position:absolute;left:0;width:390px;top:250px;text-align:center;font-size:14px">UI/UX tutorials · English + <span class="ar" style="font-weight:400">العربية</span></div>
+    <div class="grey" style="position:absolute;left:0;width:390px;top:250px;text-align:center;font-size:14px">@AGStudioDev · English + <span class="ar" style="font-weight:400">العربية</span></div>
     <div class="subbtn" style="left:135px;top:278px;width:120px;height:34px;font-size:15px">Subscribe</div>
     <div style="position:absolute;left:16px;right:16px;top:332px;height:1px;background:#E5E5E5"></div>
     <div class="th" style="top:348px"><img src="thumbs/button.jpg"></div><div class="vt" style="top:558px">How to design a button the right way</div>
@@ -89,7 +89,7 @@ const channelScr = `<div class="scr" id="CH">${sb}
       <div class="ar" style="font-size:15px;margin-top:10px;text-align:right">تعلّم UI/UX، تصحيحًا بعد تصحيح.</div></div>
     <div class="av" style="left:16px;top:112px;width:76px;height:76px"><img src="avatar.png"></div>
     <div style="position:absolute;left:106px;top:114px;font-size:24px;font-weight:700">AG Studio</div>
-    <div class="grey" style="position:absolute;left:106px;top:148px;font-size:14px">UI/UX · Design · Dev</div>
+    <div class="grey" style="position:absolute;left:106px;top:148px;font-size:14px">@AGStudioDev · UI/UX · Design · Dev</div>
     <div class="grey" style="position:absolute;left:106px;top:168px;font-size:14px">English + <span class="ar" style="font-weight:400">العربية</span></div>
     <div class="subbtn" id="CHsub" style="left:16px;top:206px;width:358px;height:44px;font-size:16px"><span id="CHsubt">Subscribe</span></div>
     <div style="position:absolute;left:16px;top:270px;display:flex;gap:26px;font-size:15px;font-weight:600"><span class="grey">Home</span><span style="border-bottom:3px solid #0F0F0F;padding-bottom:8px">Videos</span><span class="grey">Shorts</span><span class="grey">Playlists</span></div>
@@ -110,8 +110,8 @@ const hook = `<div class="scene" id="hook">
   <div class="a paper ar" id="h3" style="right:60px;top:622px;font-size:44px;padding:12px 30px 20px">كيف تشاهد دروسي كاملة على يوتيوب؟</div>
   <svg class="ink" width="1080" height="1920">${ink('hArrow', `M 820 1050 C 800 980 700 940 ${sx(262)} ${sy(84)} M ${sx(262) + 30} ${sy(84) - 26} L ${sx(262)} ${sy(84)} L ${sx(262) + 34} ${sy(84) + 20}`, '#EAF4FF', 6)}</svg>
   <div class="a paper" id="hYT" style="left:736px;top:812px;padding:26px 30px;border-radius:10px"><img src="youtube.svg" style="width:148px;display:block"></div>
-  <div class="a hand" id="hNote" style="left:718px;top:1080px">Search<br>this on<br>YouTube</div>
-  <div class="a handar" id="hNoteAr" style="right:160px;top:1290px">ابحث عنه<br>على يوتيوب</div>
+  <div class="a hand" id="hNote" style="left:722px;top:1070px;font-size:88px">Link<br>in bio</div>
+  <div class="a handar" id="hNoteAr" style="right:150px;top:1290px;font-size:68px">الرابط<br>في البايو</div>
 </div>`;
 
 // ---------- channel scene ----------
@@ -207,7 +207,7 @@ function phoneAt(t){
   // search card highlight on the tap
   $('SRcard').style.background='rgba(0,0,0,'+(.07*(P(t,1.38,1.48)*(1-P(t,1.9,2.3))))+')';
   // search query: full at the hook, cleared after the pop, typed again
-  let q='AG Studio';if(t>12.45){const n=Math.floor(9*P(t,13.05,13.85));q='AG Studio'.slice(0,n);}
+  let q='@AGStudioDev';if(t>12.45){const n=Math.floor(12*P(t,13.05,13.85));q='@AGStudioDev'.slice(0,n);}
   $('SRq').textContent=q;$('SRq').style.color=q?'#0F0F0F':'#AEB2BA';if(t>12.45&&!q){$('SRq').textContent='Search';}
   $('SRcar').style.opacity=t>12.9&&t<14.1&&(t<13.9||Math.floor(t*2.4)%2===0)?1:0;
   $('SRres').style.opacity=t<12.45?1:P(t,13.95,14.25);$('SRsug').style.opacity=t>12.45&&q?1-P(t,13.9,14.05):0;
@@ -239,7 +239,7 @@ const hits = [
   { t: 10.0, sfx: 'success', label: 'subscribed' },
   { t: 12.2, sfx: 'rustle', label: 'papers out', opts: { len: 0.6 } },
   { t: 13.0, sfx: 'touch', label: 'tap search' },
-  { t: 13.05, sfx: 'softkeys', label: 'typing', opts: { n: 9, len: 0.8 } },
+  { t: 13.05, sfx: 'softkeys', label: 'typing', opts: { n: 12, len: 0.8 } },
   { t: 14.45, sfx: 'slap', label: 'titles back' },
   { t: 15.05, sfx: 'scribble', label: 'chalk arrow', opts: { len: 0.45 } },
   { t: 15.45, sfx: 'motif', label: 'signature end' },
