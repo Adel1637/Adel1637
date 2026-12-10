@@ -105,12 +105,12 @@ const sx = (x) => OX + x * S, sy = (y) => OY + y * S;
 // ---------- hook (= loop frame) ----------
 const hook = `<div class="scene" id="hook">
   <div class="a paper strip" id="h0" style="left:70px;top:150px">HOW TO WATCH</div>
-  <div class="a paper strip blue" id="h1" style="left:150px;top:300px;font-size:170px;padding:6px 40px 22px">MY FULL</div>
-  <div class="a paper strip" id="h2" style="left:90px;top:528px">TUTORIALS?</div>
-  <div class="a paper ar" id="h3" style="right:80px;top:690px;font-size:46px;padding:12px 30px 20px">كيف تشاهد دروسي كاملة؟</div>
+  <div class="a paper strip" id="h1" style="left:120px;top:292px;font-size:100px">FULL TUTORIALS</div>
+  <div class="a paper strip blue" id="h2" style="left:70px;top:428px;font-size:136px;padding:6px 36px 20px">ON YOUTUBE?</div>
+  <div class="a paper ar" id="h3" style="right:60px;top:622px;font-size:44px;padding:12px 30px 20px">كيف تشاهد دروسي كاملة على يوتيوب؟</div>
   <svg class="ink" width="1080" height="1920">${ink('hArrow', `M 820 1050 C 800 980 700 940 ${sx(262)} ${sy(84)} M ${sx(262) + 30} ${sy(84) - 26} L ${sx(262)} ${sy(84)} L ${sx(262) + 34} ${sy(84) + 20}`, '#EAF4FF', 6)}</svg>
-  <div class="a hand" id="hNote" style="left:722px;top:1080px">Search<br>this on<br>YouTube</div>
-  <div class="a handar" id="hNoteAr" style="right:40px;top:1290px">ابحث عنه<br>على يوتيوب</div>
+  <div class="a hand" id="hNote" style="left:718px;top:1080px">Search<br>this on<br>YouTube</div>
+  <div class="a handar" id="hNoteAr" style="right:160px;top:1290px">ابحث عنه<br>على يوتيوب</div>
 </div>`;
 
 // ---------- channel scene ----------
@@ -119,10 +119,10 @@ const chan = `<div class="scene" id="chan">
   <div class="a paper strip" id="c1" style="left:80px;top:260px;font-size:96px">FULL STEP-BY-STEP</div>
   <div class="a paper strip blue" id="c2" style="left:180px;top:400px;font-size:96px">TUTORIALS.</div>
   <div class="a paper ar" id="c3" style="right:80px;top:560px;font-size:46px;padding:12px 30px 20px">دروس كاملة خطوة بخطوة</div>
-  <div class="a tagp" id="t0" style="left:750px;top:880px">UI/UX</div>
-  <div class="a tagp" id="t1" style="left:770px;top:1000px">Design</div>
-  <div class="a tagp" id="t2" style="left:740px;top:1120px">Dev career</div>
-  <div class="a tagp" id="t3" style="left:730px;top:1240px">English +<br><span class="ar">العربية</span></div>
+  <div class="a tagp" id="t0" style="left:730px;top:880px;font-size:30px">UI/UX</div>
+  <div class="a tagp" id="t1" style="left:745px;top:990px;font-size:30px">Design</div>
+  <div class="a tagp" id="t2" style="left:722px;top:1100px;font-size:30px">Dev career</div>
+  <div class="a tagp" id="t3" style="left:728px;top:1210px;font-size:30px">English +<br><span class="ar">العربية</span></div>
 </div>`;
 
 // ---------- subscribe scene ----------
@@ -131,8 +131,8 @@ const subs = `<div class="scene" id="subs">
   <div class="a paper strip blue" id="u2" style="left:150px;top:410px;font-size:110px">ON YOUTUBE.</div>
   <div class="a paper ar" id="u3" style="right:80px;top:580px;font-size:46px;padding:12px 30px 20px">نلتقي على يوتيوب</div>
   <svg class="ink" width="1080" height="1920">${ink('uRing', `M ${sx(30)} ${sy(108 + 196)} C ${sx(150)} ${sy(108 + 192)} ${sx(330)} ${sy(108 + 194)} ${sx(380)} ${sy(108 + 214)} C ${sx(396)} ${sy(108 + 236)} ${sx(340)} ${sy(108 + 262)} ${sx(195)} ${sy(108 + 262)} C ${sx(60)} ${sy(108 + 262)} ${sx(4)} ${sy(108 + 250)} ${sx(8)} ${sy(108 + 226)} C ${sx(10)} ${sy(108 + 212)} ${sx(24)} ${sy(108 + 202)} ${sx(48)} ${sy(108 + 198)}`, BLUE, 6)}</svg>
-  <div class="a hand" id="uNote" style="left:740px;top:1440px">one tap</div>
-  <div class="a handar" id="uNoteAr" style="right:50px;top:1520px">ضغطة واحدة</div>
+  <div class="a hand" id="uNote" style="left:728px;top:1440px">one tap</div>
+  <div class="a handar" id="uNoteAr" style="right:160px;top:1520px">ضغطة واحدة</div>
 </div>`;
 
 const js = `
