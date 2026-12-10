@@ -1,0 +1,63 @@
+[
+ {
+  "t": 0.05,
+  "sfx": "motif",
+  "label": "signature"
+ },
+ {
+  "t": 0.55,
+  "sfx": "whoosh",
+  "label": "w1"
+ },
+ {
+  "t": 0.5,
+  "sfx": "thud",
+  "label": "w1 land"
+ },
+ {
+  "t": 0.8,
+  "sfx": "whoosh",
+  "label": "w2",
+  "opts": {
+   "pan": 0.4
+  }
+ },
+ {
+  "t": 0.75,
+  "sfx": "thud",
+  "label": "w2 land",
+  "opts": {
+   "pan": 0.4
+  }
+ },
+ {
+  "t": 1.05,
+  "sfx": "whoosh",
+  "label": "w3"
+ },
+ {
+  "t": 1,
+  "sfx": "thud",
+  "label": "w3 land"
+ },
+ {
+  "t": 1.72,
+  "sfx": "pop",
+  "label": "question"
+ },
+ {
+  "t": 2.3,
+  "sfx": "tick",
+  "label": "profile"
+ },
+ {
+  "t": 3.6,
+  "sfx": "click",
+  "label": "click button"
+ },
+ {
+  "t": 6.6,
+  "sfx": "motif",
+  "label": "signature end"
+ }
+]

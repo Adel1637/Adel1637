@@ -1,0 +1,22 @@
+POST YOUTUBE (onglet Posts) — type « Quiz » — anglais uniquement
+Dans un quiz, YouTube met les images sur les réponses (une image par réponse) :
+  Réponse A -> Answer-A.png   |   Réponse B -> Answer-B.png   (1080x1080, format carré conseillé)
+Quiz-error-message.png (A et B côte à côte) : pour un post image séparé, si tu veux.
+
+QUESTION
+Which error message would you understand?
+
+RÉPONSES (30 caractères max. avec image)
+A — Something went wrong
+B — This card has expired   <- cocher comme bonne réponse
+
+EXPLICATION (500 caractères max., affichée après le vote)
+B. A good error message says what happened and what to do next. "Something went wrong" leaves people guessing, so they try again and fail again. "This card has expired" names the problem, and "Update the date or use another card" gives the way out. Write errors in plain words, next to the field that caused them.
+
+HASHTAGS
+#uxdesign #uidesign #learnuiux
+
+ÉTAPES (aide YouTube)
+Ordinateur : youtube.com > Create > Create post > icône quiz en bas > question > champs Answer (+ image sur chaque réponse) > choisir la bonne réponse > explication > Post
+  (programmer : flèche à côté de Post > Schedule Post > date, heure, fuseau > Schedule)
+Téléphone : Create > Post > icône quiz > mêmes champs > Post (programmer : icône horloge en haut à droite)

@@ -1,0 +1,26 @@
+CARROUSEL TIKTOK (mode Photo) — How to design a card the right way
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle), ou une exception à décider.
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to design a card the right way 🃏
+
+LÉGENDE (EN + AR)
+A good card is simple: one thing, a clear order, the same spacing, one action and visible states. 5 steps, and the mistake to avoid at each. Save it for your next design.
+البطاقة الجيدة بسيطة: شيء واحد، وترتيب واضح، ومسافات ثابتة، وإجراء واحد، وحالات واضحة. خمس خطوات مع الخطأ الذي يجب تجنّبه في كل خطوة. احفظها لتصميمك القادم.
+
+#uidesign #uxdesign #webdesign #carddesign #تصميم_واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which step do you skip most often? 👇
+أيّ خطوة تنساها أكثر؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 5 décembre 2026. Surtout des blogs de design et la documentation officielle Material Design 3 : on garde les conseils sur lesquels ils s'accordent, on ne cite aucun chiffre de tendance (non vérifiables).
+Bonnes pratiques des cartes (un sujet par carte, hiérarchie image → titre → détails → action, padding constant sur une grille de 8 px, carte entière cliquable si une seule destination, états survol/focus/pressé, pas de carte dans une carte, une seule action principale) :
+https://blog.logrocket.com/ux-design/ui-card-design/ · https://www.setproduct.com/blog/card-ui-design · https://www.alfdesigngroup.com/post/best-practices-to-design-ui-cards-for-your-website · https://maniruzzamanjubayer.com/blog/card-ui-design · https://www.shaheermalik.com/blog/card-design-best-practices · https://peterdraw.studio/blog/card-ui-design · https://madebyevoke.com/blog/website-card-design-guide
+Types de cartes Material Design 3 (elevated = ombre, filled = séparation discrète, outlined = bordure ; en sombre, l'élévation se voit par une surface plus claire) : https://m3.material.io/components/cards/guidelines · https://github.com/material-components/material-components-android/blob/master/docs/components/Card.md
+Glass et néo-brutalisme dans les tendances 2026 (contraste du verre = point faible ; néo-brutalisme = bordure épaisse + ombre décalée nette) : https://lucky.graphics/learn/ui-design-trends-2026/ · https://midrocket.com/en/guides/ui-design-trends-2026/ · https://www.wearetenet.com/blog/ui-ux-design-trends · https://spunk.pics/blog/ui-design-trends-2026
+Photos réelles, toutes CC0 (domaine public), Wikimedia Commons / Unsplash : Mountain lake (Unsplash).jpg · Quiet cabin in the mountains (Unsplash).jpg · A wood cabin in the snow (Unsplash).jpg · Mountain reflection in a lake (Unsplash).jpg — https://commons.wikimedia.org
+Appli fictive de location de chalets : noms, prix et dates inventés (aucune entreprise réelle). Rapports de contraste affichés = calculés (formule WCAG) à partir des couleurs dessinées.

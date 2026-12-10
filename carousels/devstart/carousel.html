@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Plex;src:url(../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Mono;src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Ar;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+*{box-sizing:border-box;margin:0;padding:0} body{background:#000}
+.s{position:relative;overflow:hidden;background:#1B1B1B;font-family:Plex;color:#fff}
+.h{font-weight:700;line-height:.95;letter-spacing:-.01em}
+.ar{font-family:Ar;font-weight:700;direction:rtl}
+.mono{font:600 26px Mono;color:#A8A8A8}
+.ed{position:absolute;background:#26272C;border:1.5px solid #3A3B42;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.ed .tab{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1.5px solid #3A3B42}
+.ed .tab b{font:600 20px Mono;color:#EDEDF0;background:#1F2024;padding:6px 14px;border-radius:8px}
+.ed .n{display:inline-flex;width:34px;height:34px;border-radius:17px;background:#0D99FF;color:#fff;font:700 18px Plex;align-items:center;justify-content:center}
+.ed pre{font:600 24px/1.6 Mono;color:#EDEDF0;padding:18px 24px;white-space:pre}
+.t{color:#7AA7FF}.a{color:#93C5FD}.str{color:#86EFAC}.k{color:#FCA5A5}.f{color:#FDE68A}
+
+@font-face{font-family:Plex;src:url(../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Plex;src:url(../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Plex;src:url(../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Mono;src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Ar;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Ar;src:url(../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-024F}
+*{box-sizing:border-box;margin:0;padding:0} body{background:#000}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;background:#1B1B1B;color:#EDEDED;font-family:Plex}
+.top{position:absolute;top:270px;left:80px;right:80px;display:flex;justify-content:space-between;font:600 26px Mono;color:#A8A8A8}
+.h{font-weight:700;color:#fff;line-height:.98}
+.ar{font-family:Ar;font-weight:700;direction:rtl;text-align:right}
+.mono{font:600 24px Mono;color:#A8A8A8}
+.swipe{position:absolute;top:1490px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center}
+.sp{background:#0D99FF;color:#fff;font:600 30px Mono;padding:16px 30px;border-radius:40px}
+.rail{position:absolute;top:340px;left:80px;right:80px;display:flex;gap:8px}
+.rail i{flex:1;height:8px;border-radius:4px;background:#3A3B42}.rail i.on{background:#5B8DEF}.rail i.cur{background:#0D99FF}
+.box{position:absolute;left:80px;right:80px;background:#26272C;border:1.5px solid #3A3B42;border-radius:22px;padding:28px 32px}
+pre{font:600 24px/1.6 Mono;color:#EDEDF0;white-space:pre}
+.t{color:#7AA7FF}.a{color:#93C5FD}.str{color:#86EFAC}.k{color:#FCA5A5}.f{color:#FDE68A}.c{color:#6B6B73}
+.row{display:flex;align-items:center;gap:16px;font:600 28px Plex;color:#fff;padding:12px 0}
+.dot{width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;font:700 20px Plex;color:#fff}
+.bad{position:absolute;left:80px;right:80px;border-left:5px solid #E5484D;padding:6px 0 6px 22px}
+.tip{position:absolute;left:80px;right:80px;border-left:5px solid #0D99FF;padding:6px 0 6px 22px}
+</style></head><body><div class="s" id="s1" style="width:1080px;height:1920px">
+ <div class="mono" style="position:absolute;top:270px;left:80px">LEARN UI/UX</div><div class="mono" style="position:absolute;top:270px;right:80px">AG STUDIO</div>
+ <div class="h" style="position:absolute;top:380px;left:76px;font-size:128px">WHERE SHOULD<br>A BEGINNER<br>DEV <span style="color:#0D99FF">START?</span></div>
+ <div class="ar" style="position:absolute;top:780px;right:80px;font-size:60px">من أين يبدأ المبرمج المبتدئ؟</div>
+ <div class="ed" style="left:90px;top:890px;width:740px;transform:rotate(-6deg);z-index:1"><div class="tab"><span class="n">1</span><b>index.html</b></div><pre><span class="t">&lt;h1&gt;</span>Fresh Coffee<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;p&gt;</span>Roasted every morning.<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;button&gt;</span>Add to cart<span class="t">&lt;/button&gt;</span></pre></div><div class="ed" style="left:250px;top:1040px;width:700px;transform:rotate(4deg);z-index:2"><div class="tab"><span class="n">2</span><b>style.css</b></div><pre><span class="f">.menu</span> {
+  <span class="a">display</span>: <span class="str">grid</span>;
+  <span class="a">gap</span>: <span class="str">16px</span>;
+}</pre></div><div class="ed" style="left:120px;top:1210px;width:820px;transform:rotate(-2deg);z-index:3"><div class="tab"><span class="n">3</span><b>app.js</b></div><pre><span class="k">let</span> count = <span class="str">0</span>;
+button.<span class="f">addEventListener</span>(<span class="str">'click'</span>, () =&gt; {
+  count<span class="k">++</span>;
+});</pre></div>
+<div style="position:absolute;top:1545px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;z-index:9"><span class="sp">THE 9 STEPS →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s2"><div class="top"><span>STEP 01 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">PICK ONE<br>GOAL.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">WEB INTERFACES: HTML, CSS, JAVASCRIPT.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">اختر هدفًا واحدًا.</div>
+<div class="box" style="top:770px"><div class="row"><span class="dot" style="background:#0D99FF">✓</span>Web interfaces <span class="mono" style="margin-left:auto">HTML · CSS · JS</span></div><div class="row" style="opacity:.35">Mobile apps <span class="mono" style="margin-left:auto">Swift · Kotlin</span></div><div class="row" style="opacity:.35">Data &amp; AI <span class="mono" style="margin-left:auto">Python · SQL</span></div></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: 8 LANGUAGES.</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">LEARNING EVERYTHING = FINISHING NOTHING.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · ONE GOAL BEATS TEN HALF-STARTED LANGUAGES.</div><div class="ar" style="font-size:30px;margin-top:8px">هدف واحد أفضل من عشر لغات بدأتها ولم تكملها.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s3"><div class="top"><span>STEP 02 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="on"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">START WITH<br>HTML.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">THE STRUCTURE: TITLES, TEXT, LINKS, BUTTONS.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">ابدأ بلغة HTML.</div>
+<div class="box" style="top:770px"><pre><span class="t">&lt;h1&gt;</span>Fresh Coffee<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;p&gt;</span>Roasted every morning.<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="str">"/menu"</span><span class="t">&gt;</span>See the menu<span class="t">&lt;/a&gt;</span>
+<span class="t">&lt;button&gt;</span>Add to cart<span class="t">&lt;/button&gt;</span></pre></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: DIVS EVERYWHERE.</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">REAL TAGS HELP KEYBOARDS AND SCREEN READERS.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · USE REAL TAGS: H1, P, A, BUTTON, NOT DIVS.</div><div class="ar" style="font-size:30px;margin-top:8px">استخدم الوسوم الحقيقية، لا div في كل مكان.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s4"><div class="top"><span>STEP 03 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="on"></i><i class="on"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">THEN<br>CSS.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">LAYOUT WITH FLEXBOX AND GRID. RESPONSIVE.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">ثم CSS للتنسيق.</div>
+<div class="box" style="top:770px"><pre><span class="f">.menu</span> {
+  <span class="a">display</span>: <span class="str">grid</span>;
+  <span class="a">grid-template-columns</span>: <span class="str">repeat(3, 1fr)</span>;
+  <span class="a">gap</span>: <span class="str">16px</span>;
+}</pre></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: DESKTOP ONLY.</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">MOST PEOPLE WILL OPEN IT ON A PHONE.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · TEST AT PHONE WIDTH FROM DAY ONE.</div><div class="ar" style="font-size:30px;margin-top:8px">اختبر بعرض الهاتف منذ اليوم الأول.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s5"><div class="top"><span>STEP 04 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">JAVASCRIPT<br>BASICS.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">VARIABLES, FUNCTIONS, EVENTS, THE DOM.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">أساسيات JavaScript.</div>
+<div class="box" style="top:770px"><pre><span class="k">let</span> count = <span class="str">0</span>;
+button.<span class="f">addEventListener</span>(<span class="str">'click'</span>, () =&gt; {
+  count<span class="k">++</span>;
+  cart.<span class="f">textContent</span> = <span class="str">`Cart · ${count}`</span>;
+});</pre></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: REACT ON DAY ONE.</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">A FRAMEWORK HIDES WHAT YOU DON’T KNOW YET.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · NO FRAMEWORK BEFORE THE BASICS.</div><div class="ar" style="font-size:30px;margin-top:8px">لا إطار عمل قبل الأساسيات.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s6"><div class="top"><span>STEP 05 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">GIT & GITHUB<br>FROM WEEK ONE.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">SAVE EVERY STEP. SHOW YOUR WORK.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">استخدم Git وGitHub منذ الأسبوع الأول.</div>
+<div class="box" style="top:770px"><pre style="color:#EDEDF0">$ git init
+$ git add .
+$ git commit -m <span class="str">"First page"</span>
+<span class="str">$ git push origin main</span></pre></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: FINAL_V3.ZIP</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">NO HISTORY, NO UNDO, NO PORTFOLIO.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · COMMIT SMALL, COMMIT OFTEN.</div><div class="ar" style="font-size:30px;margin-top:8px">احفظ تغييرات صغيرة، وبشكل متكرر.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s7"><div class="top"><span>STEP 06 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i class=""></i><i class=""></i><i class=""></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">BUILD SMALL<br>PROJECTS.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">A PAGE, A FORM, A TO-DO APP, A PORTFOLIO.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">ابنِ مشاريع صغيرة.</div>
+<div class="box" style="top:770px"><div class="row"><span class="dot" style="background:#30A46C">1</span>Landing page</div><div class="row"><span class="dot" style="background:#30A46C">2</span>Form with validation</div><div class="row"><span class="dot" style="background:#30A46C">3</span>To-do app</div><div class="row"><span class="dot" style="background:#0D99FF">4</span>Your portfolio</div></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: TUTORIAL HELL.</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">WATCH, COPY, REPEAT… AND NEVER BUILD ALONE.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · FINISHED AND SMALL BEATS BIG AND ABANDONED.</div><div class="ar" style="font-size:30px;margin-top:8px">مشروع صغير مكتمل أفضل من مشروع كبير متروك.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s8"><div class="top"><span>STEP 07 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i class=""></i><i class=""></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">READ DOCS<br>AND ERRORS.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">MDN IS THE REFERENCE. ERRORS TELL YOU WHERE.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">اقرأ التوثيق ورسائل الخطأ.</div>
+<div class="box" style="top:770px"><div style="font:600 20px Mono;color:#A3A3AC">CONSOLE</div><div style="margin-top:14px;background:rgba(229,72,77,.14);border-radius:10px;padding:16px 18px;font:600 22px Mono;color:#FCA5A5">✕ TypeError: Cannot read properties of null</div><div style="margin-top:14px;font:600 22px Mono;color:#FDE68A">app.js : line 4 ← read it: it tells you WHERE</div></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: IGNORING THE ERROR.</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">THE MESSAGE TELLS YOU WHAT BROKE AND WHERE.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · COPY THE EXACT ERROR WHEN YOU SEARCH.</div><div class="ar" style="font-size:30px;margin-top:8px">انسخ نص الخطأ كما هو عند البحث.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s9"><div class="top"><span>STEP 08 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i class=""></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">AI AS A TUTOR,<br>NOT A CRUTCH.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">ASK FOR EXPLANATIONS, NOT FOR WHOLE APPS.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">الذكاء الاصطناعي معلّم، لا عكّاز.</div>
+<div class="box" style="top:770px"><div style="display:flex;justify-content:flex-end"><div style="background:#0D99FF;border-radius:20px;padding:16px 22px;font:500 26px Plex;color:#fff">Explain line 3, step by step. ✓</div></div><div style="margin-top:18px;display:flex;justify-content:flex-end"><div style="background:#3A3B42;border-radius:20px;padding:16px 22px;font:500 26px Plex;color:#fff;opacity:.6">Write my whole app. ✕</div></div></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: PASTING CODE YOU CAN’T EXPLAIN.</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">YOU LEARN NOTHING, AND BUGS HIDE IN IT.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · IF YOU CAN’T EXPLAIN IT, DON’T COMMIT IT.</div><div class="ar" style="font-size:30px;margin-top:8px">إن لم تستطع شرحه، فلا تحفظه في مشروعك.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s10"><div class="top"><span>STEP 09 / 09</span><span>AG STUDIO</span></div>
+<div class="rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i></div>
+<div class="h" style="position:absolute;top:400px;left:76px;font-size:86px">A FRAMEWORK,<br>LATER.</div>
+<div style="position:absolute;top:600px;left:80px;right:80px;font:600 25px Mono;color:#A8A8A8;line-height:1.35">COMPONENTS ARE HTML, CSS AND JS YOU KNOW.</div>
+<div class="ar" style="position:absolute;top:670px;left:80px;right:80px;font-size:44px">إطار العمل لاحقًا.</div>
+<div class="box" style="top:770px"><pre><span class="t">&lt;Page&gt;</span>
+  <span class="t">&lt;Header /&gt;</span>
+  <span class="t">&lt;MenuGrid&gt;</span>
+    <span class="t">&lt;Card /&gt;</span> <span class="t">&lt;Card /&gt;</span>
+  <span class="t">&lt;/MenuGrid&gt;</span>
+  <span class="t">&lt;Cart /&gt;</span>
+<span class="t">&lt;/Page&gt;</span></pre></div>
+<div class="bad" style="top:1130px"><div style="font:600 22px Mono;color:#FCA5A5">MISTAKE: FOUR FRAMEWORKS.</div><div style="font:600 22px Mono;color:#EDEDED;margin-top:8px;line-height:1.35">PICK ONE AND BUILD WITH IT.</div></div>
+<div class="tip" style="top:1280px"><div style="font:600 22px Mono;color:#0D99FF">TIP · PICK ONE. THE CONCEPTS TRANSFER.</div><div class="ar" style="font-size:30px;margin-top:8px">اختر إطارًا واحدًا، فالمفاهيم تنتقل إلى غيره.</div></div><div class="swipe"><span class="sp">SWIPE →</span><span class="ar" style="font-size:40px">اسحب للمزيد</span></div></div><div class="s" id="s11" style="background:#0C8CE9"><div class="top" style="color:#D6ECFF"><span>LEARN UI/UX</span><span>AG STUDIO</span></div>
+<div class="h" style="position:absolute;top:470px;left:76px;font-size:116px">SAVE THIS<br>ROADMAP.</div>
+<div class="ar" style="position:absolute;top:740px;right:80px;font-size:56px;color:#fff">احفظ خريطة الطريق هذه.</div>
+<div style="position:absolute;top:870px;left:80px;right:80px;font:600 26px Mono;color:#D6ECFF;line-height:1.6">GOAL · HTML · CSS · JS · GIT · PROJECTS · DOCS · AI · FRAMEWORK</div>
+<div style="position:absolute;top:1040px;left:80px;right:80px;border:3px solid #fff;border-radius:30px;padding:40px">
+ <div style="font:700 50px Plex;color:#fff">Visit my profile</div><div style="font:600 30px Plex;color:#D6ECFF;margin-top:8px">for more UI/UX tutorials</div>
+ <div class="ar" style="font-size:44px;color:#fff;margin-top:26px">زُر حسابي لمزيد من دروس UI/UX</div></div></div></body></html>

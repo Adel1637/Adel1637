@@ -1,0 +1,27 @@
+CARROUSEL TIKTOK (mode Photo) — How to start a website the right way
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle), ou une exception à décider.
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to start a website the right way 🌐
+
+LÉGENDE (EN + AR)
+Don't start with the code. 5 steps to start any website, and the mistake to avoid at each: one goal, content before design, 4 to 5 pages, gray boxes before colors, then build and publish. Save it for your next website.
+لا تبدأ بالكود. خمس خطوات لبدء أي موقع، مع الخطأ الذي يجب تجنّبه في كل خطوة: هدف واحد، والمحتوى قبل التصميم، ومن 4 إلى 5 صفحات، ومخطط بسيط قبل الألوان، ثم البناء والنشر. احفظها لموقعك القادم.
+
+#webdesign #webdevelopment #learntocode #website #تصميم_المواقع
+
+COMMENTAIRE À ÉPINGLER
+What's the one goal of your website? 👇
+ما الهدف الوحيد لموقعك؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 5 décembre 2026. Ce sont surtout des guides d'hébergeurs, d'outils et d'agences : on garde les conseils sur lesquels ils s'accordent, on ne cite aucun chiffre ni aucun prix (les tarifs et limites changent et se contredisent).
+Ordre des étapes (but, public, plan des pages, puis outil, domaine, hébergement) : https://www.networksolutions.com/blog/know-how-to-build-website/ · https://www.godaddy.com/resources/skills/how-to-start-a-website-from-a-to-z · https://www.wix.com/blog/how-to-build-website-from-scratch-guide · https://techjury.net/guides/how-to-create-a-website/ (4 à 5 pages pour commencer) · https://www.bluehost.com/blog/how-to-create-a-website/
+Le contenu avant le design : https://designacademy.io/content-first/ · https://www.perrill.com/content-come-design/ · https://designups.com/design-process-content-before-design/ · https://kukoocreative.com/blog/content-before-design/
+Éditeur visuel ou code : https://www.hostafrica.com/blog/websites/website-builder-vs-coding/ · https://www.magier.com/blog/webflow-vs-framer
+Domaine (loué, renouvelé chaque année) et hébergement (souvent gratuit pour un site statique) : https://scrimba.com/articles/how-to-deploy-your-first-website-2026/ · https://bootstrap.build/articles/how-to-host-a-website-for-free/ · https://www.sofast.host/blog/free-static-website-hosting/
+Checklist de lancement (téléphone, vitesse PageSpeed Insights, titres, liens cassés, contraste et texte alternatif) : https://www.quiru.net/blog/checklist-lanzamiento-web-2026-25-puntos?lang=en · https://yourwebteam.io/website-launch-checklist-2026/ · https://waidastudio.com/learn/website-launch-checklist
+Photos réelles, toutes CC0 (domaine public), Wikimedia Commons / Unsplash : Bicycle (Unsplash).jpg · Bicycle wheel (Unsplash).jpg · Bicycle handlebars (Unsplash).jpg · Wheel and gears of bicycle (Unsplash).jpg · Workshop Tools (Unsplash).jpg · White bicycle (Unsplash).jpg — https://commons.wikimedia.org
+Site fictif : « Pedal Point », ses textes, son adresse et son nom de domaine sont inventés (aucune entreprise réelle). Les outils (Framer, Webflow, WordPress, PageSpeed Insights, Figma) sont cités en texte, sans logo.

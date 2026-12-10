@@ -1,0 +1,26 @@
+CARROUSEL TIKTOK (mode Photo) — How to design a button the right way
+10 images 1080×1920, dans l'ordre Slide-01 à Slide-10. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle), ou une exception à décider.
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to design a button the right way 🔘
+
+LÉGENDE (EN + AR)
+8 steps to design a button the right way, with the mistake to avoid at each one. Save this checklist.
+ثماني خطوات لتصميم زر بالطريقة الصحيحة، مع الخطأ الذي يجب تجنّبه في كل خطوة. احفظ قائمة التحقق.
+
+#uidesign #uxdesign #buttondesign #learnuiux #تصميم_واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which step do most apps forget? 👇
+ما الخطوة التي تنساها أغلب التطبيقات؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026. Rapports de contraste calculés à partir des couleurs (formule WCAG).
+Libellés (verbe + objet, pas de OK/Yes) : https://uxmovement.com/buttons/5-rules-for-choosing-the-right-words-on-button-labels/ · https://uxcel.com/lessons/button-label-best-practices-673 · https://uiuxatlas.com/lessons/content-design/button-label-and-cta-copy-conventions/
+Taille (44 pt Apple, 48 dp Material, WCAG 2.5.8 = 24 px minimum AA, 2.5.5 = 44 px AAA) : https://testparty.ai/blog/wcag-target-size-guide · https://www.allaccessible.org/blog/wcag-258-target-size-minimum-implementation-guide
+États et focus (3:1 pour l'indicateur de focus, pas de survol sur écran tactile) : https://www.setproduct.com/blog/button-ui-design · https://overlayqa.com/blog/button-states/ · https://www.getpurlize.com/how-to-design-accessible-buttons-for-the-web-size-color-and-contrast-guide/
+Grille de 8 : https://uiuxatlas.com/lessons/visual-design/spacing-rhythm-and-the-8pt-grid/
+Une action principale par écran : https://colorfyi.com/blog/color-hierarchy-in-ui/
+Interfaces et données fictives.

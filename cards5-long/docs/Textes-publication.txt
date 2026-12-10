@@ -1,0 +1,43 @@
+VIDÉO LONGUE YOUTUBE — The 5 best cards
+Format 16:9 · 4:15 · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : The-5-best-cards.mp4 · Miniature-YouTube.png (1280×720)
+
+TITRE YOUTUBE
+The 5 best card styles (and the mistake to avoid with each) | أفضل 5 أنماط للبطاقات
+
+DESCRIPTION (EN + AR)
+5 card styles, in light and dark mode. For each one: when to use it, the beginner mistake to avoid, and the key CSS to copy. Elevated, outlined and filled are the three card types of Material Design 3; glass and neo-brutalism are two styles you see everywhere in 2026. Five styles, pick one.
+
+خمسة أنماط للبطاقات في الوضعين الفاتح والداكن. لكل نمط: متى تستخدمه، والخطأ الشائع لدى المبتدئين، وأسطر CSS الأساسية لتنسخها. المرتفعة والمحدّدة والمعبّأة هي أنواع البطاقات الثلاثة في Material Design 3، والزجاجية والنيو-بروتالية أسلوبان منتشران في 2026. خمسة أنماط، اختر واحدًا منها.
+
+Chapters / الفصول
+0:00 Elevated card · البطاقة المرتفعة
+0:51 Outlined card · البطاقة المحدّدة
+1:39 Filled card · البطاقة المعبّأة
+2:27 Glass card · البطاقة الزجاجية
+3:15 Neo-brutalist card · البطاقة النيو-بروتالية
+4:02 Recap · ملخّص
+
+The app in this video is a fictional example. Photos: CC0 (Unsplash, via Wikimedia Commons).
+التطبيق في هذا الفيديو مثال خيالي، والصور حرّة الاستخدام.
+
+#uidesign #uxdesign #carddesign #webdesign #learnuiux
+
+TAGS
+card design, ui cards, card ui, elevated card, outlined card, filled card, glass card, glassmorphism, neo brutalism, material design 3 cards, ui design, dark mode, css card, تصميم البطاقات, تصميم واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which card style would you pick for your next app? 👇
+أيّ نمط ستختار لتطبيقك القادم؟ 👇
+
+PLAYLIST
+Learn UI/UX
+
+SOURCES (vérification, ne pas publier)
+Recherche du 5 décembre 2026. Surtout des blogs de design et la documentation officielle Material Design 3 : on garde les conseils sur lesquels ils s'accordent, on ne cite aucun chiffre de tendance (non vérifiables).
+Types de cartes Material Design 3 (elevated = ombre, filled = séparation discrète, outlined = bordure ; en sombre, l'élévation se voit par une surface plus claire) : https://m3.material.io/components/cards/guidelines · https://github.com/material-components/material-components-android/blob/master/docs/components/Card.md
+Glass et néo-brutalisme dans les tendances 2026 (contraste du verre = point faible ; néo-brutalisme = bordure épaisse + ombre décalée nette) : https://lucky.graphics/learn/ui-design-trends-2026/ · https://midrocket.com/en/guides/ui-design-trends-2026/ · https://www.wearetenet.com/blog/ui-ux-design-trends · https://spunk.pics/blog/ui-design-trends-2026
+Bonnes pratiques des cartes (un sujet par carte, hiérarchie image → titre → détails → action, padding constant sur une grille de 8 px, carte entière cliquable si une seule destination, états survol/focus/pressé, pas de carte dans une carte, une seule action principale) :
+https://blog.logrocket.com/ux-design/ui-card-design/ · https://www.setproduct.com/blog/card-ui-design · https://www.alfdesigngroup.com/post/best-practices-to-design-ui-cards-for-your-website · https://maniruzzamanjubayer.com/blog/card-ui-design · https://www.shaheermalik.com/blog/card-design-best-practices · https://peterdraw.studio/blog/card-ui-design · https://madebyevoke.com/blog/website-card-design-guide
+Photos réelles, toutes CC0 (domaine public), Wikimedia Commons / Unsplash : Mountain lake (Unsplash).jpg · Quiet cabin in the mountains (Unsplash).jpg · A wood cabin in the snow (Unsplash).jpg · Mountain reflection in a lake (Unsplash).jpg — https://commons.wikimedia.org
+Appli fictive de location de chalets : noms, prix et dates inventés (aucune entreprise réelle). Rapports de contraste affichés = calculés (formule WCAG) à partir des couleurs dessinées.

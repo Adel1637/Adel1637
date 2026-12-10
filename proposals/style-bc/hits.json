@@ -1,0 +1,169 @@
+[
+ {
+  "t": 0.05,
+  "sfx": "motif",
+  "label": "signature"
+ },
+ {
+  "t": 0.3,
+  "sfx": "scribble",
+  "label": "ink arrow",
+  "opts": {
+   "len": 0.45
+  }
+ },
+ {
+  "t": 1.55,
+  "sfx": "touch",
+  "label": "hook tap"
+ },
+ {
+  "t": 2.75,
+  "sfx": "rustle",
+  "label": "paper blown",
+  "opts": {
+   "len": 0.7
+  }
+ },
+ {
+  "t": 3.4,
+  "sfx": "slap",
+  "label": "L1 title"
+ },
+ {
+  "t": 4.05,
+  "sfx": "stamp",
+  "label": "before chip"
+ },
+ {
+  "t": 4.6,
+  "sfx": "touch",
+  "label": "tap field"
+ },
+ {
+  "t": 4.85,
+  "sfx": "softkeys",
+  "label": "typing",
+  "opts": {
+   "n": 11,
+   "len": 1
+  }
+ },
+ {
+  "t": 6.3,
+  "sfx": "nope",
+  "label": "what was this"
+ },
+ {
+  "t": 7.6,
+  "sfx": "rustle",
+  "label": "wipe",
+  "opts": {
+   "len": 0.7
+  }
+ },
+ {
+  "t": 7.8,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 8.65,
+  "sfx": "note",
+  "label": "always there",
+  "opts": {
+   "pitch": "D6",
+   "len": 0.6,
+   "gain": 0.18
+  }
+ },
+ {
+  "t": 11.4,
+  "sfx": "slap",
+  "label": "L2 title"
+ },
+ {
+  "t": 11.95,
+  "sfx": "stamp",
+  "label": "before chip"
+ },
+ {
+  "t": 13,
+  "sfx": "nope",
+  "label": "too long"
+ },
+ {
+  "t": 13.85,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 14,
+  "sfx": "pencil",
+  "label": "strike 1"
+ },
+ {
+  "t": 14.22,
+  "sfx": "pencil",
+  "label": "strike 2"
+ },
+ {
+  "t": 14.44,
+  "sfx": "pencil",
+  "label": "strike 3"
+ },
+ {
+  "t": 15.2,
+  "sfx": "rustle",
+  "label": "fields fall",
+  "opts": {
+   "len": 0.6
+  }
+ },
+ {
+  "t": 15.6,
+  "sfx": "note",
+  "label": "count 3",
+  "opts": {
+   "pitch": "D5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 17.45,
+  "sfx": "touch",
+  "label": "tap create"
+ },
+ {
+  "t": 17.52,
+  "sfx": "success",
+  "label": "done"
+ },
+ {
+  "t": 18.4,
+  "sfx": "flip",
+  "label": "end sheet"
+ },
+ {
+  "t": 18.9,
+  "sfx": "note",
+  "label": "keep it simple",
+  "opts": {
+   "pitch": "F#5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 20.6,
+  "sfx": "motif",
+  "label": "signature end"
+ }
+]

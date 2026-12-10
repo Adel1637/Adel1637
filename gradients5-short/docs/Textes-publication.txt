@@ -1,0 +1,27 @@
+SHORT YOUTUBE — The 5 best gradients
+Format 9:16 · 61 s · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : The-5-best-gradients.mp4 · Couverture-YouTube-Shorts.png
+TikTok : on publie le carrousel (dossier 1-Carrousel-TikTok).
+
+TITRE YOUTUBE SHORTS
+The 5 best gradients in UI design (and when to use each) | أفضل 5 تدرّجات #shorts
+
+DESCRIPTION (EN + AR)
+5 gradients, in light and dark mode, and when to use each one: subtle for buttons and cards, mesh for welcome screens, grainy for large backgrounds, scrim for text over photos, and glow to highlight one card. One rule: keep the text readable.
+
+خمسة تدرّجات ومتى تستخدم كلًّا منها: الخفيف للأزرار والبطاقات، والشبكي لشاشات الترحيب، والمحبّب للخلفيات الكبيرة، وتدرّج التظليل للنص فوق الصور، والتوهّج لإبراز بطاقة واحدة. والقاعدة واحدة: نص مقروء.
+
+#uidesign #uxdesign #gradients #webdesign #learnuiux
+
+COMMENTAIRE À ÉPINGLER
+Which gradient would you use in your next app? 👇
+أيّ تدرّج ستستخدم في تطبيقك القادم؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026.
+Tendances dégradés 2026 (mesh / aurora, grain, dégradés subtils, glow) :
+https://bushe.co/blog/gradient-design-trends-for-2026-whats-in-and-whats-out/ · https://dev.to/will_indie/css-gradient-trends-in-2026-and-how-developers-actually-use-them-3hec · https://kreativagroup.com/post/gradient-design-trends-2026-strategy-tools-benefits · https://www.floow.design/blog/how-to-design-gradients-for-mobile-interfaces · https://www.inkydesignworks.com/posts/mesh-gradient-generator-guide · https://polishmypixel.com/css-gradient-best-practices · https://colorarchive.org/guides/gradient-design-guide/
+Interpolation « in oklch » (milieu gris évité) : https://developer.mozilla.org/en-US/docs/Web/CSS/color-interpolation-method · https://caniuse.com/mdn-css_types_gradient_linear-gradient_interpolation_color_space · https://web-platform-dx.github.io/web-features-explorer/features/gradient-interpolation
+Contraste du texte : règle WCAG 4.5:1 (énoncée comme règle, aucun chiffre inventé).
+Photo de la côte : Wikimedia Commons, domaine public CC0 — https://commons.wikimedia.org/wiki/File:Granite_sea_cliffs_and_surf_along_Ocean_Path_in_a_portrait_view,_Acadia_National_Park,_Maine.jpg
+Interfaces fictives (carte Pro, accueil, connexion, carte de randonnée, tarifs : aucun produit réel).

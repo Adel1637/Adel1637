@@ -1,0 +1,29 @@
+SHORT YOUTUBE — How to design a login page
+Format 9:16 · 61 s · sans musique (palette sonore AG Studio) · -14 LUFS · style motion cinétique sombre
+Fichiers : How-to-design-a-login-page.mp4 · Couverture-YouTube-Shorts.png
+TikTok : on publie le carrousel (dossier 1-Carrousel-TikTok).
+
+TITRE YOUTUBE SHORTS
+How to design a login page the right way | كيف تصمّم صفحة تسجيل دخول؟ #shorts
+
+DESCRIPTION (EN + AR)
+5 steps for a login page people get through, on web and mobile: visible labels above the fields, a "Show" button for the password, autofill that works, passkeys offered in the same form, and an error message that keeps the email.
+
+خمس خطوات لصفحة تسجيل دخول سهلة على الويب والجوال: تسميات ظاهرة فوق الحقول، وزر «إظهار» لكلمة المرور، وملء تلقائي يعمل، ومفاتيح مرور في النموذج نفسه، ورسالة خطأ تحتفظ بالبريد الإلكتروني.
+
+#uidesign #uxdesign #loginpage #webdesign #learnuiux
+
+COMMENTAIRE À ÉPINGLER
+Which step does your login page miss? 👇
+ما الخطوة التي تنقص صفحة الدخول لديك؟ 👇
+
+SOURCES (vérification, ne pas publier)
+Recherche du 3 décembre 2026.
+Étiquettes visibles, bouton « Show », messages d'erreur (« Incorrect email or password », garder l'e-mail, lien « Forgot password? » proche) :
+https://courseux.com/ux-login-signup-password-guidelines/ · https://www.authgear.com/post/login-signup-ux-guide/ · https://www.descope.com/blog/post/login-ui-design · https://www.booking-wp-plugin.com/blog/how-to-design-an-effective-login-page-and-what-mistakes-to-avoid/
+Gestionnaires de mots de passe, autocomplete, coller autorisé, WCAG 2.2 critère 3.3.8 (niveau AA) :
+https://auth0.com/blog/an-accessible-guide-to-wcag-3-3-8-authentication-without-frustration/ · https://www.allaccessible.org/blog/wcag-338-accessible-authentication-minimum-guide · https://wcag22aa.org/new-criteria/accessible-authentication/
+Passkeys dans le même formulaire (autocomplete="username webauthn", mediation "conditional"), mot de passe en secours :
+https://www.authsignal.com/blog/articles/the-passkey-ux-patterns-that-drive-adoption-in-2026 · https://www.corbado.com/blog/webauthn-autocomplete · https://dev.to/alanwest/passkeys-are-ready-here-is-how-to-add-them-to-your-app-3iam · https://kvassiliou.com/tech/why-passkeys-are-becoming-the-default-sign-in-architecture-for-saas-in-2026
+Connexion Google/Apple : sources contradictoires sur l'emplacement, volontairement non traitée comme une règle (https://uxpatterns.dev/patterns/authentication/social-login · https://blog.michaelsam94.com/auth-ux-social-login-buttons/).
+Interfaces fictives (example.com, sam@example.com) : aucun produit réel. Aucun chiffre ni statistique.
