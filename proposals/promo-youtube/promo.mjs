@@ -109,13 +109,14 @@ const hook = `<div class="scene" id="hook">
   <div class="a paper strip blue" id="h2" style="left:70px;top:428px;font-size:136px;padding:6px 36px 20px">ON YOUTUBE?</div>
   <div class="a paper ar" id="h3" style="right:60px;top:622px;font-size:44px;padding:12px 30px 20px">كيف تشاهد دروسي كاملة على يوتيوب؟</div>
   <svg class="ink" width="1080" height="1920">${ink('hArrow', `M 820 1050 C 800 980 700 940 ${sx(262)} ${sy(84)} M ${sx(262) + 30} ${sy(84) - 26} L ${sx(262)} ${sy(84)} L ${sx(262) + 34} ${sy(84) + 20}`, '#EAF4FF', 6)}</svg>
+  <div class="a paper" id="hYT" style="left:736px;top:812px;padding:26px 30px;border-radius:10px"><img src="youtube.svg" style="width:148px;display:block"></div>
   <div class="a hand" id="hNote" style="left:718px;top:1080px">Search<br>this on<br>YouTube</div>
   <div class="a handar" id="hNoteAr" style="right:160px;top:1290px">ابحث عنه<br>على يوتيوب</div>
 </div>`;
 
 // ---------- channel scene ----------
 const chan = `<div class="scene" id="chan">
-  <div class="a tagp mono" id="c0" style="left:80px;top:150px;background:${BLUE};color:#fff;font-size:30px">AG STUDIO · YOUTUBE</div>
+  <div class="a tagp mono" id="c0" style="left:80px;top:140px;font-size:30px;display:flex;align-items:center;gap:18px"><img src="youtube.svg" style="height:46px;display:block">AG STUDIO · YOUTUBE</div>
   <div class="a paper strip" id="c1" style="left:80px;top:260px;font-size:96px">FULL STEP-BY-STEP</div>
   <div class="a paper strip blue" id="c2" style="left:180px;top:400px;font-size:96px">TUTORIALS.</div>
   <div class="a paper ar" id="c3" style="right:80px;top:560px;font-size:46px;padding:12px 30px 20px">دروس كاملة خطوة بخطوة</div>
@@ -129,6 +130,7 @@ const chan = `<div class="scene" id="chan">
 const subs = `<div class="scene" id="subs">
   <div class="a paper strip" id="u1" style="left:80px;top:260px;font-size:110px">SEE YOU</div>
   <div class="a paper strip blue" id="u2" style="left:150px;top:410px;font-size:110px">ON YOUTUBE.</div>
+  <div class="a paper" id="uYT" style="left:690px;top:196px;padding:28px 32px;border-radius:10px"><img src="youtube.svg" style="width:170px;display:block"></div>
   <div class="a paper ar" id="u3" style="right:80px;top:580px;font-size:46px;padding:12px 30px 20px">نلتقي على يوتيوب</div>
   <svg class="ink" width="1080" height="1920">${ink('uRing', `M ${sx(30)} ${sy(108 + 196)} C ${sx(150)} ${sy(108 + 192)} ${sx(330)} ${sy(108 + 194)} ${sx(380)} ${sy(108 + 214)} C ${sx(396)} ${sy(108 + 236)} ${sx(340)} ${sy(108 + 262)} ${sx(195)} ${sy(108 + 262)} C ${sx(60)} ${sy(108 + 262)} ${sx(4)} ${sy(108 + 250)} ${sx(8)} ${sy(108 + 226)} C ${sx(10)} ${sy(108 + 212)} ${sx(24)} ${sy(108 + 202)} ${sx(48)} ${sy(108 + 198)}`, BLUE, 6)}</svg>
   <div class="a hand" id="uNote" style="left:728px;top:1440px">one tap</div>
@@ -167,9 +169,9 @@ TP=[
   [[9.5,960,1900,0],[9.95,${sx(195)},${sy(108 + 228)},1],[10.4,900,1980,0]],
   [[12.75,960,1900,0],[13.0,${sx(190)},${sy(82)},1],[13.3,900,1980,0]],
 ];
-const HOOK=[['h0',-2.5],['h1',1.8],['h2',-1],['h3',1.2],['hNote',-4],['hNoteAr',2]];
+const HOOK=[['h0',-2.5],['h1',1.8],['h2',-1],['h3',1.2],['hYT',5],['hNote',-4],['hNoteAr',2]];
 const CH=[['c0',-3],['c1',-1.5],['c2',1.5],['c3',-1]], TG=[['t0',-5],['t1',4],['t2',-3],['t3',3]];
-const SU=[['u1',-2],['u2',1.5],['u3',-1]];
+const SU=[['u1',-2],['uYT',6],['u2',1.5],['u3',-1]];
 function hookAt(t){
   const vis=t<3.2||t>14.0;show('hook',vis);if(!vis)return;
   HOOK.forEach(([id,b],i)=>{

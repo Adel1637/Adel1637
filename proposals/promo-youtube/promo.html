@@ -74,10 +74,11 @@ svg.ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
   <div class="a paper strip blue" id="h2" style="left:70px;top:428px;font-size:136px;padding:6px 36px 20px">ON YOUTUBE?</div>
   <div class="a paper ar" id="h3" style="right:60px;top:622px;font-size:44px;padding:12px 30px 20px">كيف تشاهد دروسي كاملة على يوتيوب؟</div>
   <svg class="ink" width="1080" height="1920"><path id="hArrow" d="M 820 1050 C 800 980 700 940 491.716 941.512 M 521.716 915.512 L 491.716 941.512 L 525.716 961.512" stroke="#EAF4FF" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  <div class="a paper" id="hYT" style="left:736px;top:812px;padding:26px 30px;border-radius:10px"><img src="youtube.svg" style="width:148px;display:block"></div>
   <div class="a hand" id="hNote" style="left:718px;top:1080px">Search<br>this on<br>YouTube</div>
   <div class="a handar" id="hNoteAr" style="right:160px;top:1290px">ابحث عنه<br>على يوتيوب</div>
 </div><div class="scene" id="chan">
-  <div class="a tagp mono" id="c0" style="left:80px;top:150px;background:#0D99FF;color:#fff;font-size:30px">AG STUDIO · YOUTUBE</div>
+  <div class="a tagp mono" id="c0" style="left:80px;top:140px;font-size:30px;display:flex;align-items:center;gap:18px"><img src="youtube.svg" style="height:46px;display:block">AG STUDIO · YOUTUBE</div>
   <div class="a paper strip" id="c1" style="left:80px;top:260px;font-size:96px">FULL STEP-BY-STEP</div>
   <div class="a paper strip blue" id="c2" style="left:180px;top:400px;font-size:96px">TUTORIALS.</div>
   <div class="a paper ar" id="c3" style="right:80px;top:560px;font-size:46px;padding:12px 30px 20px">دروس كاملة خطوة بخطوة</div>
@@ -88,6 +89,7 @@ svg.ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 </div><div class="scene" id="subs">
   <div class="a paper strip" id="u1" style="left:80px;top:260px;font-size:110px">SEE YOU</div>
   <div class="a paper strip blue" id="u2" style="left:150px;top:410px;font-size:110px">ON YOUTUBE.</div>
+  <div class="a paper" id="uYT" style="left:690px;top:196px;padding:28px 32px;border-radius:10px"><img src="youtube.svg" style="width:170px;display:block"></div>
   <div class="a paper ar" id="u3" style="right:80px;top:580px;font-size:46px;padding:12px 30px 20px">نلتقي على يوتيوب</div>
   <svg class="ink" width="1080" height="1920"><path id="uRing" d="M 139.54 1275.472 C 321.7 1269.4 594.94 1272.436 670.84 1302.796 C 695.128 1336.192 610.12 1375.6599999999999 390.01 1375.6599999999999 C 185.07999999999998 1375.6599999999999 100.072 1357.444 106.144 1321.012 C 109.18 1299.76 130.43200000000002 1284.58 166.864 1278.508" stroke="#0D99FF" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
   <div class="a hand" id="uNote" style="left:728px;top:1440px">one tap</div>
@@ -124,9 +126,9 @@ TP=[
   [[9.5,960,1900,0],[9.95,390.01,1324.048,1],[10.4,900,1980,0]],
   [[12.75,960,1900,0],[13.0,382.42,938.476,1],[13.3,900,1980,0]],
 ];
-const HOOK=[['h0',-2.5],['h1',1.8],['h2',-1],['h3',1.2],['hNote',-4],['hNoteAr',2]];
+const HOOK=[['h0',-2.5],['h1',1.8],['h2',-1],['h3',1.2],['hYT',5],['hNote',-4],['hNoteAr',2]];
 const CH=[['c0',-3],['c1',-1.5],['c2',1.5],['c3',-1]], TG=[['t0',-5],['t1',4],['t2',-3],['t3',3]];
-const SU=[['u1',-2],['u2',1.5],['u3',-1]];
+const SU=[['u1',-2],['uYT',6],['u2',1.5],['u3',-1]];
 function hookAt(t){
   const vis=t<3.2||t>14.0;show('hook',vis);if(!vis)return;
   HOOK.forEach(([id,b],i)=>{
