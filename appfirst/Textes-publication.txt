@@ -1,0 +1,125 @@
+How to make your first app the right way — AG Studio
+Série : Learn UI/UX · Sans musique, effets sonores « papier et encre » · -14 LUFS
+Accroche : « How to make your first app? » / « كيف تصنع تطبيقك الأول؟ »
+Contenu : 5 étapes (une seule mission, le parcours avant les écrans, maquette en gris, tous les états, construire et tester) + liste de vérification avant le lancement (vidéo longue).
+L'application montrée (arrosage de plantes) est fictive. Aucun chiffre utilisé.
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to make your first app the right way 📱
+
+LÉGENDE (EN + AR)
+5 steps before you write any code: one job, the path before the screens, gray boxes first, every state, then test on a real phone. Save it for your first app.
+خمس خطوات قبل أن تكتب أي سطر من الكود: مهمة واحدة، المسار قبل الشاشات، الرمادي أولًا، كل حالات الشاشة، ثم التجربة على هاتف حقيقي. احفظها لتطبيقك الأول.
+
+#appdesign #uxdesign #learnuiux #appdevelopment #تصميم_تطبيقات
+
+COMMENTAIRE À ÉPINGLER
+What's the one job of the app you want to make? 👇
+ما هي المهمة الواحدة للتطبيق الذي تريد صنعه؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (49 s)
+==================================================
+
+TITRE
+How to Make Your First App the Right Way | كيف تصنع تطبيقك الأول بالطريقة الصحيحة؟
+
+DESCRIPTION (EN)
+How to make your first app, in 5 steps:
+1. Give it one job: one sentence that says what it does.
+2. Map the path before the screens: open, tap, done.
+3. Sketch in gray first: main buttons low, where the thumb reaches.
+4. Design every state: loading, empty and error.
+5. Test on a real phone: big enough to tap.
+The app in this video is fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+كيف تصنع تطبيقك الأول، في 5 خطوات:
+1. امنح تطبيقك مهمة واحدة: جملة واحدة تقول ماذا يفعل.
+2. ارسم المسار قبل الشاشات: افتح، المس، انتهى.
+3. ارسم بالرمادي أولًا: الأزرار الرئيسية في الأسفل حيث يصل الإبهام.
+4. صمّم كل حالات الشاشة: التحميل والفراغ والخطأ.
+5. جرّبه على هاتف حقيقي: أزرار كبيرة بما يكفي للمس.
+التطبيق في الفيديو خيالي.
+تابعني لمزيد من دروس UI/UX.
+
+HASHTAGS
+#appdesign #uiux #uxdesign #learnuiux #appdevelopment #تصميم_تطبيقات #تجربة_المستخدم
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (2:49)
+==================================================
+
+TITRE
+How to Make Your First App the Right Way (5 Steps + Launch Checklist) | كيف تصنع تطبيقك الأول بالطريقة الصحيحة؟
+
+DESCRIPTION (EN)
+Your first app doesn't start with code. It starts with one job, one path and gray boxes. In this video: 5 steps, each one shown before and after on a phone, the beginner mistake to avoid, and what to do instead. Then a short checklist before you launch.
+
+Chapters
+0:00 One job
+0:30 The path first
+0:58 Gray boxes first
+1:26 Every state
+1:54 Build and test
+2:22 Launch checklist
+
+Launch checklist
+✓ One task works from start to finish
+✓ A friend did it without your help
+✓ Loading, empty and error screens are ready
+✓ Tested on a real phone
+✓ A store account (and a Mac for the App Store)
+
+The app in this video is fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+تطبيقك الأول لا يبدأ بالكود، بل بمهمة واحدة ومسار واحد ومربعات رمادية. في هذا الفيديو: 5 خطوات، كل خطوة قبل وبعد على الهاتف، والخطأ الشائع عند المبتدئين، وما يجب فعله بدلًا منه. ثم قائمة تحقق قصيرة قبل الإطلاق.
+
+الفصول
+0:00 مهمة واحدة
+0:30 المسار أولًا
+0:58 الرمادي أولًا
+1:26 كل الحالات
+1:54 البناء والاختبار
+2:22 قائمة التحقق قبل الإطلاق
+
+قائمة التحقق قبل الإطلاق
+✓ مهمة واحدة تعمل من البداية إلى النهاية
+✓ صديق أنجزها دون مساعدتك
+✓ شاشات التحميل والفراغ والخطأ جاهزة
+✓ تمت تجربته على هاتف حقيقي
+✓ حساب في المتجر، وجهاز Mac لمتجر App Store
+
+التطبيق في الفيديو خيالي.
+تابعني لمزيد من دروس UI/UX.
+
+TAGS / HASHTAGS
+#appdesign #uiux #uxdesign #learnuiux #appdevelopment #تصميم_تطبيقات #تجربة_المستخدم
+
+COMMENTAIRE À ÉPINGLER
+Which step do you usually skip? 👇
+أيّ خطوة تتخطاها عادةً؟ 👇
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 13 décembre 2026 (WebSearch, mode étendu). Aucun chiffre repris des sources.
+Une mission claire, le parcours avant les écrans, l'architecture de l'information :
+https://www.seative.agency/blog/how-to-design-mobile-apps · https://studioscale.co/blog/mobile-app-information-architecture · https://bubble.io/blog/mobile-app-design/
+Maquette en gris, zone du pouce, onglets avec du texte, erreurs de débutant :
+https://www.equinetacademy.com/blog/mobile-app-design-basics-layout-nav-and-best-practices/ · https://www.forasoft.com/blog/article/mobile-app-ux-design-best-practices · https://www.orbix.studio/blogs/mobile-app-design-mistakes-to-avoid · https://www.orbix.studio/blogs/mobile-app-ux-design-guide
+États vides, de chargement et d'erreur ; premier usage :
+https://www.eleken.co/blog-posts/mobile-app-onboarding-best-practices · https://www.setgreet.com/blog/mobile-app-onboarding-best-practices · https://uxcam.com/blog/10-apps-with-great-user-onboarding/ · https://kompassify.com/blog/mobile-app-onboarding-guide · https://www.trupeer.ai/blog/in-app-onboarding
+Outils pour construire (sans code, Flutter, React Native, Swift) et test sur un vrai téléphone :
+https://www.masaischool.com/blog/flutter-vs-react-native-vs-native-mobile-development/ · https://superapp.dev/blog/best-mobile-app-development-platforms · https://superapp.dev/blog/low-code-mobile-app-development · https://devhunt.org/blog/beginners-guide-to-mobile-app-development-basics-and-tools · https://www.davidayo.com/app-development/how-to-start-mobile-app-development-with-zero-experience-in-2026/
+Mac pour publier sur l'App Store : Xcode ne tourne que sur macOS (règle connue, sans chiffre).
