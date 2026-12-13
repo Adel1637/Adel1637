@@ -9,20 +9,20 @@ const FMT = process.argv[2] === 'long' ? 'long' : 'short';
 const L9 = FMT === 'short';
 
 const F = L9
-  ? { W: 1080, H: 1920, PX: 80, PY: 700, S: 1.4, LD: 8.6, H0: 2.6,
-      ph: { ti: .1, pin: .5, chip: .9, b0: 1.0, ring: 3.3, rnote: 3.5, wipe: 4.4, a0: 5.2, gink: 5.6, gnote: 5.8, out: 7.8 } }
-  : { W: 1920, H: 1080, PX: 1330, PY: 110, S: 1.06, LD: 28, H0: 2.8,
-      ph: { ti: .1, pin: .5, chip: 1.1, b0: 1.4, ring: 5.2, rnote: 5.6, card1: 7.2, wipe: 11.0, a0: 11.8, gink: 13.4, gnote: 13.8, card2: 12.6, out: 27.0 } };
+  ? { W: 1080, H: 1920, PX: 80, PY: 700, S: 1.4, LD: 14, H0: 2.6,
+      ph: { ti: .1, pin: .6, chip: 1.2, b0: 1.4, ring: 3.9, rnote: 4.1, wipe: 7.6, a0: 8.4, gink: 8.9, gnote: 9.2, out: 13.2 } }
+  : { W: 1920, H: 1080, PX: 1330, PY: 110, S: 1.06, LD: 31, H0: 2.8,
+      ph: { ti: .1, pin: .5, chip: 1.1, b0: 1.4, ring: 5.2, rnote: 5.6, card1: 6.6, wipe: 14.0, a0: 14.8, gink: 16.2, gnote: 16.6, card2: 15.6, out: 30.0 } };
 const { W, H, PX, PY, S } = F;
 const OX = PX + 14, OY = PY + 14;
 const LEND = F.H0 + LESSONS.length * F.LD;          // lessons end
 const CHK0 = LEND, CHK1 = L9 ? LEND : LEND + 20;     // launch checklist (long only)
-const END0 = CHK1, DUR = END0 + (L9 ? 3.8 : 6.5);
+const END0 = CHK1, DUR = END0 + (L9 ? 4.6 : 6.5);
 
 // layout of the text column and the notes column
 const LY = L9
   ? { chip: [80, 140], s1: [80, 250], s2y: 385, s2x: (x) => x, fs: 92, fsLong: 84, ar: [80, 545, 44],
-      cx: 735, cTop: 760, nW: 330, red: 1000, blue: 900, arRed: 1240, arBlue: 1160, hand: 60, handAr: 50, extra: 1400 }
+      cx: 730, cTop: 760, nW: 335, red: 960, blue: 880, arRed: 1250, arBlue: 1170, hand: 72, handAr: 58, extra: 1420 }
   : { chip: [110, 70], s1: [110, 150], s2y: 262, s2x: (x) => 110 + (x - 80) * 0.85, fs: 84, fsLong: 76, ar: [910, 384, 40],
       cx: 1040, cTop: 120, nW: 270, red: 230, blue: 230, arRed: 440, arBlue: 440, hand: 54, handAr: 44, extra: 600 };
 

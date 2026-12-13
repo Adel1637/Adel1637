@@ -33,12 +33,12 @@
   "label": "mistake"
  },
  {
-  "t": 10.2,
+  "t": 9.6,
   "sfx": "flip",
   "label": "card mistake"
  },
  {
-  "t": 14.25,
+  "t": 17.25,
   "sfx": "note",
   "label": "after",
   "opts": {
@@ -47,62 +47,62 @@
   }
  },
  {
-  "t": 15.6,
+  "t": 18.6,
   "sfx": "flip",
   "label": "card do"
  },
  {
-  "t": 15.8,
+  "t": 18.8,
   "sfx": "touch",
   "label": "tap water"
  },
  {
-  "t": 15.83,
+  "t": 18.83,
   "sfx": "success",
   "label": "watered"
  },
  {
-  "t": 31.25,
+  "t": 34.25,
   "sfx": "slap",
   "label": "B title"
  },
  {
-  "t": 32.45,
+  "t": 35.45,
   "sfx": "touch",
   "label": "tap 1"
  },
  {
-  "t": 33.288,
+  "t": 36.287,
   "sfx": "touch",
   "label": "tap 2"
  },
  {
-  "t": 34.125,
+  "t": 37.125,
   "sfx": "touch",
   "label": "tap 3"
  },
  {
-  "t": 34.962,
+  "t": 37.962,
   "sfx": "touch",
   "label": "tap 4"
  },
  {
-  "t": 35.8,
+  "t": 38.8,
   "sfx": "touch",
   "label": "tap 5"
  },
  {
-  "t": 36.4,
+  "t": 39.4,
   "sfx": "nope",
   "label": "mistake"
  },
  {
-  "t": 38.2,
+  "t": 40.6,
   "sfx": "flip",
   "label": "card mistake"
  },
  {
-  "t": 42.25,
+  "t": 48.25,
   "sfx": "note",
   "label": "after",
   "opts": {
@@ -111,76 +111,76 @@
   }
  },
  {
-  "t": 43.5,
+  "t": 49.5,
   "sfx": "touch",
   "label": "one tap"
  },
  {
-  "t": 43.53,
+  "t": 49.53,
   "sfx": "success",
   "label": "watered"
  },
  {
-  "t": 43.6,
+  "t": 49.6,
   "sfx": "flip",
   "label": "card do"
  },
  {
-  "t": 59.25,
+  "t": 65.25,
   "sfx": "slap",
   "label": "C title"
  },
  {
-  "t": 62.29,
+  "t": 68.29,
   "sfx": "touch",
   "label": "reach"
  },
  {
-  "t": 64.4,
+  "t": 70.4,
   "sfx": "nope",
   "label": "mistake"
- },
- {
-  "t": 66.2,
-  "sfx": "flip",
-  "label": "card mistake"
- },
- {
-  "t": 70.25,
-  "sfx": "note",
-  "label": "after",
-  "opts": {
-   "pitch": "A5",
-   "len": 0.7
-  }
  },
  {
   "t": 71.6,
   "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 79.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 80.6,
+  "sfx": "flip",
   "label": "card do"
  },
  {
-  "t": 71.95,
+  "t": 80.95,
   "sfx": "touch",
   "label": "tap bottom"
  },
  {
-  "t": 87.25,
+  "t": 96.25,
   "sfx": "slap",
   "label": "D title"
  },
  {
-  "t": 92.4,
+  "t": 101.4,
   "sfx": "nope",
   "label": "mistake"
  },
  {
-  "t": 94.2,
+  "t": 102.6,
   "sfx": "flip",
   "label": "card mistake"
  },
  {
-  "t": 98.25,
+  "t": 110.25,
   "sfx": "note",
   "label": "after",
   "opts": {
@@ -189,37 +189,37 @@
   }
  },
  {
-  "t": 99.6,
+  "t": 111.6,
   "sfx": "flip",
   "label": "card do"
  },
  {
-  "t": 100,
+  "t": 112,
   "sfx": "touch",
   "label": "add plant"
  },
  {
-  "t": 115.25,
+  "t": 127.25,
   "sfx": "slap",
   "label": "E title"
  },
  {
-  "t": 117.91,
+  "t": 129.91,
   "sfx": "touch",
   "label": "miss"
  },
  {
-  "t": 120.4,
+  "t": 132.4,
   "sfx": "nope",
   "label": "mistake"
  },
  {
-  "t": 122.2,
+  "t": 133.6,
   "sfx": "flip",
   "label": "card mistake"
  },
  {
-  "t": 126.25,
+  "t": 141.25,
   "sfx": "note",
   "label": "after",
   "opts": {
@@ -228,27 +228,27 @@
   }
  },
  {
-  "t": 127.6,
+  "t": 142.6,
   "sfx": "flip",
   "label": "card do"
  },
  {
-  "t": 127.7,
+  "t": 142.7,
   "sfx": "touch",
   "label": "big tap"
  },
  {
-  "t": 127.73,
+  "t": 142.73,
   "sfx": "success",
   "label": "watered"
  },
  {
-  "t": 143.10000000000002,
+  "t": 158.10000000000002,
   "sfx": "flip",
   "label": "checklist"
  },
  {
-  "t": 145.1,
+  "t": 160.1,
   "sfx": "note",
   "label": "check 1",
   "opts": {
@@ -257,7 +257,7 @@
   }
  },
  {
-  "t": 148.1,
+  "t": 163.1,
   "sfx": "note",
   "label": "check 2",
   "opts": {
@@ -266,7 +266,7 @@
   }
  },
  {
-  "t": 151.1,
+  "t": 166.1,
   "sfx": "note",
   "label": "check 3",
   "opts": {
@@ -275,7 +275,7 @@
   }
  },
  {
-  "t": 154.1,
+  "t": 169.1,
   "sfx": "note",
   "label": "check 4",
   "opts": {
@@ -284,7 +284,7 @@
   }
  },
  {
-  "t": 157.1,
+  "t": 172.1,
   "sfx": "note",
   "label": "check 5",
   "opts": {
@@ -293,12 +293,12 @@
   }
  },
  {
-  "t": 163,
+  "t": 178,
   "sfx": "flip",
   "label": "end sheet"
  },
  {
-  "t": 163.55,
+  "t": 178.55,
   "sfx": "note",
   "label": "keep it simple",
   "opts": {
@@ -307,7 +307,7 @@
   }
  },
  {
-  "t": 167.4,
+  "t": 182.4,
   "sfx": "motif",
   "label": "signature end"
  }

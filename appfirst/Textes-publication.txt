@@ -25,7 +25,7 @@ What's the one job of the app you want to make? 👇
 ما هي المهمة الواحدة للتطبيق الذي تريد صنعه؟ 👇
 
 ==================================================
-2. YOUTUBE SHORTS (49 s)
+2. YOUTUBE SHORTS (1:17)
 ==================================================
 
 TITRE
@@ -55,7 +55,7 @@ HASHTAGS
 #appdesign #uiux #uxdesign #learnuiux #appdevelopment #تصميم_تطبيقات #تجربة_المستخدم
 
 ==================================================
-3. VIDÉO LONGUE YOUTUBE (2:49)
+3. VIDÉO LONGUE YOUTUBE (3:04)
 ==================================================
 
 TITRE
@@ -66,11 +66,11 @@ Your first app doesn't start with code. It starts with one job, one path and gra
 
 Chapters
 0:00 One job
-0:30 The path first
-0:58 Gray boxes first
-1:26 Every state
-1:54 Build and test
-2:22 Launch checklist
+0:33 The path first
+1:04 Gray boxes first
+1:35 Every state
+2:06 Build and test
+2:37 Launch checklist
 
 Launch checklist
 ✓ One task works from start to finish
@@ -87,11 +87,11 @@ DESCRIPTION (AR)
 
 الفصول
 0:00 مهمة واحدة
-0:30 المسار أولًا
-0:58 الرمادي أولًا
-1:26 كل الحالات
-1:54 البناء والاختبار
-2:22 قائمة التحقق قبل الإطلاق
+0:33 المسار أولًا
+1:04 الرمادي أولًا
+1:35 كل الحالات
+2:06 البناء والاختبار
+2:37 قائمة التحقق قبل الإطلاق
 
 قائمة التحقق قبل الإطلاق
 ✓ مهمة واحدة تعمل من البداية إلى النهاية

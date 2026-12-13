@@ -28,12 +28,12 @@
   "label": "A title"
  },
  {
-  "t": 6.1,
+  "t": 6.7,
   "sfx": "nope",
   "label": "mistake"
  },
  {
-  "t": 7.45,
+  "t": 10.65,
   "sfx": "note",
   "label": "after",
   "opts": {
@@ -42,81 +42,47 @@
   }
  },
  {
-  "t": 9,
+  "t": 12.2,
   "sfx": "touch",
   "label": "tap water"
  },
  {
-  "t": 9.03,
+  "t": 12.23,
   "sfx": "success",
   "label": "watered"
  },
  {
-  "t": 11.65,
+  "t": 17.05,
   "sfx": "slap",
   "label": "B title"
  },
  {
-  "t": 12.45,
+  "t": 18.25,
   "sfx": "touch",
   "label": "tap 1"
  },
  {
-  "t": 12.912,
+  "t": 18.763,
   "sfx": "touch",
   "label": "tap 2"
  },
  {
-  "t": 13.375,
+  "t": 19.275,
   "sfx": "touch",
   "label": "tap 3"
  },
  {
-  "t": 13.837,
+  "t": 19.788,
   "sfx": "touch",
   "label": "tap 4"
  },
  {
-  "t": 14.3,
+  "t": 20.3,
   "sfx": "touch",
   "label": "tap 5"
  },
  {
-  "t": 14.7,
-  "sfx": "nope",
-  "label": "mistake"
- },
- {
-  "t": 16.05,
-  "sfx": "note",
-  "label": "after",
-  "opts": {
-   "pitch": "A5",
-   "len": 0.7
-  }
- },
- {
-  "t": 17.3,
-  "sfx": "touch",
-  "label": "one tap"
- },
- {
-  "t": 17.33,
-  "sfx": "success",
-  "label": "watered"
- },
- {
-  "t": 20.25,
-  "sfx": "slap",
-  "label": "C title"
- },
- {
-  "t": 22.065,
-  "sfx": "touch",
-  "label": "reach"
- },
- {
-  "t": 23.3,
+  "t": 20.7,
   "sfx": "nope",
   "label": "mistake"
  },
@@ -130,75 +96,109 @@
   }
  },
  {
-  "t": 26.35,
+  "t": 25.9,
   "sfx": "touch",
-  "label": "tap bottom"
+  "label": "one tap"
  },
  {
-  "t": 28.85,
-  "sfx": "slap",
-  "label": "D title"
- },
- {
-  "t": 31.9,
-  "sfx": "nope",
-  "label": "mistake"
- },
- {
-  "t": 33.25,
-  "sfx": "note",
-  "label": "after",
-  "opts": {
-   "pitch": "A5",
-   "len": 0.7
-  }
- },
- {
-  "t": 35,
-  "sfx": "touch",
-  "label": "add plant"
- },
- {
-  "t": 37.45,
-  "sfx": "slap",
-  "label": "E title"
- },
- {
-  "t": 39.035,
-  "sfx": "touch",
-  "label": "miss"
- },
- {
-  "t": 40.5,
-  "sfx": "nope",
-  "label": "mistake"
- },
- {
-  "t": 41.85,
-  "sfx": "note",
-  "label": "after",
-  "opts": {
-   "pitch": "A5",
-   "len": 0.7
-  }
- },
- {
-  "t": 43.3,
-  "sfx": "touch",
-  "label": "big tap"
- },
- {
-  "t": 43.33,
+  "t": 25.93,
   "sfx": "success",
   "label": "watered"
  },
  {
-  "t": 45.800000000000004,
+  "t": 31.05,
+  "sfx": "slap",
+  "label": "C title"
+ },
+ {
+  "t": 33.375,
+  "sfx": "touch",
+  "label": "reach"
+ },
+ {
+  "t": 34.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 38.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 40.35,
+  "sfx": "touch",
+  "label": "tap bottom"
+ },
+ {
+  "t": 45.05,
+  "sfx": "slap",
+  "label": "D title"
+ },
+ {
+  "t": 48.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 52.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 54.4,
+  "sfx": "touch",
+  "label": "add plant"
+ },
+ {
+  "t": 59.05,
+  "sfx": "slap",
+  "label": "E title"
+ },
+ {
+  "t": 61.125,
+  "sfx": "touch",
+  "label": "miss"
+ },
+ {
+  "t": 62.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 66.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 68.1,
+  "sfx": "touch",
+  "label": "big tap"
+ },
+ {
+  "t": 68.13,
+  "sfx": "success",
+  "label": "watered"
+ },
+ {
+  "t": 72.8,
   "sfx": "flip",
   "label": "end sheet"
  },
  {
-  "t": 46.35,
+  "t": 73.35,
   "sfx": "note",
   "label": "keep it simple",
   "opts": {
@@ -207,7 +207,7 @@
   }
  },
  {
-  "t": 47.5,
+  "t": 75.3,
   "sfx": "motif",
   "label": "signature end"
  }
