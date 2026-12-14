@@ -1,0 +1,395 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Mono;src:url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Ar;src:url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Ar;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-024F,U+2190-21FF}
+@font-face{font-family:Hand;src:url(../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:HandAr;src:url(../node_modules/@fontsource/aref-ruqaa/files/aref-ruqaa-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:HandAr;src:url(../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-024F}
+*{box-sizing:border-box;margin:0;padding:0}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;z-index:50;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.ar{font-family:Ar;font-weight:700;direction:rtl}
+.mono{font-family:Mono;font-weight:600;letter-spacing:2px}
+.paper{background:#FBFBFA;color:#111;box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 30px rgba(0,0,0,.35),0 4px 8px rgba(0,0,0,.25)}
+.strip{padding:10px 34px 16px;font-size:110px;font-weight:700;letter-spacing:-3px;line-height:1;white-space:nowrap}
+.strip.blue{background:#0D99FF;color:#fff}
+.piece{background:#FBFBFA;border-radius:22px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 22px 34px rgba(0,0,0,.38),0 4px 8px rgba(0,0,0,.25);padding:30px 36px;color:#111}
+.tagp{background:#FBFBFA;color:#111;font-size:34px;font-weight:700;padding:14px 26px;border-radius:8px;box-shadow:0 14px 24px rgba(0,0,0,.35);white-space:nowrap}
+.ltag{font-family:Mono;font-weight:600;font-size:40px;padding:12px 26px}
+.hand{font-family:Hand;font-weight:700;color:#EAF4FF;font-size:60px;line-height:1.02;white-space:nowrap}
+.handar{font-family:HandAr;font-weight:700;color:#EAF4FF;font-size:56px;direction:rtl;white-space:nowrap;line-height:1.5;padding-bottom:10px}
+svg.ink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+svg.ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chip{font-size:30px;font-weight:700;padding:14px 26px;border-radius:999px;display:flex;gap:16px;align-items:center;white-space:nowrap}
+.chip.bad{background:#3A2426;color:#FF8A8E}
+.chip.good{background:#12324A;color:#7CC8FF}
+.codep{font-family:Mono;font-weight:600;color:#111;white-space:pre;line-height:1.45}
+.codep .hd{font-size:.62em;color:#6B7280;letter-spacing:2px;margin-bottom:6px}
+.codep .cm{color:#9CA3AF}
+.run{display:inline-flex;align-items:center;height:64px;padding:0 28px;border-radius:32px;background:#0D99FF;color:#fff;font-family:Plex;font-weight:700;font-size:30px}
+.out{margin-top:16px;height:64px;border-radius:12px;background:#F1F2F4;font-family:Mono;font-weight:600;font-size:32px;display:flex;align-items:center;padding:0 22px;color:#111}
+.card{background:#FBFBFA;color:#111;border-radius:18px;padding:30px 36px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 30px rgba(0,0,0,.35)}
+.card .k{font-family:Mono;font-weight:600;font-size:22px;letter-spacing:2px;margin-bottom:12px}
+.card .e{font-size:34px;font-weight:700;line-height:1.25}
+.card .r{font-family:Ar;font-weight:700;font-size:28px;direction:rtl;color:#374151;margin-top:14px;line-height:1.6}
+
+.scr{position:absolute;inset:0;background:#fff;color:#111827;font-family:Plex;overflow:hidden}
+.sb{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;height:54px;font-size:15px;font-weight:600;padding:0 30px;color:#111}
+.isl{width:110px;height:30px;background:#111;border-radius:20px}
+.h1{position:absolute;left:22px;top:92px;font-size:30px;font-weight:700;letter-spacing:-.5px}
+.sub{position:absolute;left:22px;top:136px;font-size:15px;color:#6B7280}
+.row{position:absolute;left:16px;right:16px;height:76px;border-bottom:1px solid #EEF0F2;display:flex;align-items:center;gap:14px}
+.row .pic{width:48px;height:48px;border-radius:12px;background:#E6F4EA;flex:none}
+.row .nm{font-size:18px;font-weight:600}.row .sm{font-size:13px;color:#6B7280;margin-top:2px}
+.wb{margin-left:auto;height:38px;padding:0 16px;border-radius:19px;border:1.5px solid #0D99FF;color:#0D99FF;font-weight:600;font-size:15px;display:flex;align-items:center;white-space:nowrap;flex:none}
+.wb.done{border-color:#D1D5DB;color:#9CA3AF}.wb.fill{background:#0D99FF;color:#fff}
+.row.big .nm{font-size:21px}.row.big .sm{font-size:15px}.row.big .wb{height:50px;padding:0 22px;font-size:18px;border-radius:25px;border-width:2px}.row.big .pic{width:56px;height:56px}
+.tb{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid #E5E7EB;display:flex;justify-content:space-around;padding-top:12px;background:#fff}
+.tb .ti{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#6B7280;font-weight:600}
+.tb .ic{width:24px;height:24px;border:2.2px solid currentColor;border-radius:7px}
+.tb .on{color:#0D99FF}
+.tile{position:absolute;width:108px;height:96px;border-radius:16px;background:#F1F2F4;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#374151}
+.tile i{width:26px;height:26px;border-radius:50%;background:#D5D9DF}
+.wf{position:absolute;background:#E5E7EB;border-radius:10px}
+.menu{position:absolute;left:22px;top:66px;width:30px;height:22px;border-top:3px solid #111;border-bottom:3px solid #111}
+.menu:after{content:'';position:absolute;left:0;right:0;top:6.5px;border-top:3px solid #111}
+.lrow{position:absolute;left:22px;right:22px;height:58px;border-bottom:1px solid #EEF0F2;display:flex;align-items:center;font-size:18px;font-weight:600}
+.lrow:after{content:'›';margin-left:auto;color:#9CA3AF;font-size:26px;font-weight:400}
+.bigbtn{position:absolute;left:22px;right:22px;height:58px;border-radius:14px;background:#0D99FF;color:#fff;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center}
+svg.sink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+svg.sink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.url{position:absolute;left:16px;right:16px;top:54px;height:34px;border-radius:10px;background:#F1F2F4;font-family:Plex;font-size:13px;color:#6B7280;display:flex;align-items:center;justify-content:center}
+.raw{font-family:'Times New Roman','Liberation Serif','DejaVu Serif',serif;color:#000}
+.raw a{color:#0000EE;text-decoration:underline}
+.task{position:absolute;left:22px;right:22px;height:56px;border-bottom:1px solid #EEF0F2;display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600}
+.task i{width:24px;height:24px;border-radius:50%;border:2px solid #C9CED6;flex:none}
+.inp{position:absolute;left:22px;top:350px;width:254px;height:52px;border:1.5px solid #D1D5DB;border-radius:12px;font-size:16px;display:flex;align-items:center;padding:0 14px}
+.addb{position:absolute;left:288px;top:350px;width:80px;height:52px;border-radius:12px;background:#0D99FF;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.drow{position:absolute;left:22px;right:22px;height:46px;border-bottom:1px solid #EEF0F2;display:flex;align-items:center;font-size:17px;font-family:Mono;font-weight:600}
+.drow b{margin-left:auto}
+.bar{position:absolute;bottom:259px;width:36px;border-radius:8px 8px 0 0;background:#C9D3DE;transform-origin:50% 100%}
+
+
+body{background:#111}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:Plex;background:#252E38;color:#fff}
+.scene{position:absolute;inset:0}
+.a{will-change:transform;transform-origin:50% 50%}
+.touch{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.35);border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ripple{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:5px solid #fff}
+.ph-wrap{position:absolute;left:1330px;top:110px;width:441.40000000000003px;height:896.1400000000001px;background:#2A2B2F;border-radius:50.276679841897234px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.ph-in{position:absolute;left:14px;top:14px;width:390px;height:819px;transform:scale(1.06);transform-origin:0 0;border-radius:44px;overflow:hidden;background:#fff}
+.nhand{font-family:Hand;font-weight:700;font-size:54px;line-height:1.02;color:#EAF4FF;width:270px}
+.nhand.red{color:#FF9EA1}
+.nar{font-family:HandAr;font-weight:700;font-size:44px;direction:rtl;color:#EAF4FF;width:290px;text-align:right;line-height:1.5;padding-bottom:10px}
+.nar.red{color:#FF9EA1}
+.end{position:absolute;inset:0;background:#0D99FF}
+</style></head><body><div class="s" id="poster"><div class="scene" id="hook">
+  <div class="a paper strip" id="h0" style="left:80px;top:100px;font-size:100px;transform:rotate(-2.5deg)">WHICH LANGUAGE</div>
+  <div class="a paper strip" id="h1" style="left:150px;top:236px;font-size:84px;transform:rotate(1.2deg)">SHOULD YOU LEARN</div>
+  <div class="a paper strip blue" id="h2" style="left:80px;top:352px;font-size:220px;padding:4px 44px 24px;transform:rotate(-1.5deg)">FIRST?</div>
+  <div class="a paper ar" id="h3" style="left:170px;top:690px;font-size:44px;padding:14px 32px 22px;transform:rotate(1.2deg)">أي لغة برمجة تتعلمها أولًا؟</div>
+  <div class="a piece" id="h4" style="left:1110px;top:330px;width:680px;transform:rotate(1.5deg);padding:26px 30px">
+    <div style="display:flex;align-items:center"><div class="codep" style="font-size:40px"><div class="hd">MAIN.PY</div>print("Hello")</div><div class="run" id="hW" style="margin-left:auto">▶ Run</div></div>
+    <div class="out" id="hO" style="opacity:0">Hello</div></div>
+  <div class="a tagp ltag" id="ht0" style="left:1130px;top:110px;transform:rotate(-6deg)">Python</div><div class="a tagp ltag" id="ht1" style="left:1420px;top:90px;transform:rotate(4deg)">JavaScript</div><div class="a tagp ltag" id="ht2" style="left:1720px;top:250px;transform:rotate(5deg)">HTML</div><div class="a tagp ltag" id="ht3" style="left:1130px;top:720px;transform:rotate(-3deg)">Swift</div><div class="a tagp ltag" id="ht4" style="left:1390px;top:740px;transform:rotate(4deg)">Kotlin</div><div class="a tagp ltag" id="ht5" style="left:1690px;top:720px;transform:rotate(-5deg)">C#</div>
+  <svg class="ink" width="1920" height="1080"><path id="hU" d="M 100 640 C 300 626 520 648 720 630" stroke="#EAF4FF" stroke-width="7"/><path id="hA" d="M 1290 930 C 1360 930 1420 900 1450 850 M 1424 858 L 1452 846 L 1462 878" stroke="#EAF4FF" stroke-width="5"/></svg><div class="a hand" id="hN" style="left:780px;top:880px;transform:rotate(-4deg)">it depends on your goal</div><div class="a handar" id="hNa" style="left:200px;top:870px">الجواب: حسب هدفك</div>
+  <div class="a touch" id="htouch" style="left:0;top:0"></div><div class="a ripple" id="hrip" style="left:0;top:0"></div></div><div class="scene" id="A">
+  <div class="a tagp mono" id="Achip" style="left:110px;top:70px;background:#0D99FF;color:#fff;font-size:28px">GOAL 1 / 5</div>
+  <div class="a paper strip" id="As1" style="left:110px;top:150px;font-size:84px">A WEBSITE?</div>
+  <div class="a paper strip" id="As2" style="left:254.5px;top:262px;font-size:84px">HTML + CSS.</div>
+  <div class="a paper ar" id="As3" style="right:910px;top:384px;font-size:40px;padding:14px 30px 22px">تريد موقعًا؟ ابدأ بـHTML وCSS.</div>
+  
+    <div class="a card" id="Ak1" style="left:110px;top:560px;width:860px"><div class="k" style="color:#E5484D">BEGINNER MISTAKE · الخطأ الشائع</div><div class="e">Jumping into a big framework before you know HTML and CSS.</div><div class="r">القفز إلى إطار عمل كبير قبل فهم HTML وCSS.</div></div>
+    <div class="a card" id="Ak2" style="left:110px;top:560px;width:860px"><div class="k" style="color:#0D99FF">DO THIS · افعل هذا</div><div class="e">Build one simple page with HTML and CSS. Then add JavaScript to make it move.</div><div class="r">ابنِ صفحة بسيطة بـHTML وCSS، ثم أضف JavaScript لتصبح تفاعلية.</div></div>
+  <div class="a" id="Aph" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="ph-wrap"><div class="ph-in">
+      <div id="AB" style="position:absolute;inset:0;z-index:0"><div class="scr raw"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="url">index.html</div>
+      <div id="Ar0" style="position:absolute;left:18px;top:110px;font-size:34px;font-weight:700">Sunny Café</div>
+      <div id="Ar1" style="position:absolute;left:18px;top:164px;font-size:17px">Fresh coffee and cakes, every day.</div>
+      <div id="Ar2" style="position:absolute;left:18px;top:200px;font-size:17px;line-height:30px">• <a>Menu</a><br>• <a>Hours</a><br>• <a>Contact</a></div>
+      <div id="Ar3" style="position:absolute;left:18px;top:310px;font-family:Arial,sans-serif;font-size:14px;padding:2px 8px;border:1px solid #767676;background:#EFEFEF;border-radius:3px">Order now</div>
+      <div id="Ar4" style="position:absolute;left:18px;top:350px;font-size:13px">© Sunny Café</div>
+      <svg class="sink" width="390" height="819"><path id="Abi" d="M 10 104 C 160 92 300 96 372 110 C 384 200 380 330 366 386 C 260 396 100 398 12 384 C 2 300 2 180 12 112" stroke="#E5484D" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="AA" style="position:absolute;inset:0;z-index:1"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="url">index.html</div>
+      <div id="Ae0" style="position:absolute;left:22px;right:22px;top:104px;display:flex;align-items:center;font-size:20px;font-weight:700">Sunny Café<span style="margin-left:auto;font-size:15px;color:#6B7280;font-weight:600">Menu</span></div>
+      <div id="Ae1" style="position:absolute;left:16px;right:16px;top:146px;height:200px;border-radius:20px;background:#EAF4FF;padding:26px 22px">
+        <div style="font-size:29px;font-weight:700;line-height:1.1;letter-spacing:-.5px">Fresh coffee,<br>every day.</div><div style="font-size:15px;color:#4B5563;margin-top:12px">Cakes baked each morning.</div></div>
+      <div id="Ae2" style="position:absolute;left:16px;top:362px;width:171px;height:130px;border-radius:18px;background:#DDEBE1;display:flex;align-items:flex-end;padding:14px;font-weight:700">Cakes</div>
+      <div id="Ae3" style="position:absolute;left:203px;top:362px;width:171px;height:130px;border-radius:18px;background:#DCE7F5;display:flex;align-items:flex-end;padding:14px;font-weight:700">Coffee</div>
+      <div class="bigbtn" id="Ae4" style="top:520px">Order now</div>
+      <svg class="sink" width="390" height="819"><path id="Agi" d="M 14 516 C 120 504 300 504 376 518 C 390 540 386 576 360 584 C 240 592 90 592 20 582 C 6 566 6 534 20 518" stroke="#0D99FF" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="Abar" style="position:absolute;z-index:2;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.35)"></div>
+    </div></div></div>
+  <div class="a chip bad" id="Abad" style="left:1040px;top:120px">BEFORE <span class="ar" style="font-size:30px">قبل</span></div>
+  <div class="a chip good" id="Agood" style="left:1040px;top:120px">AFTER <span class="ar" style="font-size:30px">بعد</span></div>
+  <div class="a nhand red" id="Anb" style="left:1034px;top:230px">just HTML:<br>raw text</div>
+  <div class="a nar red" id="Anba" style="left:1014px;top:440px">نص خام بلا تنسيق</div>
+  <div class="a nhand" id="Ang" style="left:1034px;top:230px">HTML builds,<br>CSS styles</div>
+  <div class="a nar" id="Anga" style="left:1014px;top:440px">البنية بـHTML والشكل بـCSS</div>
+  <div class="a piece" id="Acd" style="left:1030px;top:600px;padding:18px 22px;border-radius:16px"><div class="codep" style="font-size:20px"><div class="hd">HTML + CSS</div>&lt;h1&gt;Sunny Café&lt;/h1&gt;
+h1 { color: blue; }</div></div>
+  <div class="a touch" id="Atouch" style="left:0;top:0"></div><div class="a ripple" id="Arip" style="left:0;top:0"></div>
+</div><div class="scene" id="B">
+  <div class="a tagp mono" id="Bchip" style="left:110px;top:70px;background:#0D99FF;color:#fff;font-size:28px">GOAL 2 / 5</div>
+  <div class="a paper strip" id="Bs1" style="left:110px;top:150px;font-size:84px">A WEB APP?</div>
+  <div class="a paper strip" id="Bs2" style="left:246px;top:262px;font-size:84px">JAVASCRIPT.</div>
+  <div class="a paper ar" id="Bs3" style="right:910px;top:384px;font-size:40px;padding:14px 30px 22px">تطبيق ويب؟ ابدأ بـJavaScript.</div>
+  
+    <div class="a card" id="Bk1" style="left:110px;top:560px;width:860px"><div class="k" style="color:#E5484D">BEGINNER MISTAKE · الخطأ الشائع</div><div class="e">Starting with TypeScript before plain JavaScript.</div><div class="r">البدء بـTypeScript قبل JavaScript العادية.</div></div>
+    <div class="a card" id="Bk2" style="left:110px;top:560px;width:860px"><div class="k" style="color:#0D99FF">DO THIS · افعل هذا</div><div class="e">Learn JavaScript first and build a small app. Then move to TypeScript.</div><div class="r">تعلّم JavaScript أولًا وابنِ تطبيقًا صغيرًا، ثم انتقل إلى TypeScript.</div></div>
+  <div class="a" id="Bph" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="ph-wrap"><div class="ph-in">
+      <div id="BB" style="position:absolute;inset:0;z-index:0"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="url">index.html</div><div class="h1" style="top:108px">My tasks</div>
+      <div class="task" style="top:164px"><i></i>Buy coffee beans</div><div class="task" style="top:220px"><i></i>Clean the counter</div>
+      <div class="inp">Water the plants</div><div class="addb" id="Bbb">Add</div>
+      <svg class="sink" width="390" height="819"><path id="Bbi" d="M 276 344 C 320 330 382 334 384 376 C 386 412 330 414 296 410 C 270 406 266 370 280 348" stroke="#E5484D" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="BA" style="position:absolute;inset:0;z-index:1"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="url">index.html</div><div class="h1" style="top:108px">My tasks</div>
+      <div class="task" style="top:164px"><i></i>Buy coffee beans</div><div class="task" style="top:220px"><i></i>Clean the counter</div>
+      <div class="task" id="Bnw" style="top:276px;background:#EAF4FF;border-radius:10px;padding-left:10px;left:12px;right:12px"><i style="border-color:#0D99FF"></i>Water the plants</div>
+      <div class="inp"><span id="Bin">Water the plants</span></div><div class="addb" id="Bab">Add</div>
+      <svg class="sink" width="390" height="819"><path id="Bgi" d="M 8 274 C 120 262 300 262 382 274 C 392 292 390 330 372 336 C 240 344 90 344 12 334 C 2 318 2 290 14 276" stroke="#0D99FF" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="Bbar" style="position:absolute;z-index:2;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.35)"></div>
+    </div></div></div>
+  <div class="a chip bad" id="Bbad" style="left:1040px;top:120px">BEFORE <span class="ar" style="font-size:30px">قبل</span></div>
+  <div class="a chip good" id="Bgood" style="left:1040px;top:120px">AFTER <span class="ar" style="font-size:30px">بعد</span></div>
+  <div class="a nhand red" id="Bnb" style="left:1034px;top:230px">the button<br>does nothing</div>
+  <div class="a nar red" id="Bnba" style="left:1014px;top:440px">الزر لا يفعل شيئًا</div>
+  <div class="a nhand" id="Bng" style="left:1034px;top:230px">JavaScript<br>makes it work</div>
+  <div class="a nar" id="Bnga" style="left:1014px;top:440px">جافاسكريبت تجعله يعمل</div>
+  <div class="a piece" id="Bcd" style="left:1030px;top:600px;padding:18px 22px;border-radius:16px"><div class="codep" style="font-size:20px"><div class="hd">JAVASCRIPT</div>btn.onclick = () =&gt;
+  addTask(text);
+<span class="cm">// then: TypeScript</span></div></div>
+  <div class="a touch" id="Btouch" style="left:0;top:0"></div><div class="a ripple" id="Brip" style="left:0;top:0"></div>
+</div><div class="scene" id="C">
+  <div class="a tagp mono" id="Cchip" style="left:110px;top:70px;background:#0D99FF;color:#fff;font-size:28px">GOAL 3 / 5</div>
+  <div class="a paper strip" id="Cs1" style="left:110px;top:150px;font-size:84px">A MOBILE APP?</div>
+  <div class="a paper strip" id="Cs2" style="left:135.5px;top:262px;font-size:76px">SWIFT OR KOTLIN.</div>
+  <div class="a paper ar" id="Cs3" style="right:910px;top:384px;font-size:40px;padding:14px 30px 22px">تطبيق للهاتف؟ اختر Swift أو Kotlin.</div>
+  
+    <div class="a card" id="Ck1" style="left:110px;top:560px;width:860px"><div class="k" style="color:#E5484D">BEGINNER MISTAKE · الخطأ الشائع</div><div class="e">Learning Swift and Kotlin at the same time.</div><div class="r">تعلّم Swift وKotlin في الوقت نفسه.</div></div>
+    <div class="a card" id="Ck2" style="left:110px;top:560px;width:860px"><div class="k" style="color:#0D99FF">DO THIS · افعل هذا</div><div class="e">Pick your phone: Swift for iPhone, Kotlin for Android. For both at once, Flutter or React Native.</div><div class="r">اختر هاتفك: Swift للآيفون وKotlin لأندرويد. وللاثنين معًا: Flutter أو React Native.</div></div>
+  <div class="a" id="Cph" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="ph-wrap"><div class="ph-in">
+      <div id="CB" style="position:absolute;inset:0;z-index:0"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="url">sunny-cafe.html</div>
+      <div id="Cdk" style="position:absolute;left:14px;top:100px;width:1000px;height:1240px;transform:scale(.362);transform-origin:0 0;font-family:Plex">
+        <div style="display:flex;align-items:center;height:90px;border-bottom:2px solid #E5E7EB;font-size:34px;font-weight:700">Sunny Café
+          <span style="margin-left:auto;display:flex;gap:40px;font-size:24px;font-weight:600;color:#374151"><span>Menu</span><span>Hours</span><span>Gift cards</span><span>Contact</span><span>Log in</span></span></div>
+        <div style="display:flex;gap:40px;margin-top:50px"><div style="flex:1"><div style="font-size:64px;font-weight:700;line-height:1.05">Fresh coffee,<br>every day.</div>
+          <div style="font-size:24px;color:#6B7280;margin-top:20px">Cakes baked each morning. Order online and pick up in five minutes.</div>
+          <div style="display:inline-block;margin-top:30px;padding:16px 30px;background:#0D99FF;color:#fff;font-size:24px;font-weight:700;border-radius:10px">Order now</div></div>
+          <div style="width:420px;height:320px;border-radius:24px;background:#DDEBE1"></div></div>
+        <div style="display:flex;gap:30px;margin-top:60px"><div style="flex:1;height:300px;border-radius:20px;background:#F1F2F4;padding:24px;font-size:28px;font-weight:700">Coffee<div style="font-size:20px;font-weight:400;color:#6B7280;margin-top:10px">See all coffee on our menu page.</div></div><div style="flex:1;height:300px;border-radius:20px;background:#F1F2F4;padding:24px;font-size:28px;font-weight:700">Cakes<div style="font-size:20px;font-weight:400;color:#6B7280;margin-top:10px">See all cakes on our menu page.</div></div><div style="flex:1;height:300px;border-radius:20px;background:#F1F2F4;padding:24px;font-size:28px;font-weight:700">Tea<div style="font-size:20px;font-weight:400;color:#6B7280;margin-top:10px">See all tea on our menu page.</div></div></div>
+        <div style="margin-top:60px;height:200px;border-radius:20px;background:#F1F2F4"></div></div>
+      <svg class="sink" width="390" height="819"><path id="Cbi" d="M 200 104 C 280 94 380 96 386 116 C 390 140 320 146 260 144 C 210 142 190 130 196 112" stroke="#E5484D" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="CA" style="position:absolute;inset:0;z-index:1"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+      <div id="Ce0" class="h1" style="top:70px;font-size:34px">Café</div>
+      <div id="Ce1" style="position:absolute;left:16px;right:16px;top:124px;height:40px;border-radius:12px;background:#F1F2F4;font-size:16px;color:#9CA3AF;display:flex;align-items:center;padding:0 14px">Search</div>
+      <div class="lrow" id="Cl0" style="top:186px;height:64px;left:16px;right:16px;padding:0 10px;border-radius:12px"><div style="width:40px;height:40px;border-radius:10px;background:#DCE7F5;margin-right:14px"></div>Coffee</div><div class="lrow" id="Cl1" style="top:250px;height:64px;left:16px;right:16px;padding:0 10px;border-radius:12px"><div style="width:40px;height:40px;border-radius:10px;background:#DDEBE1;margin-right:14px"></div>Cakes</div><div class="lrow" id="Cl2" style="top:314px;height:64px;left:16px;right:16px;padding:0 10px;border-radius:12px"><div style="width:40px;height:40px;border-radius:10px;background:#F1F2F4;margin-right:14px"></div>Tea</div>
+      <div id="Ce2" style="position:absolute;left:16px;right:16px;top:400px;height:150px;border-radius:18px;background:#EAF4FF;padding:20px;font-size:20px;font-weight:700">Today's cake<div style="font-size:15px;font-weight:400;color:#4B5563;margin-top:6px">Lemon sponge</div></div>
+      <div id="Ce3"><div class="tb"><div class="ti on"><div class="ic"></div>Home</div><div class="ti"><div class="ic"></div>Menu</div><div class="ti"><div class="ic"></div>Orders</div></div></div>
+      <svg class="sink" width="390" height="819"><path id="Cgi" d="M 6 736 C 120 722 300 722 384 734 C 392 760 392 800 380 812 C 260 820 100 820 10 812 C 2 790 0 756 10 738" stroke="#0D99FF" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="Cbar" style="position:absolute;z-index:2;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.35)"></div>
+    </div></div></div>
+  <div class="a chip bad" id="Cbad" style="left:1040px;top:120px">BEFORE <span class="ar" style="font-size:30px">قبل</span></div>
+  <div class="a chip good" id="Cgood" style="left:1040px;top:120px">AFTER <span class="ar" style="font-size:30px">بعد</span></div>
+  <div class="a nhand red" id="Cnb" style="left:1034px;top:230px">a website<br>squeezed in</div>
+  <div class="a nar red" id="Cnba" style="left:1014px;top:440px">موقع محشور في الشاشة</div>
+  <div class="a nhand" id="Cng" style="left:1034px;top:230px">a real app:<br>Swift or Kotlin</div>
+  <div class="a nar" id="Cnga" style="left:1014px;top:440px">تطبيق حقيقي بلغة الهاتف</div>
+  <div class="a piece" id="Ccd" style="left:1030px;top:600px;padding:18px 22px;border-radius:16px"><div class="codep" style="font-size:20px"><div class="hd">SWIFT</div>Text("Sunny Café")
+.font(.largeTitle)
+<span class="cm">// both: Flutter</span></div></div>
+  <div class="a touch" id="Ctouch" style="left:0;top:0"></div><div class="a ripple" id="Crip" style="left:0;top:0"></div>
+</div><div class="scene" id="D">
+  <div class="a tagp mono" id="Dchip" style="left:110px;top:70px;background:#0D99FF;color:#fff;font-size:28px">GOAL 4 / 5</div>
+  <div class="a paper strip" id="Ds1" style="left:110px;top:150px;font-size:84px">DATA OR AI?</div>
+  <div class="a paper strip" id="Ds2" style="left:297px;top:262px;font-size:84px">PYTHON.</div>
+  <div class="a paper ar" id="Ds3" style="right:910px;top:384px;font-size:40px;padding:14px 30px 22px">بيانات أو ذكاء اصطناعي؟ ابدأ ببايثون.</div>
+  
+    <div class="a card" id="Dk1" style="left:110px;top:560px;width:860px"><div class="k" style="color:#E5484D">BEGINNER MISTAKE · الخطأ الشائع</div><div class="e">Collecting courses without ever touching real data.</div><div class="r">جمع الدورات دون لمس بيانات حقيقية.</div></div>
+    <div class="a card" id="Dk2" style="left:110px;top:560px;width:860px"><div class="k" style="color:#0D99FF">DO THIS · افعل هذا</div><div class="e">Learn the Python basics, then answer one real question with a small table of data.</div><div class="r">تعلّم أساسيات بايثون، ثم أجب عن سؤال حقيقي باستخدام جدول بيانات صغير.</div></div>
+  <div class="a" id="Dph" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="ph-wrap"><div class="ph-in">
+      <div id="DB" style="position:absolute;inset:0;z-index:0"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="h1">Orders</div><div class="sub">This week</div>
+      <div class="drow" id="Dr0" style="top:170px">Mon<b>12</b></div><div class="drow" id="Dr1" style="top:216px">Tue<b>18</b></div><div class="drow" id="Dr2" style="top:262px">Wed<b>9</b></div><div class="drow" id="Dr3" style="top:308px">Thu<b>22</b></div><div class="drow" id="Dr4" style="top:354px">Fri<b>30</b></div><div class="drow" id="Dr5" style="top:400px">Sat<b>41</b></div><div class="drow" id="Dr6" style="top:446px">Sun<b>35</b></div>
+      <svg class="sink" width="390" height="819"><path id="Dbi" d="M 12 168 C 140 154 300 156 380 168 C 392 280 392 420 378 498 C 260 510 100 510 14 498 C 2 400 2 260 12 172" stroke="#E5484D" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="DA" style="position:absolute;inset:0;z-index:1"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="h1">Orders</div><div class="sub" id="Dhl">Busiest day: <b style="color:#0D99FF">Saturday</b></div>
+      <div style="position:absolute;left:22px;right:22px;top:560px;border-top:2px solid #E5E7EB"></div>
+      <div class="bar" id="Db0" style="left:30px;height:84px"></div><div style="position:absolute;left:24px;width:48px;top:572px;text-align:center;font-size:13px;font-weight:600;color:#6B7280">Mon</div><div class="bar" id="Db1" style="left:78px;height:126px"></div><div style="position:absolute;left:72px;width:48px;top:572px;text-align:center;font-size:13px;font-weight:600;color:#6B7280">Tue</div><div class="bar" id="Db2" style="left:126px;height:63px"></div><div style="position:absolute;left:120px;width:48px;top:572px;text-align:center;font-size:13px;font-weight:600;color:#6B7280">Wed</div><div class="bar" id="Db3" style="left:174px;height:154px"></div><div style="position:absolute;left:168px;width:48px;top:572px;text-align:center;font-size:13px;font-weight:600;color:#6B7280">Thu</div><div class="bar" id="Db4" style="left:222px;height:210px"></div><div style="position:absolute;left:216px;width:48px;top:572px;text-align:center;font-size:13px;font-weight:600;color:#6B7280">Fri</div><div class="bar" id="Db5" style="left:270px;height:287px;background:#0D99FF"></div><div style="position:absolute;left:264px;width:48px;top:572px;text-align:center;font-size:13px;font-weight:600;color:#6B7280">Sat</div><div class="bar" id="Db6" style="left:318px;height:245px"></div><div style="position:absolute;left:312px;width:48px;top:572px;text-align:center;font-size:13px;font-weight:600;color:#6B7280">Sun</div>
+      <svg class="sink" width="390" height="819"><path id="Dgi" d="M 262 250 C 280 238 318 240 324 262 C 330 380 328 520 318 600 C 300 612 270 612 260 598 C 252 480 252 360 260 256" stroke="#0D99FF" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="Dbar" style="position:absolute;z-index:2;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.35)"></div>
+    </div></div></div>
+  <div class="a chip bad" id="Dbad" style="left:1040px;top:120px">BEFORE <span class="ar" style="font-size:30px">قبل</span></div>
+  <div class="a chip good" id="Dgood" style="left:1040px;top:120px">AFTER <span class="ar" style="font-size:30px">بعد</span></div>
+  <div class="a nhand red" id="Dnb" style="left:1034px;top:230px">numbers...<br>so what?</div>
+  <div class="a nar red" id="Dnba" style="left:1014px;top:440px">أرقام... وماذا بعد؟</div>
+  <div class="a nhand" id="Dng" style="left:1034px;top:230px">Python turns<br>data into<br>answers</div>
+  <div class="a nar" id="Dnga" style="left:1014px;top:440px">بايثون تحوّل الأرقام إلى إجابات</div>
+  <div class="a piece" id="Dcd" style="left:1030px;top:600px;padding:18px 22px;border-radius:16px"><div class="codep" style="font-size:20px"><div class="hd">PYTHON</div>import pandas as pd
+orders.plot.bar()</div></div>
+  <div class="a touch" id="Dtouch" style="left:0;top:0"></div><div class="a ripple" id="Drip" style="left:0;top:0"></div>
+</div><div class="scene" id="E">
+  <div class="a tagp mono" id="Echip" style="left:110px;top:70px;background:#0D99FF;color:#fff;font-size:28px">GOAL 5 / 5</div>
+  <div class="a paper strip" id="Es1" style="left:110px;top:150px;font-size:84px">A GAME?</div>
+  <div class="a paper strip" id="Es2" style="left:254.5px;top:262px;font-size:84px">C# + UNITY.</div>
+  <div class="a paper ar" id="Es3" style="right:910px;top:384px;font-size:40px;padding:14px 30px 22px">لعبة؟ ابدأ بـ⁦C#⁩ مع Unity.</div>
+  
+    <div class="a card" id="Ek1" style="left:110px;top:560px;width:860px"><div class="k" style="color:#E5484D">BEGINNER MISTAKE · الخطأ الشائع</div><div class="e">Dreaming of a huge game as your very first project.</div><div class="r">الحلم بلعبة ضخمة كمشروعك الأول.</div></div>
+    <div class="a card" id="Ek2" style="left:110px;top:560px;width:860px"><div class="k" style="color:#0D99FF">DO THIS · افعل هذا</div><div class="e">Make one tiny game with C# and Unity: one character, one jump, one goal.</div><div class="r">اصنع لعبة صغيرة جدًا بـ⁦C#⁩ وUnity: شخصية واحدة، قفزة واحدة، هدف واحد.</div></div>
+  <div class="a" id="Eph" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="ph-wrap"><div class="ph-in">
+      <div id="EB" style="position:absolute;inset:0;z-index:0"><div class="scr" style="background:#EAF4FF"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+    <div style="position:absolute;left:22px;top:70px;font-family:Mono;font-weight:600;font-size:18px;color:#374151">Score <span id="Ebsc">0</span></div>
+    <div style="position:absolute;left:250px;top:120px;width:90px;height:34px;border-radius:17px;background:#fff"></div>
+    <div style="position:absolute;left:60px;top:200px;width:120px;height:40px;border-radius:20px;background:#fff"></div>
+    <div style="position:absolute;left:0;right:0;top:560px;bottom:0;background:#C9D3DE"></div>
+    <div style="position:absolute;left:0;right:0;top:560px;height:8px;background:#AEBBC9"></div>
+    <div id="Ebbox" style="position:absolute;left:250px;top:500px;width:50px;height:60px;border-radius:6px;background:#6B7280"></div>
+    
+    <div id="Ebch" style="position:absolute;left:90px;top:496px;width:64px;height:64px;border-radius:16px;background:#0D99FF">
+      <i style="position:absolute;left:34px;top:18px;width:10px;height:10px;border-radius:50%;background:#fff"></i><i style="position:absolute;left:50px;top:18px;width:10px;height:10px;border-radius:50%;background:#fff"></i></div>
+    <div id="Ebjb" style="position:absolute;left:280px;top:660px;width:84px;height:84px;border-radius:50%;background:#374151;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center">Jump</div><svg class="sink" width="390" height="819"><path id="Ebi" d="M 78 486 C 110 472 168 474 172 500 C 176 540 160 572 122 574 C 88 576 72 552 74 520 C 74 504 76 494 86 488" stroke="#E5484D" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="EA" style="position:absolute;inset:0;z-index:1"><div class="scr" style="background:#EAF4FF"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+    <div style="position:absolute;left:22px;top:70px;font-family:Mono;font-weight:600;font-size:18px;color:#374151">Score <span id="Easc">0</span></div>
+    <div style="position:absolute;left:250px;top:120px;width:90px;height:34px;border-radius:17px;background:#fff"></div>
+    <div style="position:absolute;left:60px;top:200px;width:120px;height:40px;border-radius:20px;background:#fff"></div>
+    <div style="position:absolute;left:0;right:0;top:560px;bottom:0;background:#C9D3DE"></div>
+    <div style="position:absolute;left:0;right:0;top:560px;height:8px;background:#AEBBC9"></div>
+    <div id="Eabox" style="position:absolute;left:250px;top:500px;width:50px;height:60px;border-radius:6px;background:#6B7280"></div>
+    
+    <div id="Each" style="position:absolute;left:90px;top:496px;width:64px;height:64px;border-radius:16px;background:#0D99FF">
+      <i style="position:absolute;left:34px;top:18px;width:10px;height:10px;border-radius:50%;background:#fff"></i><i style="position:absolute;left:50px;top:18px;width:10px;height:10px;border-radius:50%;background:#fff"></i></div>
+    <div id="Eajb" style="position:absolute;left:280px;top:660px;width:84px;height:84px;border-radius:50%;background:#374151;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center">Jump</div><svg class="sink" width="390" height="819"><path id="Egi" d="M 262 650 C 300 636 378 640 382 690 C 386 744 340 762 310 760 C 270 758 256 720 258 690 C 258 670 262 658 270 652" stroke="#0D99FF" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="Ebar" style="position:absolute;z-index:2;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.35)"></div>
+    </div></div></div>
+  <div class="a chip bad" id="Ebad" style="left:1040px;top:120px">BEFORE <span class="ar" style="font-size:30px">قبل</span></div>
+  <div class="a chip good" id="Egood" style="left:1040px;top:120px">AFTER <span class="ar" style="font-size:30px">بعد</span></div>
+  <div class="a nhand red" id="Enb" style="left:1034px;top:230px">just a<br>picture</div>
+  <div class="a nar red" id="Enba" style="left:1014px;top:440px">مجرد صورة ثابتة</div>
+  <div class="a nhand" id="Eng" style="left:1034px;top:230px">C# makes<br>it move</div>
+  <div class="a nar" id="Enga" style="left:1014px;top:440px">لغة ⁦C#⁩ تجعلها تتحرك</div>
+  <div class="a piece" id="Ecd" style="left:1030px;top:600px;padding:18px 22px;border-radius:16px"><div class="codep" style="font-size:20px"><div class="hd">C#</div>void Jump() {
+  body.AddForce(up);
+}</div></div>
+  <div class="a touch" id="Etouch" style="left:0;top:0"></div><div class="a ripple" id="Erip" style="left:0;top:0"></div>
+</div><div class="scene" id="chk"><div class="a piece" id="chkP" style="left:200px;top:70px;width:1520px;height:940px;padding:50px 70px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="mono" style="font-size:30px;color:#6B7280">YOUR FIRST LANGUAGE · BY GOAL</div><div class="ar" style="font-size:38px;color:#374151">لغتك الأولى حسب هدفك</div></div>
+  <div style="display:flex;align-items:center;gap:30px;margin-top:30px;height:112px;border-bottom:2px solid #EEF0F2">
+    <div style="width:60px;height:60px;border:4px solid #C9CED6;border-radius:14px;flex:none;position:relative"><svg class="ink" width="90" height="90" style="left:-10px;top:-18px"><path id="ck0" d="M 16 50 L 38 72 L 86 14" stroke="#0D99FF" stroke-width="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+    <div style="flex:1"><div style="font-size:38px;font-weight:700;white-space:nowrap">A website <span style="color:#0D99FF">→ HTML + CSS, then JavaScript</span></div><div class="ar" style="font-size:27px;color:#374151;white-space:nowrap;text-align:right;margin-top:-4px">موقع ويب ← HTML وCSS، ثم JavaScript</div></div></div><div style="display:flex;align-items:center;gap:30px;margin-top:12px;height:112px;border-bottom:2px solid #EEF0F2">
+    <div style="width:60px;height:60px;border:4px solid #C9CED6;border-radius:14px;flex:none;position:relative"><svg class="ink" width="90" height="90" style="left:-10px;top:-18px"><path id="ck1" d="M 16 50 L 38 72 L 86 14" stroke="#0D99FF" stroke-width="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+    <div style="flex:1"><div style="font-size:38px;font-weight:700;white-space:nowrap">A web app <span style="color:#0D99FF">→ JavaScript, then TypeScript</span></div><div class="ar" style="font-size:27px;color:#374151;white-space:nowrap;text-align:right;margin-top:-4px">تطبيق ويب ← JavaScript، ثم TypeScript</div></div></div><div style="display:flex;align-items:center;gap:30px;margin-top:12px;height:112px;border-bottom:2px solid #EEF0F2">
+    <div style="width:60px;height:60px;border:4px solid #C9CED6;border-radius:14px;flex:none;position:relative"><svg class="ink" width="90" height="90" style="left:-10px;top:-18px"><path id="ck2" d="M 16 50 L 38 72 L 86 14" stroke="#0D99FF" stroke-width="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+    <div style="flex:1"><div style="font-size:38px;font-weight:700;white-space:nowrap">A mobile app <span style="color:#0D99FF">→ Swift or Kotlin (both: Flutter)</span></div><div class="ar" style="font-size:27px;color:#374151;white-space:nowrap;text-align:right;margin-top:-4px">تطبيق للهاتف ← Swift أو Kotlin، وللاثنين Flutter</div></div></div><div style="display:flex;align-items:center;gap:30px;margin-top:12px;height:112px;border-bottom:2px solid #EEF0F2">
+    <div style="width:60px;height:60px;border:4px solid #C9CED6;border-radius:14px;flex:none;position:relative"><svg class="ink" width="90" height="90" style="left:-10px;top:-18px"><path id="ck3" d="M 16 50 L 38 72 L 86 14" stroke="#0D99FF" stroke-width="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+    <div style="flex:1"><div style="font-size:38px;font-weight:700;white-space:nowrap">Data and AI <span style="color:#0D99FF">→ Python</span></div><div class="ar" style="font-size:27px;color:#374151;white-space:nowrap;text-align:right;margin-top:-4px">البيانات والذكاء الاصطناعي ← بايثون</div></div></div><div style="display:flex;align-items:center;gap:30px;margin-top:12px;height:112px;border-bottom:2px solid #EEF0F2">
+    <div style="width:60px;height:60px;border:4px solid #C9CED6;border-radius:14px;flex:none;position:relative"><svg class="ink" width="90" height="90" style="left:-10px;top:-18px"><path id="ck4" d="M 16 50 L 38 72 L 86 14" stroke="#0D99FF" stroke-width="9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+    <div style="flex:1"><div style="font-size:38px;font-weight:700;white-space:nowrap">A game <span style="color:#0D99FF">→ C# with Unity</span></div><div class="ar" style="font-size:27px;color:#374151;white-space:nowrap;text-align:right;margin-top:-4px">لعبة ← ⁦C#⁩ مع Unity</div></div></div>
+  <div id="rule" style="margin-top:34px;display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:44px;font-weight:700">One goal. One language. One project.</div><div class="ar" style="font-size:36px">هدف واحد. لغة واحدة. مشروع واحد.</div></div>
+</div></div><div class="a end" id="end" style="left:0;top:0;width:1920px;height:1080px">
+  <div class="a" id="e1" style="left:150px;top:250px;font-size:170px;font-weight:700;letter-spacing:-5px;line-height:1">Keep it<br>simple.</div>
+  <div class="a ar" id="e2" style="left:150px;top:640px;font-size:84px">اجعلها بسيطة.</div>
+  <div class="a" id="e3" style="left:1120px;top:420px;font-size:52px;font-weight:600;width:680px">Follow for more UI/UX tutorials</div>
+  <div class="a ar" id="e4" style="left:1120px;top:590px;width:680px;font-size:48px;text-align:right">تابعني لمزيد من دروس UI/UX</div></div><div class="grain"></div></div><script>
+const W=1920,H=1080,OX=1344,OY=124,S=1.06,LD=31,PH={"ti":0.1,"pin":0.5,"chip":1.1,"b0":1.4,"ring":5.2,"rnote":5.6,"card1":6.6,"wipe":14,"a0":14.8,"gink":16.2,"gnote":16.6,"card2":15.6,"out":30},T0=[2.8,33.8,64.8,95.8,126.8],L9=false;
+const CHK0=157.8,CHK1=177.8,END0=177.8,HF=2.25,HT=1.3;
+const sx=x=>OX+x*S, sy=y=>OY+y*S, EX=[OX+390*S*.75,H+80];
+const $=id=>document.getElementById(id);
+const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const P=(t,a,b)=>C((t-a)/(b-a));
+const eo=p=>1-Math.pow(1-p,3), ei=p=>p*p*p, eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const spr=(t,k=8,w=13)=>t<=0?0:1-Math.exp(-k*t)*Math.cos(w*t);
+function T(id,o){const e=typeof id==='string'?$(id):id;if(!e)return;const{x=0,y=0,r=0,s=1,op=1}=o;e.style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+s+')';e.style.opacity=op;}
+function draw(id,p){const e=$(id);if(!e)return;e.style.strokeDashoffset=1-C(p);e.style.visibility=p>0?'visible':'hidden';}
+function reveal(id,p,rtl){const v=(1-C(p))*100;$(id).style.clipPath=rtl?'inset(0 0 0 '+v+'%)':'inset(0 '+v+'% 0 0)';}
+function show(id,on){const e=$(id);if(e)e.style.display=on?'':'none';}
+const sway=(t,i,amp=0.7)=>({r:Math.sin(t*1.4+i*1.7)*amp,y:Math.sin(t*1.1+i*2.3)*4});
+function drop(id,t,a,base,i,dy=-560){const p=spr(t-a);const w=sway(t,i);T(id,{y:dy*(1-p)+w.y*p,r:base+14*(1-p)*(i%2?1:-1)+w.r*p,op:t<a?0:1});}
+function fly(id,t,a,base,i,dx,dy){const p=ei(P(t,a,a+.6));const w=sway(t,i);T(id,{x:dx*p,y:w.y+dy*p,r:base+w.r+(dx>0?50:-50)*p,op:1});}
+function lift(id,t,a,base,i){const p=ei(P(t,a,a+.5));const w=sway(t,i);T(id,{y:w.y-1100*p,r:base+w.r+(i%2?20:-20)*p});}
+function touch(P0,t,path){
+  const th=$(P0+'touch'),rp=$(P0+'rip');if(t<path[0][0]-.25||t>path[path.length-1][0]+.4){th.style.opacity=0;rp.style.opacity=0;return;}
+  let x=path[0][1],y=path[0][2];for(let i=0;i<path.length-1;i++){const[a,x0,y0]=path[i],[b,x1,y1]=path[i+1];if(t>=a&&t<=b){const p=eio(P(t,a,b));x=x0+(x1-x0)*p;y=y0+(y1-y0)*p;}if(t>b){x=x1;y=y1;}}
+  const fin=P(t,path[0][0]-.25,path[0][0]),fout=1-P(t,path[path.length-1][0]+.1,path[path.length-1][0]+.4);
+  let s=1;path.forEach(q=>{if(q[3]){const d=t-q[0];if(d>-.12&&d<.18)s=Math.min(s,.78+.22*Math.abs(d<0?d/.12:d/.18));}});
+  T(th,{x,y,s,op:Math.min(fin,fout)});
+  let rs=0,ro=0;path.forEach(q=>{if(q[3]){const d=t-q[0];if(d>=0&&d<.5){rs=1+2.2*eo(d/.5);ro=1-d/.5;}}});T(rp,{x,y,s:rs,op:ro});
+}
+const tapsIn=(u,a,b,n,lead=.2)=>Array.from({length:n},(_,j)=>a+lead+j*((b-a-lead*2)/Math.max(1,n-1)));
+const press=(t,taps)=>{let s=1;taps.forEach(x=>{const d=t-x;if(d>-.08&&d<.25)s=Math.min(s,.9+.1*Math.abs(d<0?d/.08:d/.25));});return s;};
+const tapPath=(taps,x,y)=>taps.flatMap((q,j)=>[[q-.45,EX[0],EX[1],0],[q,x,y,1],[q+.45,EX[0],EX[1],0]]).filter((q,j,a)=>true);
+
+// ---------- hook ----------
+const TG=[-6,4,5,-3,4,-5];
+const HOOKP=[['h0',-2.5],['h1',1.2],['h2',-1.5],['h3',1.2],['h4',1.5]].concat(TG.map((r,k)=>['ht'+k,r])).concat([['hN',-4],['hNa',0]]);
+function hookAt(t){
+  show('hook',t<HF+.8);if(t>=HF+.8)return;
+  const cam=1+0.035*eo(P(t,0,HF));$('hook').style.transform='scale('+cam+')';
+  HOOKP.forEach(([id,b],i)=>{const dir=i%2?1:-1;if(t<HF){const w=sway(t,i);let s=1;if(id==='h4'){const d=t-HT;if(d>-.1&&d<.25)s=.96+.04*Math.abs(d<0?d/.1:d/.25);}T(id,{y:w.y,r:b+w.r,s});}else fly(id,t,HF+.035*i,b,i,dir*(W*.65+90*i),-200-60*i);});
+  draw('hU',1);draw('hA',1);const out=1-P(t,HF,HF+.35);$('hU').style.opacity=out;$('hA').style.opacity=out;
+  const po=spr(t-HT-.05,9,14);T('hO',{y:-16*(1-po),op:t<HT+.05?0:C((t-HT-.05)/.15)});T('hW',{s:press(t,[HT])});
+  const r=$('hW').getBoundingClientRect();touch('h',t,[[HT-.4,W*.8,H+60,0],[HT,r.left+r.width/2,r.top+r.height/2,1],[HT+.5,W*.85,H+80,0]]);
+}
+
+// ---------- lesson engine ----------
+function phoneIO(P0,u){const pi=spr(u-PH.pin,7,11);const po=ei(P(u,PH.out+.05,PH.out+.6));T(P0+'ph',{y:H*.85*(1-pi)+H*1.25*po,r:4*(1-pi),op:u<PH.pin?0:1});}
+function titles(P0,u){const L=[[P0+'chip',-3],[P0+'s1',-1.5],[P0+'s2',1.5],[P0+'s3',-1]];
+  L.forEach(([id,base],i)=>{if(u<PH.out)drop(id,u,PH.ti+.14*i,base,i);else lift(id,u,PH.out+.04*i,base,i);});}
+function chips(P0,u){const sw=PH.wipe+.4,pb=spr(u-PH.chip,9,14),pg=spr(u-sw,9,14),out=1-P(u,PH.out,PH.out+.3);
+  T(P0+'bad',{s:u<sw?pb:Math.max(0,1-P(u,sw-.15,sw)),op:u<PH.chip?0:out});T(P0+'good',{s:pg,op:u<sw?0:out});}
+function wipe(P0,u){const wp=eio(P(u,PH.wipe,PH.wipe+.8)),bx=wp*390;$(P0+'A').style.clipPath='inset(0 '+(390-bx)+'px 0 0)';$(P0+'bar').style.left=bx+'px';$(P0+'bar').style.opacity=u>PH.wipe-.05&&u<PH.wipe+.85?1:0;}
+function notes(P0,u){
+  draw(P0+'bi',P(u,PH.ring,PH.ring+.5));reveal(P0+'nb',P(u,PH.rnote,PH.rnote+.6));reveal(P0+'nba',P(u,PH.rnote+.35,PH.rnote+.95),true);
+  const oq=1-P(u,PH.wipe-.1,PH.wipe+.2);[P0+'nb',P0+'nba'].forEach(id=>{$(id).style.opacity=oq;});
+  draw(P0+'gi',P(u,PH.gink,PH.gink+.5));reveal(P0+'ng',P(u,PH.gnote,PH.gnote+.6));reveal(P0+'nga',P(u,PH.gnote+.4,PH.gnote+1.0),true);
+  const og=1-P(u,PH.out,PH.out+.3);[P0+'ng',P0+'nga'].forEach(id=>{$(id).style.opacity=og;});
+  if(!L9){const c1=spr(u-PH.card1,8,12),c1o=ei(P(u,PH.card2-.3,PH.card2+.2)),w=sway(u,5,.5);
+    T(P0+'k1',{x:-1200*c1o,y:500*(1-c1)+w.y,r:-1+w.r+3*(1-c1),op:u<PH.card1?0:1});
+    const c2=spr(u-PH.card2,8,12),c2o=ei(P(u,PH.out,PH.out+.5));T(P0+'k2',{y:500*(1-c2)-1100*c2o+w.y,r:1+w.r-3*(1-c2),op:u<PH.card2?0:1});}
+}
+// per-lesson life: B window [b0,ring], A window [a0,out]
+const pop=(id,u,a,from=.7)=>{const p=spr(u-a,9,14);T(id,{s:u<a?from:from+(1-from)*p,op:C((u-a)/.2)});};
+const outOp=u=>u<PH.out?1:1-P(u,PH.out,PH.out+.3);
+function code(P0,u){const a=PH.wipe+.7,p=spr(u-a,8,12),w=sway(u,2);T(P0+'cd',{y:300*(1-p)+w.y,r:-1.5+w.r,op:u<a?0:outOp(u)});}
+const LIFE={
+ A(u){for(let i=0;i<5;i++){const a=PH.b0+.35*i;T('Ar'+i,{y:10*(1-eo(P(u,a,a+.25))),op:C((u-a)/.15)});}
+   const ta=PH.a0+1.3;for(let i=0;i<5;i++)pop('Ae'+i,u,PH.wipe+.1+.14*i);
+   if(u>PH.wipe+.7)T('Ae4',{s:press(u,[ta])});
+   touch('A',u,tapPath([ta],sx(195),sy(549)));code('A',u);},
+ B(u){const tb=[PH.b0+.7,PH.b0+1.6],ta=PH.a0+.3;T('Bbb',{s:press(u,tb)});T('Bab',{s:press(u,[ta])});
+   const pn=spr(u-ta-.05,9,14);T('Bnw',{y:-24*(1-pn),op:u<ta+.05?0:C((u-ta-.05)/.2)});
+   const e=$('Bin');e.textContent=u>ta+.05?'New task':'Water the plants';e.style.color=u>ta+.05?'#9CA3AF':'#111';
+   if(u<PH.wipe)touch('B',u,[[tb[0]-.45,EX[0],EX[1],0],[tb[0],sx(328),sy(376),1],[tb[1],sx(328),sy(376),1],[tb[1]+.45,EX[0],EX[1],0]]);
+   else touch('B',u,tapPath([ta],sx(328),sy(376)));code('B',u);},
+ C(u){const tb=[PH.b0+.8,PH.b0+1.7],ta=PH.a0+1.2;
+   ['Ce0','Ce1','Cl0','Cl1','Cl2','Ce2','Ce3'].forEach((id,i)=>pop(id,u,PH.wipe+.1+.12*i,.8));
+   $('Cl1').style.background=u>ta+.03&&u<ta+1.4?'#EAF4FF':'transparent';
+   if(u<PH.wipe)touch('C',u,[[tb[0]-.45,EX[0],EX[1],0],[tb[0],sx(206),sy(114),1],[tb[1],sx(236),sy(120),1],[tb[1]+.45,EX[0],EX[1],0]]);
+   else touch('C',u,tapPath([ta],sx(195),sy(282)));code('C',u);},
+ D(u){for(let i=0;i<7;i++){const a=PH.b0+.18*i;T('Dr'+i,{x:30*(1-eo(P(u,a,a+.3))),op:C((u-a)/.2)});}
+   for(let i=0;i<7;i++){const a=PH.wipe+.2+.1*i,p=spr(u-a,7,10);$('Db'+i).style.transform='scaleY('+(u<a?0:Math.max(0,p))+')';}
+   T('Dhl',{op:C((u-PH.wipe-1.1)/.3)});code('D',u);},
+ E(u){const tb=[PH.b0+.8,PH.b0+1.7];T('Ebjb',{s:press(u,tb)});
+   const tt=Math.max(0,u-PH.a0),per=2.556,box=400-((tt*180+70)%460)-250;T('Eabox',{x:box});
+   const js=[];for(let k=0;k<8;k++){const q=PH.a0+.78+k*per;if(q<PH.out-.6)js.push(q);}
+   let y=0;js.forEach(q=>{const p=(u-q)/1.0;if(p>0&&p<1)y=-170*Math.sin(Math.PI*p);});T('Each',{y});T('Eajb',{s:press(u,js)});
+   let sc=0;for(let k=0;k<8;k++)if(tt>1.62+k*per)sc++;$('Easc').textContent=sc;
+   if(u<PH.wipe)touch('E',u,[[tb[0]-.45,EX[0],EX[1],0],[tb[0],sx(322),sy(702),1],[tb[1],sx(322),sy(702),1],[tb[1]+.45,EX[0],EX[1],0]]);
+   else touch('E',u,tapPath(js,sx(322),sy(702)));code('E',u);},
+};
+const IDS=["A","B","C","D","E"];
+function lessonAt(t){IDS.forEach((P0,i)=>{const u=t-T0[i];const on=u>-.1&&u<LD+.05;show(P0,on);if(!on)return;
+  titles(P0,u);phoneIO(P0,u);chips(P0,u);wipe(P0,u);notes(P0,u);LIFE[P0](u);});}
+function chkAt(t){if(L9)return;const on=t>CHK0-.1&&t<END0+.8;show('chk',on);if(!on)return;
+  const p=spr(t-CHK0-.1,7,10),w=sway(t,1,.4);T('chkP',{y:1200*(1-p)+w.y,r:-1+w.r+5*(1-p)});
+  for(let i=0;i<5;i++)draw('ck'+i,P(t,CHK0+2.2+i*2.6,CHK0+2.6+i*2.6));T('rule',{op:C((t-CHK0-15.5)/.4)});}
+function endAt(t){show('end',t>END0-.05);if(t<=END0-.05)return;
+  const p=spr(t-END0,7,10);T('end',{y:H*1.02*(1-p),r:6*(1-p)});
+  [['e1',.65],['e2',.95],['e3',1.45],['e4',1.65]].forEach(([id,a])=>{const q=spr(t-END0-a,9,14);T(id,{y:60*(1-q),op:C((t-END0-a)/.25)});});}
+window.setT=function(t){hookAt(t);lessonAt(t);chkAt(t);endAt(t);};
+document.fonts.ready.then(()=>{window.setT(0);window.ready=true;});
+</script></body></html>

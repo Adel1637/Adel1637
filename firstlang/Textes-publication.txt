@@ -1,0 +1,126 @@
+Which language should you learn first? — AG Studio
+Série : Learn UI/UX (design et développement) · Sans musique, effets sonores « papier et encre » · -14 LUFS
+Accroche : « Which language should you learn first? » / « أي لغة برمجة تتعلمها أولًا؟ »
+Contenu : 5 objectifs, un langage pour chacun (site web, application web, application mobile, données et IA, jeu), chacun montré avant / après sur un téléphone + récapitulatif par objectif (vidéo longue).
+Interfaces fictives (café, liste de tâches, tableau de commandes, petit jeu). Aucun classement ni chiffre repris des sources.
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+Which programming language should you learn first? 💻
+
+LÉGENDE (EN + AR)
+There is no best language, only the right one for your goal. Website, web app, mobile app, data and AI, or a game: here is where to start. Save it before you pick a course.
+لا توجد لغة هي الأفضل، بل لغة مناسبة لهدفك. موقع، أو تطبيق ويب، أو تطبيق للهاتف، أو بيانات وذكاء اصطناعي، أو لعبة: هذه نقطة البداية. احفظها قبل أن تختار دورتك.
+
+#coding #learntocode #programming #webdevelopment #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What do you want to build first? 👇
+ماذا تريد أن تبني أولًا؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:17)
+==================================================
+
+TITRE
+Which Programming Language Should You Learn First? | أي لغة برمجة تتعلمها أولًا؟
+
+DESCRIPTION (EN)
+It depends on your goal:
+1. A website: HTML and CSS, then JavaScript.
+2. A web app: JavaScript, then TypeScript.
+3. A mobile app: Swift for iPhone, Kotlin for Android, Flutter for both.
+4. Data and AI: Python.
+5. A game: C# with Unity.
+One goal. One language. One project.
+The interfaces in this video are fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+الجواب حسب هدفك:
+1. موقع ويب: HTML وCSS، ثم JavaScript.
+2. تطبيق ويب: JavaScript، ثم TypeScript.
+3. تطبيق للهاتف: Swift للآيفون، وKotlin لأندرويد، وFlutter للاثنين.
+4. البيانات والذكاء الاصطناعي: بايثون.
+5. لعبة: ⁦C#⁩ مع Unity.
+هدف واحد. لغة واحدة. مشروع واحد.
+الواجهات في الفيديو خيالية.
+تابعني لمزيد من دروس UI/UX.
+
+HASHTAGS
+#coding #learntocode #programming #webdevelopment #uiux #تعلم_البرمجة #برمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:04)
+==================================================
+
+TITRE
+Which Programming Language Should You Learn First? (By Goal) | أي لغة برمجة تتعلمها أولًا؟
+
+DESCRIPTION (EN)
+There is no best programming language, only the right one for what you want to build. In this video: 5 goals, the language to start with for each one, shown before and after on a phone, the beginner mistake to avoid and what to do instead. Then a recap by goal.
+
+Chapters
+0:00 A website
+0:33 A web app
+1:04 A mobile app
+1:35 Data and AI
+2:06 A game
+2:37 Recap by goal
+
+Recap
+✓ A website → HTML + CSS, then JavaScript
+✓ A web app → JavaScript, then TypeScript
+✓ A mobile app → Swift or Kotlin (both: Flutter or React Native)
+✓ Data and AI → Python
+✓ A game → C# with Unity
+One goal. One language. One project.
+
+The interfaces in this video are fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+لا توجد لغة برمجة هي الأفضل، بل لغة مناسبة لما تريد أن تبنيه. في هذا الفيديو: 5 أهداف، ولغة البداية لكل هدف، قبل وبعد على الهاتف، والخطأ الشائع عند المبتدئين، وما يجب فعله بدلًا منه. ثم خلاصة حسب الهدف.
+
+الفصول
+0:00 موقع ويب
+0:33 تطبيق ويب
+1:04 تطبيق للهاتف
+1:35 البيانات والذكاء الاصطناعي
+2:06 لعبة
+2:37 الخلاصة حسب الهدف
+
+الخلاصة
+✓ موقع ويب ← HTML وCSS، ثم JavaScript
+✓ تطبيق ويب ← JavaScript، ثم TypeScript
+✓ تطبيق للهاتف ← Swift أو Kotlin، وللاثنين Flutter أو React Native
+✓ البيانات والذكاء الاصطناعي ← بايثون
+✓ لعبة ← ⁦C#⁩ مع Unity
+هدف واحد. لغة واحدة. مشروع واحد.
+
+الواجهات في الفيديو خيالية.
+تابعني لمزيد من دروس UI/UX.
+
+TAGS / HASHTAGS
+#coding #learntocode #programming #webdevelopment #uiux #تعلم_البرمجة #برمجة
+
+COMMENTAIRE À ÉPINGLER
+Which language did you start with? 👇
+بأي لغة بدأت؟ 👇
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 14 décembre 2026 (WebSearch, mode étendu). Aucun chiffre ni classement repris : les sources se contredisent.
+Premier langage selon l'objectif (Python pour données / IA / automatisation, JavaScript pour le web, seul langage exécuté dans le navigateur) :
+https://sigmaschool.co/blog/first-programming-language · https://www.learn2code.io/blog/best-programming-language-to-learn-first-2026 · https://techguide.org/computer-science/computer-science-resources/programming-languages/ · https://underdog.io/blog/computer-programming-languages-for-beginners · https://www.blog.brightcoding.dev/2026/09/04/best-programming-languages-to-learn-in-2026
+JavaScript puis TypeScript, HTML / CSS / JavaScript pour le web, Swift (iOS) et Kotlin (Android), C# pour Unity :
+https://hakia.com/engineering/first-programming-language/ · https://thisisanitsupportgroup.com/blog/best-programming-languages-2026-complete-guide/ · https://www.devpebble.com/blog/what-programming-language-should-i-learn/ · https://devsunite.com/blog/best-programming-languages-to-learn-2026
+Flutter / React Native pour les deux plateformes : https://www.masaischool.com/blog/flutter-vs-react-native-vs-native-mobile-development/
+Popularité (contexte seulement, non cité) : https://en.wikipedia.org/wiki/TIOBE_index · https://fadymondy.com/en/blog/top-programming-languages

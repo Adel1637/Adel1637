@@ -1,0 +1,308 @@
+[
+ {
+  "t": 0.05,
+  "sfx": "motif",
+  "label": "signature"
+ },
+ {
+  "t": 1.3,
+  "sfx": "touch",
+  "label": "hook run"
+ },
+ {
+  "t": 1.36,
+  "sfx": "note",
+  "label": "hello",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 2.4,
+  "sfx": "rustle",
+  "label": "paper blown",
+  "opts": {
+   "len": 0.7
+  }
+ },
+ {
+  "t": 3.25,
+  "sfx": "slap",
+  "label": "A title"
+ },
+ {
+  "t": 8.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 9.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 17.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 18.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 18.9,
+  "sfx": "touch",
+  "label": "order"
+ },
+ {
+  "t": 34.25,
+  "sfx": "slap",
+  "label": "B title"
+ },
+ {
+  "t": 35.9,
+  "sfx": "touch",
+  "label": "add 1"
+ },
+ {
+  "t": 36.8,
+  "sfx": "touch",
+  "label": "add 2"
+ },
+ {
+  "t": 39.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 40.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 48.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 48.9,
+  "sfx": "touch",
+  "label": "add works"
+ },
+ {
+  "t": 48.96,
+  "sfx": "success",
+  "label": "added"
+ },
+ {
+  "t": 49.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 65.25,
+  "sfx": "slap",
+  "label": "C title"
+ },
+ {
+  "t": 67,
+  "sfx": "touch",
+  "label": "tiny 1"
+ },
+ {
+  "t": 67.9,
+  "sfx": "touch",
+  "label": "tiny 2"
+ },
+ {
+  "t": 70.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 71.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 79.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 80.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 80.8,
+  "sfx": "touch",
+  "label": "row"
+ },
+ {
+  "t": 96.25,
+  "sfx": "slap",
+  "label": "D title"
+ },
+ {
+  "t": 101.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 102.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 110.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 111,
+  "sfx": "success",
+  "label": "chart"
+ },
+ {
+  "t": 111.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 127.25,
+  "sfx": "slap",
+  "label": "E title"
+ },
+ {
+  "t": 129,
+  "sfx": "touch",
+  "label": "jump 1"
+ },
+ {
+  "t": 129.9,
+  "sfx": "touch",
+  "label": "jump 2"
+ },
+ {
+  "t": 132.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 133.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 141.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 142.38,
+  "sfx": "touch",
+  "label": "jump works"
+ },
+ {
+  "t": 142.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 143.22,
+  "sfx": "success",
+  "label": "score"
+ },
+ {
+  "t": 158.10000000000002,
+  "sfx": "flip",
+  "label": "recap"
+ },
+ {
+  "t": 160.1,
+  "sfx": "note",
+  "label": "goal 1",
+  "opts": {
+   "pitch": "D5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 162.7,
+  "sfx": "note",
+  "label": "goal 2",
+  "opts": {
+   "pitch": "E5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 165.3,
+  "sfx": "note",
+  "label": "goal 3",
+  "opts": {
+   "pitch": "F#5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 167.9,
+  "sfx": "note",
+  "label": "goal 4",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 170.5,
+  "sfx": "note",
+  "label": "goal 5",
+  "opts": {
+   "pitch": "B5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 178,
+  "sfx": "flip",
+  "label": "end sheet"
+ },
+ {
+  "t": 178.55,
+  "sfx": "note",
+  "label": "keep it simple",
+  "opts": {
+   "pitch": "F#5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 182.4,
+  "sfx": "motif",
+  "label": "signature end"
+ }
+]
