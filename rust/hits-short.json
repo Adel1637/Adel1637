@@ -1,0 +1,125 @@
+[
+ {
+  "t": 0.05,
+  "sfx": "motif",
+  "label": "signature"
+ },
+ {
+  "t": 1.3,
+  "sfx": "touch",
+  "label": "reply"
+ },
+ {
+  "t": 2.2,
+  "sfx": "rustle",
+  "label": "paper blown",
+  "opts": {
+   "len": 0.7
+  }
+ },
+ {
+  "t": 3.05,
+  "sfx": "slap",
+  "label": "A title"
+ },
+ {
+  "t": 5,
+  "sfx": "touch",
+  "label": "run before"
+ },
+ {
+  "t": 6.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 10.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 11.4,
+  "sfx": "touch",
+  "label": "run after"
+ },
+ {
+  "t": 17.05,
+  "sfx": "slap",
+  "label": "B title"
+ },
+ {
+  "t": 19,
+  "sfx": "touch",
+  "label": "run before"
+ },
+ {
+  "t": 20.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 24.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 25.4,
+  "sfx": "touch",
+  "label": "run after"
+ },
+ {
+  "t": 25.6,
+  "sfx": "success",
+  "label": "it works"
+ },
+ {
+  "t": 31.05,
+  "sfx": "slap",
+  "label": "verdict title"
+ },
+ {
+  "t": 31.8,
+  "sfx": "note",
+  "label": "step 1",
+  "opts": {
+   "pitch": "D5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 33.7,
+  "sfx": "note",
+  "label": "step 2",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 40.300000000000004,
+  "sfx": "flip",
+  "label": "end sheet"
+ },
+ {
+  "t": 40.85,
+  "sfx": "note",
+  "label": "keep it simple",
+  "opts": {
+   "pitch": "F#5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 42.8,
+  "sfx": "motif",
+  "label": "signature end"
+ }
+]

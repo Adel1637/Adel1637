@@ -1,0 +1,64 @@
+Should you learn Rust first? — AG Studio (vidéo réponse au commentaire « Rust ? »)
+Série : Learn UI/UX (design et développement) · Sans musique, effets sonores « papier et encre » · -14 LUFS
+Accroche : « Should you learn Rust first? » / « هل تتعلم Rust كلغة أولى؟ »
+Contenu : 1. pourquoi les développeurs l'aiment (elle bloque les erreurs de mémoire avant l'exécution : C compile le bug, Rust le refuse) ; 2. le prix à payer (règles strictes dès le premier jour : une simple copie donne une erreur, un « & » la corrige) ; 3. le conseil : les bases d'abord (Python ou JavaScript), puis Rust.
+Interfaces fictives (un « Playground » de code générique). Code et message d'erreur réels (error[E0382]).
+Le seul chiffre affiché vient d'une source : « Most admired language, Stack Overflow 2025 ».
+Durée : 0:44 · 1080×1920 · même fichier pour TikTok et YouTube Shorts.
+
+==================================================
+1. TIKTOK (vidéo réponse au commentaire)
+==================================================
+Comment publier : sur le commentaire « Rust ? », touche « Répondre », puis l'icône caméra rouge
+(« Répondre avec une vidéo ») et importe la vidéo. TikTok ajoute l'autocollant du commentaire :
+place-le en bas à gauche de l'écran (zone vide pendant l'accroche) ou sur le côté.
+Son : un son original sans musique (notre règle). 5 hashtags maximum (ci-dessous : 5).
+
+LÉGENDE (EN + AR)
+You asked: should you learn Rust first? 🦀 It's loved because it stops bugs before your program runs. The catch: strict rules from day one. My advice: basics first, then Rust.
+سألتني: هل تتعلم Rust كلغة أولى؟ 🦀 يحبها المطورون لأنها تكشف الأخطاء قبل تشغيل البرنامج. لكن قواعدها صارمة من اليوم الأول. نصيحتي: الأساسيات أولًا، ثم Rust.
+
+#rust #coding #learntocode #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Which language should I answer next? 👇
+أي لغة تريد أن أجيب عنها في المرة القادمة؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS
+==================================================
+
+TITRE
+Should You Learn Rust First? | هل تتعلم Rust كلغة أولى؟
+
+DESCRIPTION (EN)
+A viewer asked: "Rust?" Here is the honest answer.
+1. Why developers love it: Rust stops memory bugs before the program runs. The same bug compiles in C.
+2. The catch: strict rules from day one (ownership, borrowing). A simple copy gives an error, one & fixes it.
+3. My advice: learn the basics first with Python or JavaScript, then move to Rust for fast and safe programs.
+Rust first is possible, just slower.
+The interfaces in this video are fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+سألني أحد المتابعين: «Rust؟» وهذا الجواب بصراحة.
+1. لماذا يحبها المطورون: لغة Rust توقف أخطاء الذاكرة قبل تشغيل البرنامج، بينما الخطأ نفسه يُترجَم في لغة C.
+2. المقابل: قواعد صارمة من اليوم الأول (الملكية والاستعارة). نسخة بسيطة تعطي خطأ، وعلامة & واحدة تحلّه.
+3. نصيحتي: تعلّم الأساسيات أولًا بـPython أو JavaScript، ثم انتقل إلى Rust لبرامج سريعة وآمنة.
+البدء بها ممكن، لكنه أبطأ.
+الواجهات في الفيديو خيالية.
+تابعني لمزيد من دروس UI/UX.
+
+HASHTAGS
+#rust #rustlang #coding #learntocode #programming #تعلم_البرمجة #برمجة
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 23 décembre 2026 (WebSearch, mode étendu).
+Rust, langage le plus « admiré » de l'enquête Stack Overflow 2025 (72 %) : https://survey.stackoverflow.co/2025/technology
+Ownership et borrow checker = la partie la plus difficile au début ; Rust déconseillé comme tout premier langage par plusieurs guides (Python ou JavaScript d'abord), possible mais plus lent :
+https://rustify.rs/articles/is-rust-hard-to-learn · https://rustify.rs/articles/how-long-does-it-take-to-learn-rust-2026 · https://blog.jetbrains.com/rust/2024/09/20/how-to-learn-rust/ · https://coderfile.io/blog/learn-rust-2026
+Rust dans le noyau Linux (langage soutenu, déc. 2025) et Android (sécurité mémoire) — contexte, non affiché :
+https://www.bordencastle.com/development/security/linux/2026/02/27/rust-in-linux-kernel-2026.html · https://safeguard.sh/resources/blog/memory-safe-language-adoption-2026-scorecard
+Code montré : en Rust, utiliser une valeur après un déplacement (let b = a; ou drop(s);) donne « error[E0382]: borrow of moved value » ; let b = &a; (emprunt) compile.

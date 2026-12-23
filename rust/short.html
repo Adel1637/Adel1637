@@ -1,0 +1,274 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Mono;src:url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Ar;src:url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Ar;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-024F,U+2190-21FF}
+@font-face{font-family:Hand;src:url(../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:HandAr;src:url(../node_modules/@fontsource/aref-ruqaa/files/aref-ruqaa-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:HandAr;src:url(../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-024F}
+*{box-sizing:border-box;margin:0;padding:0}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;z-index:50;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.ar{font-family:Ar;font-weight:700;direction:rtl}
+.mono{font-family:Mono;font-weight:600;letter-spacing:2px}
+.paper{background:#FBFBFA;color:#111;box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 30px rgba(0,0,0,.35),0 4px 8px rgba(0,0,0,.25)}
+.strip{padding:10px 34px 16px;font-size:110px;font-weight:700;letter-spacing:-3px;line-height:1;white-space:nowrap}
+.strip.blue{background:#0D99FF;color:#fff}
+.piece{background:#FBFBFA;border-radius:22px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 22px 34px rgba(0,0,0,.38),0 4px 8px rgba(0,0,0,.25);padding:30px 36px;color:#111}
+.tagp{background:#FBFBFA;color:#111;font-size:34px;font-weight:700;padding:14px 26px;border-radius:8px;box-shadow:0 14px 24px rgba(0,0,0,.35);white-space:nowrap}
+.ltag{font-family:Mono;font-weight:600;font-size:40px;padding:12px 26px}
+.hand{font-family:Hand;font-weight:700;color:#EAF4FF;font-size:60px;line-height:1.02;white-space:nowrap}
+.handar{font-family:HandAr;font-weight:700;color:#EAF4FF;font-size:56px;direction:rtl;white-space:nowrap;line-height:1.5;padding-bottom:10px}
+svg.ink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+svg.ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chip{font-size:30px;font-weight:700;padding:14px 26px;border-radius:999px;display:flex;gap:16px;align-items:center;white-space:nowrap}
+.chip.bad{background:#3A2426;color:#FF8A8E}
+.chip.good{background:#12324A;color:#7CC8FF}
+.codep{font-family:Mono;font-weight:600;color:#111;white-space:pre;line-height:1.45}
+.codep .hd{font-size:.62em;color:#6B7280;letter-spacing:2px;margin-bottom:6px}
+.codep .cm{color:#9CA3AF}
+.run{display:inline-flex;align-items:center;height:64px;padding:0 28px;border-radius:32px;background:#0D99FF;color:#fff;font-family:Plex;font-weight:700;font-size:30px}
+.out{margin-top:16px;height:64px;border-radius:12px;background:#F1F2F4;font-family:Mono;font-weight:600;font-size:32px;display:flex;align-items:center;padding:0 22px;color:#111}
+.card{background:#FBFBFA;color:#111;border-radius:18px;padding:30px 36px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 30px rgba(0,0,0,.35)}
+.card .k{font-family:Mono;font-weight:600;font-size:22px;letter-spacing:2px;margin-bottom:12px}
+.card .e{font-size:34px;font-weight:700;line-height:1.25}
+.card .r{font-family:Ar;font-weight:700;font-size:28px;direction:rtl;color:#374151;margin-top:14px;line-height:1.6}
+
+.scr{position:absolute;inset:0;background:#fff;color:#111827;font-family:Plex;overflow:hidden}
+.sb{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;height:54px;font-size:15px;font-weight:600;padding:0 30px;color:#111}
+.isl{width:110px;height:30px;background:#111;border-radius:20px}
+.h1{position:absolute;left:22px;top:92px;font-size:30px;font-weight:700;letter-spacing:-.5px}
+.sub{position:absolute;left:22px;top:136px;font-size:15px;color:#6B7280}
+.row{position:absolute;left:16px;right:16px;height:76px;border-bottom:1px solid #EEF0F2;display:flex;align-items:center;gap:14px}
+.row .pic{width:48px;height:48px;border-radius:12px;background:#E6F4EA;flex:none}
+.row .nm{font-size:18px;font-weight:600}.row .sm{font-size:13px;color:#6B7280;margin-top:2px}
+.wb{margin-left:auto;height:38px;padding:0 16px;border-radius:19px;border:1.5px solid #0D99FF;color:#0D99FF;font-weight:600;font-size:15px;display:flex;align-items:center;white-space:nowrap;flex:none}
+.wb.done{border-color:#D1D5DB;color:#9CA3AF}.wb.fill{background:#0D99FF;color:#fff}
+.row.big .nm{font-size:21px}.row.big .sm{font-size:15px}.row.big .wb{height:50px;padding:0 22px;font-size:18px;border-radius:25px;border-width:2px}.row.big .pic{width:56px;height:56px}
+.tb{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid #E5E7EB;display:flex;justify-content:space-around;padding-top:12px;background:#fff}
+.tb .ti{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#6B7280;font-weight:600}
+.tb .ic{width:24px;height:24px;border:2.2px solid currentColor;border-radius:7px}
+.tb .on{color:#0D99FF}
+.tile{position:absolute;width:108px;height:96px;border-radius:16px;background:#F1F2F4;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#374151}
+.tile i{width:26px;height:26px;border-radius:50%;background:#D5D9DF}
+.wf{position:absolute;background:#E5E7EB;border-radius:10px}
+.menu{position:absolute;left:22px;top:66px;width:30px;height:22px;border-top:3px solid #111;border-bottom:3px solid #111}
+.menu:after{content:'';position:absolute;left:0;right:0;top:6.5px;border-top:3px solid #111}
+.lrow{position:absolute;left:22px;right:22px;height:58px;border-bottom:1px solid #EEF0F2;display:flex;align-items:center;font-size:18px;font-weight:600}
+.lrow:after{content:'›';margin-left:auto;color:#9CA3AF;font-size:26px;font-weight:400}
+.bigbtn{position:absolute;left:22px;right:22px;height:58px;border-radius:14px;background:#0D99FF;color:#fff;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center}
+svg.sink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+svg.sink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.url{position:absolute;left:16px;right:16px;top:54px;height:34px;border-radius:10px;background:#F1F2F4;font-family:Plex;font-size:13px;color:#6B7280;display:flex;align-items:center;justify-content:center}
+.raw{font-family:'Times New Roman','Liberation Serif','DejaVu Serif',serif;color:#000}
+.raw a{color:#0000EE;text-decoration:underline}
+.task{position:absolute;left:22px;right:22px;height:56px;border-bottom:1px solid #EEF0F2;display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600}
+.task i{width:24px;height:24px;border-radius:50%;border:2px solid #C9CED6;flex:none}
+.inp{position:absolute;left:22px;top:350px;width:254px;height:52px;border:1.5px solid #D1D5DB;border-radius:12px;font-size:16px;display:flex;align-items:center;padding:0 14px}
+.addb{position:absolute;left:288px;top:350px;width:80px;height:52px;border-radius:12px;background:#0D99FF;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.drow{position:absolute;left:22px;right:22px;height:46px;border-bottom:1px solid #EEF0F2;display:flex;align-items:center;font-size:17px;font-family:Mono;font-weight:600}
+.drow b{margin-left:auto}
+.bar{position:absolute;bottom:259px;width:36px;border-radius:8px 8px 0 0;background:#C9D3DE;transform-origin:50% 100%}
+
+
+body{background:#111}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Plex;background:#252E38;color:#fff}
+.scene{position:absolute;inset:0}
+.a{will-change:transform;transform-origin:50% 50%}
+.touch{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.35);border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ripple{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:5px solid #fff}
+.ph-wrap{position:absolute;left:80px;top:650px;width:476.49999999999994px;height:969.8499999999999px;background:#2A2B2F;border-radius:54.54545454545454px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.ph-in{position:absolute;left:14px;top:14px;width:390px;height:819px;transform:scale(1.15);transform-origin:0 0;border-radius:44px;overflow:hidden;background:#fff}
+.nhand{font-family:Hand;font-weight:700;font-size:58px;line-height:1.02;color:#EAF4FF;width:300px}
+.nhand.red{color:#FF9EA1}
+.nar{font-family:HandAr;font-weight:700;font-size:50px;direction:rtl;color:#EAF4FF;width:320px;text-align:right;line-height:1.5;padding-bottom:10px}
+.nar.red{color:#FF9EA1}
+.end{position:absolute;inset:0;background:#0D99FF}
+.cl{position:absolute;left:14px;right:14px;height:34px;padding-left:14px;font-family:Mono;font-weight:600;font-size:17.5px;line-height:34px;white-space:pre;color:#111827}
+.cl b{display:none}
+.cl i{font-style:normal}.cl .kw{color:#0A6CC2}.cl .st{color:#2E7D4F}
+.cl u{text-decoration:none;display:inline-block;border-radius:4px;background:#CFE8FF;color:#0A6CC2;padding:0 1px}
+.runb{position:absolute;left:14px;right:14px;height:52px;border-radius:14px;background:#0D99FF;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.outp{position:absolute;left:14px;right:14px;height:190px;border-radius:16px;background:#F4F5F7;padding:14px 16px}
+.outp .ol{font-family:Mono;font-weight:600;font-size:12px;letter-spacing:2px;color:#9CA3AF}
+.outp .ot{font-family:Mono;font-weight:600;font-size:20px;line-height:1.45;margin-top:8px;white-space:normal}
+.bub{display:flex;gap:22px;align-items:flex-start}
+.bub .av{width:70px;height:70px;border-radius:50%;background:#C9CED6;flex:none}
+</style></head><body><div class="s" id="poster"><div class="scene" id="hook">
+  <div class="a paper strip" id="h0" style="left:70px;top:170px;font-size:80px;transform:rotate(-2.5deg)">SHOULD YOU LEARN</div>
+  <div class="a paper strip blue" id="h1" style="left:80px;top:300px;font-size:250px;padding:4px 44px 26px;transform:rotate(-1.5deg)">RUST</div>
+  <div class="a paper strip" id="h2" style="left:500px;top:500px;font-size:110px;transform:rotate(2deg)">FIRST?</div>
+  <div class="a paper ar" id="h3" style="right:190px;top:700px;font-size:46px;padding:14px 32px 22px;transform:rotate(-1.2deg)">هل تتعلم Rust كلغة أولى؟</div>
+  <div class="a piece" id="h4" style="left:80px;top:900px;width:470px;padding:26px 30px;transform:rotate(-2deg)">
+    <div class="bub"><div class="av"></div><div><div style="font-size:48px;font-weight:700;line-height:1">Rust ?</div>
+    <div style="display:flex;gap:26px;margin-top:16px;font-size:24px;font-weight:600;color:#6B7280"><span>1m</span><span id="hR" style="display:inline-block">Reply</span></div></div></div></div>
+  <div class="a piece" id="h5" style="left:250px;top:1230px;width:610px;padding:24px 30px;transform:rotate(2deg)">
+    <div class="codep" style="font-size:30px"><div class="hd">MAIN.RS</div><span style="color:#E5484D">error[E0382]:</span>
+<span style="font-size:26px;color:#374151">borrow of moved value</span></div></div>
+  <svg class="ink" width="1080" height="1920"><path id="hU" d="M 520 668 C 640 656 780 664 900 652" stroke="#EAF4FF" stroke-width="7"/><path id="hA" d="M 650 1020 C 620 1004 596 990 572 966 M 576 996 L 570 964 L 602 966" stroke="#EAF4FF" stroke-width="5"/></svg><div class="a hand" id="hN" style="left:610px;top:1010px;transform:rotate(-4deg)">you asked</div><div class="a handar" id="hNa" style="left:620px;top:1090px">سؤالك</div>
+  <div class="a touch" id="htouch" style="left:0;top:0"></div><div class="a ripple" id="hrip" style="left:0;top:0"></div></div><div class="scene" id="A">
+  <div class="a tagp mono" id="Achip" style="left:80px;top:160px;background:#0D99FF;color:#fff;font-size:28px">WHY DEVS LOVE IT</div>
+  <div class="a paper strip" id="As1" style="left:80px;top:260px;font-size:74px">IT STOPS BUGS</div>
+  <div class="a paper strip" id="As2" style="left:120px;top:380px;font-size:74px">BEFORE THEY RUN.</div>
+  <div class="a paper ar" id="As3" style="right:190px;top:514px;font-size:40px;padding:12px 28px 20px">تكشف الأخطاء قبل تشغيل البرنامج.</div>
+  <div class="a" id="Aph" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="ph-wrap"><div class="ph-in">
+      <div id="AB" style="position:absolute;inset:0;z-index:0"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+  <div style="position:absolute;left:22px;top:64px;font-size:23px;font-weight:700;letter-spacing:-.3px">Playground</div>
+  <div style="position:absolute;right:16px;top:62px;height:34px;padding:0 14px;border-radius:17px;background:#EAF4FF;color:#0A6CC2;font-family:Mono;font-weight:600;font-size:14px;display:flex;align-items:center">main.c</div>
+  <div style="position:absolute;left:14px;right:14px;top:112px;height:334px;border-radius:16px;background:#F4F5F7"></div>
+  <div class="cl" id="Abl0" style="top:126px"><b>1</b><i class="kw">#include</i> &lt;stdio.h&gt;</div><div class="cl" id="Abl1" style="top:160px"><b>2</b><i class="kw">#include</i> &lt;stdlib.h&gt;</div><div class="cl" id="Abl2" style="top:194px"><b>3</b><i class="kw">#include</i> &lt;string.h&gt;</div><div class="cl" id="Abl3" style="top:228px"><b>4</b></div><div class="cl" id="Abl4" style="top:262px"><b>5</b><i class="kw">int</i> main() {</div><div class="cl" id="Abl5" style="top:296px"><b>6</b>  <i class="kw">char</i> *s = strdup(<i class="st">"hi"</i>);</div><div class="cl" id="Abl6" style="top:330px"><b>7</b>  free(s);</div><div class="cl" id="Abl7" style="top:364px"><b>8</b>  printf(<i class="st">"%s"</i>, s);</div><div class="cl" id="Abl8" style="top:398px"><b>9</b>}</div>
+  <div class="runb" id="Abrun" style="top:464px">▶&nbsp; Run</div>
+  <div class="outp" style="top:534px"><div class="ol">OUTPUT</div><div class="ot" id="Abo"><span style="color:#2E7D4F">✓ Compiled</span></div></div>
+  <svg class="sink" width="390" height="819"><path id="Abi" d="M 17.4 339.6 C 121 325.08 306 326.4 380 340.92 C 391.1 362.7 383.7 392.4 361.5 399 C 232 408.24 84 406.92 13.7 395.04 C 2.5999999999999996 372.6 2.5999999999999996 359.4 28.5 336.96" stroke="#E5484D" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="AA" style="position:absolute;inset:0;z-index:1"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+  <div style="position:absolute;left:22px;top:64px;font-size:23px;font-weight:700;letter-spacing:-.3px">Playground</div>
+  <div style="position:absolute;right:16px;top:62px;height:34px;padding:0 14px;border-radius:17px;background:#EAF4FF;color:#0A6CC2;font-family:Mono;font-weight:600;font-size:14px;display:flex;align-items:center">main.rs</div>
+  <div style="position:absolute;left:14px;right:14px;top:112px;height:198px;border-radius:16px;background:#F4F5F7"></div>
+  <div class="cl" id="Aal0" style="top:126px"><b>1</b><i class="kw">fn</i> main() {</div><div class="cl" id="Aal1" style="top:160px"><b>2</b>    <i class="kw">let</i> s = String::from(<i class="st">"hi"</i>);</div><div class="cl" id="Aal2" style="top:194px"><b>3</b>    drop(s);</div><div class="cl" id="Aal3" style="top:228px"><b>4</b>    println!(<i class="st">"{s}"</i>);</div><div class="cl" id="Aal4" style="top:262px"><b>5</b>}</div>
+  <div class="runb" id="Aarun" style="top:328px">▶&nbsp; Run</div>
+  <div class="outp" style="top:398px"><div class="ol">OUTPUT</div><div class="ot" id="Aao"><span style="color:#E5484D">error[E0382]: borrow of moved value: `s`</span></div></div>
+  <svg class="sink" width="390" height="819"><path id="Agi" d="M 17.4 435.4 C 121 419.12 306 420.6 380 436.88 C 391.1 461.3 383.7 494.6 361.5 502 C 232 512.36 84 510.88 13.7 497.56 C 2.5999999999999996 472.4 2.5999999999999996 457.6 28.5 432.44" stroke="#0D99FF" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="Abar" style="position:absolute;z-index:2;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.35)"></div>
+    </div></div></div>
+  <div class="a chip bad" id="Abad" style="left:600px;top:690px">BEFORE <span class="ar" style="font-size:30px">قبل</span></div>
+  <div class="a chip good" id="Agood" style="left:600px;top:690px">AFTER <span class="ar" style="font-size:30px">بعد</span></div>
+  <div class="a nhand red" id="Anb" style="left:596px;top:800px">freed memory...<br>it still<br>compiles</div>
+  <div class="a nar red" id="Anba" style="left:576px;top:1060px">ذاكرة محرّرة... ويُترجَم رغم ذلك</div>
+  <div class="a nhand" id="Ang" style="left:596px;top:800px">stopped before<br>it runs</div>
+  <div class="a nar" id="Anga" style="left:576px;top:1060px">يتوقف الخطأ قبل التشغيل</div>
+  <div class="a piece" id="Acd" style="left:590px;top:1300px;width:310px;padding:22px 26px;border-radius:16px"><div class="mono" style="font-size:19px;color:#6B7280;letter-spacing:1px">STACK OVERFLOW 2025</div><div style="font-size:34px;font-weight:700;line-height:1.1;margin-top:8px">Most admired<br>language</div><div class="ar" style="font-size:28px;margin-top:10px;color:#374151;text-align:right">اللغة الأكثر إعجابًا</div></div>
+  <div class="a touch" id="Atouch" style="left:0;top:0"></div><div class="a ripple" id="Arip" style="left:0;top:0"></div>
+</div><div class="scene" id="B">
+  <div class="a tagp mono" id="Bchip" style="left:80px;top:160px;background:#0D99FF;color:#fff;font-size:28px">THE CATCH</div>
+  <div class="a paper strip" id="Bs1" style="left:80px;top:260px;font-size:80px">STRICT RULES</div>
+  <div class="a paper strip" id="Bs2" style="left:200px;top:386px;font-size:80px">FROM DAY ONE.</div>
+  <div class="a paper ar" id="Bs3" style="right:190px;top:526px;font-size:40px;padding:12px 28px 20px">قواعد صارمة من اليوم الأول.</div>
+  <div class="a" id="Bph" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="ph-wrap"><div class="ph-in">
+      <div id="BB" style="position:absolute;inset:0;z-index:0"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+  <div style="position:absolute;left:22px;top:64px;font-size:23px;font-weight:700;letter-spacing:-.3px">Playground</div>
+  <div style="position:absolute;right:16px;top:62px;height:34px;padding:0 14px;border-radius:17px;background:#EAF4FF;color:#0A6CC2;font-family:Mono;font-weight:600;font-size:14px;display:flex;align-items:center">main.rs</div>
+  <div style="position:absolute;left:14px;right:14px;top:112px;height:198px;border-radius:16px;background:#F4F5F7"></div>
+  <div class="cl" id="Bbl0" style="top:126px"><b>1</b><i class="kw">fn</i> main() {</div><div class="cl" id="Bbl1" style="top:160px"><b>2</b>    <i class="kw">let</i> a = String::from(<i class="st">"hi"</i>);</div><div class="cl" id="Bbl2" style="top:194px"><b>3</b>    <i class="kw">let</i> b = a;</div><div class="cl" id="Bbl3" style="top:228px"><b>4</b>    println!(<i class="st">"{a} {b}"</i>);</div><div class="cl" id="Bbl4" style="top:262px"><b>5</b>}</div>
+  <div class="runb" id="Bbrun" style="top:328px">▶&nbsp; Run</div>
+  <div class="outp" style="top:398px"><div class="ol">OUTPUT</div><div class="ot" id="Bbo"><span style="color:#E5484D">error[E0382]: borrow of moved value: `a`</span></div></div>
+  <svg class="sink" width="390" height="819"><path id="Bbi" d="M 17.4 203.6 C 121 189.08 306 190.4 380 204.92 C 391.1 226.7 383.7 256.4 361.5 263 C 232 272.24 84 270.92 13.7 259.04 C 2.5999999999999996 236.6 2.5999999999999996 223.4 28.5 200.96" stroke="#E5484D" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="BA" style="position:absolute;inset:0;z-index:1"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+  <div style="position:absolute;left:22px;top:64px;font-size:23px;font-weight:700;letter-spacing:-.3px">Playground</div>
+  <div style="position:absolute;right:16px;top:62px;height:34px;padding:0 14px;border-radius:17px;background:#EAF4FF;color:#0A6CC2;font-family:Mono;font-weight:600;font-size:14px;display:flex;align-items:center">main.rs</div>
+  <div style="position:absolute;left:14px;right:14px;top:112px;height:198px;border-radius:16px;background:#F4F5F7"></div>
+  <div class="cl" id="Bal0" style="top:126px"><b>1</b><i class="kw">fn</i> main() {</div><div class="cl" id="Bal1" style="top:160px"><b>2</b>    <i class="kw">let</i> a = String::from(<i class="st">"hi"</i>);</div><div class="cl" id="Bal2" style="top:194px"><b>3</b>    <i class="kw">let</i> b = <u id="Bamp">&amp;</u>a;</div><div class="cl" id="Bal3" style="top:228px"><b>4</b>    println!(<i class="st">"{a} {b}"</i>);</div><div class="cl" id="Bal4" style="top:262px"><b>5</b>}</div>
+  <div class="runb" id="Barun" style="top:328px">▶&nbsp; Run</div>
+  <div class="outp" style="top:398px"><div class="ol">OUTPUT</div><div class="ot" id="Bao"><span style="color:#111">hi hi</span></div></div>
+  <svg class="sink" width="390" height="819"><path id="Bgi" d="M 145.12 198.2 C 160.8 191.16 188.8 191.8 200 198.84 C 201.68 209.4 200.56 223.8 197.2 227 C 177.6 231.48 155.2 230.84 144.56 225.08 C 142.88 214.2 142.88 207.8 146.8 196.92" stroke="#0D99FF" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+      <div id="Bbar" style="position:absolute;z-index:2;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.35)"></div>
+    </div></div></div>
+  <div class="a chip bad" id="Bbad" style="left:600px;top:690px">BEFORE <span class="ar" style="font-size:30px">قبل</span></div>
+  <div class="a chip good" id="Bgood" style="left:600px;top:690px">AFTER <span class="ar" style="font-size:30px">بعد</span></div>
+  <div class="a nhand red" id="Bnb" style="left:596px;top:800px">a simple copy...<br>error</div>
+  <div class="a nar red" id="Bnba" style="left:576px;top:1060px">نسخة بسيطة... وخطأ</div>
+  <div class="a nhand" id="Bng" style="left:596px;top:800px">one &amp; fixes it:<br>ownership</div>
+  <div class="a nar" id="Bnga" style="left:576px;top:1060px">علامة &amp; واحدة تحلّها</div>
+  <div class="a piece" id="Bcd" style="left:590px;top:1300px;width:310px;padding:22px 26px;border-radius:16px"><div class="mono" style="font-size:22px;color:#6B7280;letter-spacing:2px">NEW ON DAY ONE</div><div class="codep" style="font-size:34px;margin-top:10px">ownership<br>borrowing<br>lifetimes</div></div>
+  <div class="a touch" id="Btouch" style="left:0;top:0"></div><div class="a ripple" id="Brip" style="left:0;top:0"></div>
+</div><div class="scene" id="V">
+  <div class="a tagp mono" id="Vchip" style="left:80px;top:160px;background:#0D99FF;color:#fff;font-size:28px">MY ADVICE</div>
+  <div class="a paper strip" id="Vs1" style="left:80px;top:260px;font-size:96px">BASICS FIRST,</div>
+  <div class="a paper strip blue" id="Vs2" style="left:250px;top:400px;font-size:96px">THEN RUST.</div>
+  <div class="a paper ar" id="Vs3" style="right:190px;top:560px;font-size:44px;padding:12px 30px 20px">الأساسيات أولًا، ثم Rust.</div>
+  <div class="a piece" id="Vc1" style="left:80px;top:740px;width:760px;padding:30px 36px">
+    <div style="display:flex;align-items:center;gap:24px"><div class="mono" style="font-size:34px;color:#fff;background:#374151;border-radius:12px;padding:6px 18px">1</div><div style="font-size:50px;font-weight:700">Python or JavaScript</div></div>
+    <div style="font-size:30px;color:#4B5563;margin-top:14px">variables, loops, functions, a small project</div>
+    <div class="ar" style="font-size:32px;color:#374151;margin-top:8px;text-align:right">تعلّم أساسيات البرمجة بمشروع صغير</div></div>
+  <svg class="ink" width="1080" height="1920"><path id="Varr" d="M 470 1060 C 486 1100 488 1140 470 1180 M 446 1156 L 470 1184 L 494 1152" stroke="#EAF4FF" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  <div class="a piece" id="Vc2" style="left:80px;top:1210px;width:760px;padding:30px 36px;background:#0D99FF;color:#fff">
+    <div style="display:flex;align-items:center;gap:24px"><div class="mono" style="font-size:34px;color:#0D99FF;background:#fff;border-radius:12px;padding:6px 18px">2</div><div style="font-size:56px;font-weight:700">Rust</div></div>
+    <div style="font-size:30px;margin-top:14px;opacity:.92">fast and safe programs: tools, servers, WebAssembly</div>
+    <div class="ar" style="font-size:32px;margin-top:8px;text-align:right">برامج سريعة وآمنة</div></div>
+  <div class="a nhand" id="Vn" style="left:90px;top:1500px;width:auto;white-space:nowrap;font-size:56px;transform:rotate(-2deg)">Rust first? Possible, just slower.</div>
+  <div class="a nar" id="Vna" style="right:190px;top:1570px;width:auto;white-space:nowrap;font-size:48px">البدء بها ممكن، لكنه أبطأ.</div>
+</div><div class="a end" id="end" style="left:0;top:0;width:1080px;height:1920px"><div style="position:absolute;left:0;right:0;top:150px;bottom:310px;display:flex;flex-direction:column;justify-content:center;padding:0 190px 0 90px">
+  <div class="a" id="e1" style="position:relative;font-size:150px;font-weight:700;letter-spacing:-4px;line-height:1">Keep it<br>simple.</div>
+  <div class="a ar" id="e2" style="position:relative;font-size:84px;margin-top:40px;text-align:right">اجعلها بسيطة.</div>
+  <div class="a" id="e3" style="position:relative;margin-top:160px;font-size:52px;font-weight:600">Follow for more UI/UX tutorials</div>
+  <div class="a ar" id="e4" style="position:relative;margin-top:18px;font-size:48px;text-align:right">تابعني لمزيد من دروس UI/UX</div></div></div><div class="grain"></div></div><script>
+const W=1080,H=1920,OX=94,OY=664,S=1.15,LD=14,PH={"ti":0.1,"pin":0.6,"chip":1.2,"b0":1.4,"ring":3.9,"rnote":4.1,"wipe":7.6,"a0":8.4,"gink":9.5,"gnote":9.8,"out":13.2},T0=[2.6,16.6];
+const V0=30.6,VD=9.5,END0=40.1,HF=2.05,HT=1.3;
+const sx=x=>OX+x*S, sy=y=>OY+y*S, EX=[OX+390*S*.75,H+80];
+const RUN=[[490,354],[354,354]];
+const $=id=>document.getElementById(id);
+const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const P=(t,a,b)=>C((t-a)/(b-a));
+const eo=p=>1-Math.pow(1-p,3), ei=p=>p*p*p, eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const spr=(t,k=8,w=13)=>t<=0?0:1-Math.exp(-k*t)*Math.cos(w*t);
+function T(id,o){const e=typeof id==='string'?$(id):id;if(!e)return;const{x=0,y=0,r=0,s=1,op=1}=o;e.style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+s+')';e.style.opacity=op;}
+function draw(id,p){const e=$(id);if(!e)return;e.style.strokeDashoffset=1-C(p);e.style.visibility=p>0?'visible':'hidden';}
+function reveal(id,p,rtl){const v=(1-C(p))*100;$(id).style.clipPath=rtl?'inset(0 0 0 '+v+'%)':'inset(0 '+v+'% 0 0)';}
+function show(id,on){const e=$(id);if(e)e.style.display=on?'':'none';}
+const sway=(t,i,amp=0.7)=>({r:Math.sin(t*1.4+i*1.7)*amp,y:Math.sin(t*1.1+i*2.3)*4});
+function drop(id,t,a,base,i,dy=-560){const p=spr(t-a);const w=sway(t,i);T(id,{y:dy*(1-p)+w.y*p,r:base+14*(1-p)*(i%2?1:-1)+w.r*p,op:t<a?0:1});}
+function fly(id,t,a,base,i,dx,dy){const p=ei(P(t,a,a+.6));const w=sway(t,i);T(id,{x:dx*p,y:w.y+dy*p,r:base+w.r+(dx>0?50:-50)*p,op:1});}
+function lift(id,t,a,base,i){const p=ei(P(t,a,a+.5));const w=sway(t,i);T(id,{y:w.y-1100*p,r:base+w.r+(i%2?20:-20)*p});}
+function touch(P0,t,path){
+  const th=$(P0+'touch'),rp=$(P0+'rip');if(t<path[0][0]-.25||t>path[path.length-1][0]+.4){th.style.opacity=0;rp.style.opacity=0;return;}
+  let x=path[0][1],y=path[0][2];for(let i=0;i<path.length-1;i++){const[a,x0,y0]=path[i],[b,x1,y1]=path[i+1];if(t>=a&&t<=b){const p=eio(P(t,a,b));x=x0+(x1-x0)*p;y=y0+(y1-y0)*p;}if(t>b){x=x1;y=y1;}}
+  const fin=P(t,path[0][0]-.25,path[0][0]),fout=1-P(t,path[path.length-1][0]+.1,path[path.length-1][0]+.4);
+  let s=1;path.forEach(q=>{if(q[3]){const d=t-q[0];if(d>-.12&&d<.18)s=Math.min(s,.78+.22*Math.abs(d<0?d/.12:d/.18));}});
+  T(th,{x,y,s,op:Math.min(fin,fout)});
+  let rs=0,ro=0;path.forEach(q=>{if(q[3]){const d=t-q[0];if(d>=0&&d<.5){rs=1+2.2*eo(d/.5);ro=1-d/.5;}}});T(rp,{x,y,s:rs,op:ro});
+}
+const press=(t,taps)=>{let s=1;taps.forEach(x=>{const d=t-x;if(d>-.08&&d<.25)s=Math.min(s,.9+.1*Math.abs(d<0?d/.08:d/.25));});return s;};
+const tapPath=(q,x,y)=>[[q-.45,EX[0],EX[1],0],[q,x,y,1],[q+.45,EX[0],EX[1],0]];
+
+// ---------- hook ----------
+const HOOKP=[['h0',-2.5],['h1',-1.5],['h2',2],['h3',-1.2],['h4',-2],['h5',2],['hN',-4],['hNa',0]];
+function hookAt(t){
+  show('hook',t<HF+.8);if(t>=HF+.8)return;
+  const cam=1+0.03*eo(P(t,0,HF));$('hook').style.transform='scale('+cam+')';
+  HOOKP.forEach(([id,b],i)=>{const dir=i%2?1:-1;if(t<HF){const w=sway(t,i);let s=1;if(id==='h4'){const d=t-HT;if(d>-.1&&d<.25)s=.97+.03*Math.abs(d<0?d/.1:d/.25);}T(id,{y:w.y,r:b+w.r,s});}else fly(id,t,HF+.035*i,b,i,dir*(W*.65+90*i),-200-60*i);});
+  draw('hU',1);draw('hA',1);const out=1-P(t,HF,HF+.35);$('hU').style.opacity=out;$('hA').style.opacity=out;
+  $('hR').style.color=t>HT&&t<HF?'#0D99FF':'#6B7280';
+  const r=$('hR').getBoundingClientRect();touch('h',t,[[HT-.4,W*.7,H+60,0],[HT,r.left+r.width/2,r.top+r.height/2,1],[HT+.5,W*.75,H+80,0]]);
+}
+
+// ---------- lessons ----------
+function phoneIO(P0,u){const pi=spr(u-PH.pin,7,11);const po=ei(P(u,PH.out+.05,PH.out+.6));T(P0+'ph',{y:H*.85*(1-pi)+H*1.25*po,r:4*(1-pi),op:u<PH.pin?0:1});}
+function titles(P0,u){const L=[[P0+'chip',-3],[P0+'s1',-1.5],[P0+'s2',1.5],[P0+'s3',-1]];
+  L.forEach(([id,base],i)=>{if(u<PH.out)drop(id,u,PH.ti+.14*i,base,i);else lift(id,u,PH.out+.04*i,base,i);});}
+function chips(P0,u){const sw=PH.wipe+.4,pb=spr(u-PH.chip,9,14),pg=spr(u-sw,9,14),out=1-P(u,PH.out,PH.out+.3);
+  T(P0+'bad',{s:u<sw?pb:Math.max(0,1-P(u,sw-.15,sw)),op:u<PH.chip?0:out});T(P0+'good',{s:pg,op:u<sw?0:out});}
+function wipe(P0,u){const wp=eio(P(u,PH.wipe,PH.wipe+.8)),bx=wp*390;$(P0+'A').style.clipPath='inset(0 '+(390-bx)+'px 0 0)';$(P0+'bar').style.left=bx+'px';$(P0+'bar').style.opacity=u>PH.wipe-.05&&u<PH.wipe+.85?1:0;}
+function notes(P0,u){
+  draw(P0+'bi',P(u,PH.ring,PH.ring+.5));reveal(P0+'nb',P(u,PH.rnote,PH.rnote+.7));reveal(P0+'nba',P(u,PH.rnote+.4,PH.rnote+1.1),true);
+  const oq=1-P(u,PH.wipe-.1,PH.wipe+.2);[P0+'nb',P0+'nba'].forEach(id=>{$(id).style.opacity=oq;});
+  draw(P0+'gi',P(u,PH.gink,PH.gink+.5));reveal(P0+'ng',P(u,PH.gnote,PH.gnote+.7));reveal(P0+'nga',P(u,PH.gnote+.4,PH.gnote+1.1),true);
+  const og=1-P(u,PH.out,PH.out+.3);[P0+'ng',P0+'nga'].forEach(id=>{$(id).style.opacity=og;});
+}
+function extra(P0,u){const a=PH.gnote+1.3,p=spr(u-a,8,12),w=sway(u,2);T(P0+'cd',{y:300*(1-p)+w.y,r:-1.5+w.r,op:u<a?0:(u<PH.out?1:1-P(u,PH.out,PH.out+.3))});}
+function runs(P0,i,u){
+  const tb=PH.b0+1.0,ta=PH.a0+.4,[yb,ya]=RUN[i];
+  T(P0+'brun',{s:press(u,[tb])});T(P0+'arun',{s:press(u,[ta])});
+  reveal(P0+'bo',P(u,tb+.15,tb+.65));reveal(P0+'ao',P(u,ta+.15,ta+.65));
+  if(u<PH.wipe)touch(P0,u,tapPath(tb,sx(195),sy(yb)));else touch(P0,u,tapPath(ta,sx(195),sy(ya)));
+}
+function life(P0,u){if(P0==='B'){const a=PH.wipe+.6,p=spr(u-a,9,14);T('Bamp',{s:u<a?1:1+.5*(1-p)*(p>0?1:0)+0*p});}}
+const IDS=["A","B"];
+function lessonAt(t){IDS.forEach((P0,i)=>{const u=t-T0[i];const on=u>-.1&&u<LD+.05;show(P0,on);if(!on)return;
+  titles(P0,u);phoneIO(P0,u);chips(P0,u);wipe(P0,u);notes(P0,u);extra(P0,u);runs(P0,i,u);life(P0,u);});}
+
+// ---------- verdict ----------
+function verdictAt(t){const u=t-V0;const on=u>-.1&&u<VD+.05;show('V',on);if(!on)return;const O=VD-.9;
+  [['Vchip',-3],['Vs1',-1.5],['Vs2',1.5],['Vs3',-1]].forEach(([id,b],i)=>{if(u<O)drop(id,u,.1+.14*i,b,i);else lift(id,u,O+.04*i,b,i);});
+  [['Vc1',-1,1.0],['Vc2',1,2.9]].forEach(([id,b,a],i)=>{const p=spr(u-a,8,12),w=sway(u,i+3,.5);if(u<O)T(id,{y:600*(1-p)+w.y,r:b+w.r+4*(1-p),op:u<a?0:1});else lift(id,u,O+.08+.05*i,b,i);});
+  draw('Varr',P(u,2.2,2.8));$('Varr').style.opacity=1-P(u,O,O+.3);
+  reveal('Vn',P(u,4.6,5.5));reveal('Vna',P(u,5.2,6.0),true);const on2=1-P(u,O,O+.3);$('Vn').style.opacity=on2;$('Vna').style.opacity=on2;}
+function endAt(t){show('end',t>END0-.05);if(t<=END0-.05)return;
+  const p=spr(t-END0,7,10);T('end',{y:H*1.02*(1-p),r:6*(1-p)});
+  [['e1',.65],['e2',.95],['e3',1.45],['e4',1.65]].forEach(([id,a])=>{const q=spr(t-END0-a,9,14);T(id,{y:60*(1-q),op:C((t-END0-a)/.25)});});}
+window.setT=function(t){hookAt(t);lessonAt(t);verdictAt(t);endAt(t);};
+document.fonts.ready.then(()=>{window.setT(0);window.ready=true;});
+</script></body></html>
