@@ -1,0 +1,182 @@
+[
+ {
+  "t": 0.05,
+  "sfx": "motif",
+  "label": "signature"
+ },
+ {
+  "t": 1.3,
+  "sfx": "touch",
+  "label": "hook start"
+ },
+ {
+  "t": 1.36,
+  "sfx": "note",
+  "label": "site 1",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 2.2,
+  "sfx": "rustle",
+  "label": "paper blown",
+  "opts": {
+   "len": 0.7
+  }
+ },
+ {
+  "t": 3.05,
+  "sfx": "slap",
+  "label": "A title"
+ },
+ {
+  "t": 6.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 10.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 12,
+  "sfx": "touch",
+  "label": "tap"
+ },
+ {
+  "t": 17.05,
+  "sfx": "slap",
+  "label": "B title"
+ },
+ {
+  "t": 20.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 24.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 26,
+  "sfx": "touch",
+  "label": "tap"
+ },
+ {
+  "t": 31.05,
+  "sfx": "slap",
+  "label": "C title"
+ },
+ {
+  "t": 34.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 38.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 40,
+  "sfx": "touch",
+  "label": "tap"
+ },
+ {
+  "t": 40.08,
+  "sfx": "success",
+  "label": "passed"
+ },
+ {
+  "t": 45.05,
+  "sfx": "slap",
+  "label": "D title"
+ },
+ {
+  "t": 48.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 52.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 59.05,
+  "sfx": "slap",
+  "label": "E title"
+ },
+ {
+  "t": 62.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 66.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 73.05,
+  "sfx": "slap",
+  "label": "F title"
+ },
+ {
+  "t": 76.7,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 80.65,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 86.8,
+  "sfx": "flip",
+  "label": "end sheet"
+ },
+ {
+  "t": 87.35,
+  "sfx": "note",
+  "label": "keep it simple",
+  "opts": {
+   "pitch": "F#5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 89.3,
+  "sfx": "motif",
+  "label": "signature end"
+ }
+]

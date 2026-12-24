@@ -1,0 +1,118 @@
+How to learn to code for free: 6 sites, in order — AG Studio
+Série : Learn UI/UX (design et développement) · Sans musique, effets sonores « papier et encre » · -14 LUFS
+Accroche : « How to learn to code for free » / « كيف تتعلم البرمجة مجانًا؟ »
+Contenu : 6 sites gratuits dans l'ordre d'un parcours, chacun montré avant / après sur un téléphone (l'erreur du débutant, puis ce que le site apporte) :
+1. roadmap.sh (choisir son parcours) · 2. CS50 (comprendre les bases) · 3. freeCodeCamp, ou The Odin Project (apprendre en codant) · 4. MDN Web Docs (la référence) · 5. Exercism (s'entraîner avec des retours) · 6. Frontend Mentor (coder de vrais designs).
+Interfaces fictives et génériques : aucun site n'est redessiné, aucun logo (pas de fichiers fournis), les noms sont écrits en texte. Aucun chiffre ni classement repris des sources.
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. 1re image = couverture ; « SWIPE → / اسحب للمزيد » sur chaque image ; « Visit my profile » à la fin.
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to learn to code for free: 6 sites, in order 💻
+
+LÉGENDE (EN + AR)
+You don't need to pay to start coding. Pick a path, learn the basics, code every step, check the docs, get feedback, then build real designs. Save it for later.
+لا تحتاج إلى الدفع لتبدأ البرمجة. اختر مسارك، وافهم الأساسيات، واكتب الكود في كل خطوة، وابحث في المرجع، واحصل على ملاحظات، ثم ابنِ تصاميم حقيقية. احفظها لوقت لاحق.
+
+#coding #learntocode #programming #webdevelopment #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Which site are you using right now? 👇
+أي موقع تستخدم الآن؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:31)
+==================================================
+
+TITRE
+How to Learn to Code for Free: 6 Sites, in Order | كيف تتعلم البرمجة مجانًا: 6 مواقع بالترتيب
+
+DESCRIPTION (EN)
+6 free sites, in the order to use them:
+1. roadmap.sh: pick your path.
+2. CS50: understand how code really works.
+3. freeCodeCamp (or The Odin Project): learn by coding at every step.
+4. MDN Web Docs: look things up in clear, up-to-date docs.
+5. Exercism: practice with tests and free mentors.
+6. Frontend Mentor: build real designs for your portfolio.
+All free to start. One site at a time.
+The interfaces in this video are fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+ستة مواقع مجانية بترتيب استخدامها:
+1. roadmap.sh: اختر مسارك.
+2. CS50: افهم كيف يعمل الكود فعلًا.
+3. freeCodeCamp (أو The Odin Project): تعلّم بكتابة الكود في كل خطوة.
+4. MDN Web Docs: ابحث في مرجع واضح ومحدَّث.
+5. Exercism: تدرّب مع اختبارات ومرشدين مجانًا.
+6. Frontend Mentor: ابنِ تصاميم حقيقية لملف أعمالك.
+كلها مجانية للبدء. موقع واحد في كل مرة.
+الواجهات في الفيديو خيالية.
+تابعني لمزيد من دروس UI/UX.
+
+HASHTAGS
+#coding #learntocode #programming #webdevelopment #uiux #تعلم_البرمجة #برمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:37)
+==================================================
+
+TITRE
+How to Learn to Code for Free: 6 Sites, in Order | كيف تتعلم البرمجة مجانًا: 6 مواقع بالترتيب
+
+DESCRIPTION (EN)
+You don't need to pay to start coding. In this video: 6 free sites, in the order to use them, each shown before and after on a phone, with the beginner mistake to avoid and what to do instead. Then a recap.
+
+Chapters
+0:00 roadmap.sh: pick your path
+0:33 CS50: understand the basics
+1:04 freeCodeCamp: learn by coding
+1:35 MDN Web Docs: the reference
+2:06 Exercism: practice with feedback
+2:37 Frontend Mentor: build real designs
+3:08 Recap
+
+Links
+roadmap.sh · cs50.harvard.edu/x · freecodecamp.org · theodinproject.com · developer.mozilla.org · exercism.org · frontendmentor.io
+
+All free to start (Frontend Mentor also has a paid plan). One site at a time.
+The interfaces in this video are fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+لا تحتاج إلى الدفع لتبدأ البرمجة. في هذا الفيديو: ستة مواقع مجانية بترتيب استخدامها، قبل وبعد على الهاتف، مع الخطأ الشائع عند المبتدئين وما يجب فعله بدلًا منه. ثم خلاصة.
+
+الفصول
+0:00 ‏roadmap.sh: اختر مسارك
+0:33 ‏CS50: افهم الأساسيات
+1:04 ‏freeCodeCamp: تعلّم بكتابة الكود
+1:35 ‏MDN Web Docs: المرجع الموثوق
+2:06 ‏Exercism: تدرّب مع ملاحظات
+2:37 ‏Frontend Mentor: ابنِ تصاميم حقيقية
+3:08 الخلاصة
+
+كلها مجانية للبدء (لدى Frontend Mentor خطة مدفوعة أيضًا). موقع واحد في كل مرة.
+الواجهات في الفيديو خيالية.
+تابعني لمزيد من دروس UI/UX.
+
+TAGS / HASHTAGS
+#coding #learntocode #programming #webdevelopment #uiux #تعلم_البرمجة #برمجة
+
+COMMENTAIRE À ÉPINGLER
+Which free site helped you the most? 👇
+أي موقع مجاني ساعدك أكثر؟ 👇
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 24 décembre 2026 (WebSearch, mode étendu). Sites choisis car cités par la plupart des guides ; aucun classement ni chiffre repris.
+freeCodeCamp et The Odin Project = parcours complets gratuits ; MDN = référence ; roadmap.sh = feuilles de route par métier ; CS50x et Exercism souvent cités :
+https://www.boot.dev/blog/education/best-free-coding-websites · https://daily.dev/blog/best-websites-learn-programming/ · https://www.analyticsinsight.net/top-list/10-best-free-websites-to-learn-coding-for-beginners · https://monovm.com/blog/35-sites-to-learn-coding-for-free/
+CS50x gratuit avec certificat gratuit ; Exercism gratuit avec mentorat humain facultatif ; Frontend Mentor gratuit avec des plans payants ; commencer par un cours structuré puis pratiquer :
+https://scrimba.com/articles/best-coding-practice-platforms-and-challenge-websites-in-2026/ · https://www.alphonsolabs.com/best-coding-practice-platforms-beginners-2026/ · https://mimo.org/blog/coding-websites-for-beginners · https://daily.dev/blog/best-websites-learn-programming-developer-guide/

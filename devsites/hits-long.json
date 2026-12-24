@@ -1,0 +1,301 @@
+[
+ {
+  "t": 0.05,
+  "sfx": "motif",
+  "label": "signature"
+ },
+ {
+  "t": 1.3,
+  "sfx": "touch",
+  "label": "hook start"
+ },
+ {
+  "t": 1.36,
+  "sfx": "note",
+  "label": "site 1",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 2.4,
+  "sfx": "rustle",
+  "label": "paper blown",
+  "opts": {
+   "len": 0.7
+  }
+ },
+ {
+  "t": 3.25,
+  "sfx": "slap",
+  "label": "A title"
+ },
+ {
+  "t": 8.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 9.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 17.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 18.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 18.6,
+  "sfx": "touch",
+  "label": "tap"
+ },
+ {
+  "t": 34.25,
+  "sfx": "slap",
+  "label": "B title"
+ },
+ {
+  "t": 39.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 40.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 48.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 49.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 49.6,
+  "sfx": "touch",
+  "label": "tap"
+ },
+ {
+  "t": 65.25,
+  "sfx": "slap",
+  "label": "C title"
+ },
+ {
+  "t": 70.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 71.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 79.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 80.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 80.6,
+  "sfx": "touch",
+  "label": "tap"
+ },
+ {
+  "t": 80.68,
+  "sfx": "success",
+  "label": "passed"
+ },
+ {
+  "t": 96.25,
+  "sfx": "slap",
+  "label": "D title"
+ },
+ {
+  "t": 101.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 102.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 110.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 111.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 127.25,
+  "sfx": "slap",
+  "label": "E title"
+ },
+ {
+  "t": 132.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 133.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 141.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 142.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 158.25,
+  "sfx": "slap",
+  "label": "F title"
+ },
+ {
+  "t": 163.4,
+  "sfx": "nope",
+  "label": "mistake"
+ },
+ {
+  "t": 164.6,
+  "sfx": "flip",
+  "label": "card mistake"
+ },
+ {
+  "t": 172.25,
+  "sfx": "note",
+  "label": "after",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 173.6,
+  "sfx": "flip",
+  "label": "card do"
+ },
+ {
+  "t": 189.10000000000002,
+  "sfx": "flip",
+  "label": "recap"
+ },
+ {
+  "t": 191.1,
+  "sfx": "note",
+  "label": "site 1",
+  "opts": {
+   "pitch": "D5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 193.7,
+  "sfx": "note",
+  "label": "site 2",
+  "opts": {
+   "pitch": "E5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 196.3,
+  "sfx": "note",
+  "label": "site 3",
+  "opts": {
+   "pitch": "F#5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 198.9,
+  "sfx": "note",
+  "label": "site 4",
+  "opts": {
+   "pitch": "A5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 201.5,
+  "sfx": "note",
+  "label": "site 5",
+  "opts": {
+   "pitch": "B5",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 204.1,
+  "sfx": "note",
+  "label": "site 6",
+  "opts": {
+   "pitch": "D6",
+   "len": 0.6
+  }
+ },
+ {
+  "t": 211,
+  "sfx": "flip",
+  "label": "end sheet"
+ },
+ {
+  "t": 211.55,
+  "sfx": "note",
+  "label": "keep it simple",
+  "opts": {
+   "pitch": "F#5",
+   "len": 0.7
+  }
+ },
+ {
+  "t": 215.4,
+  "sfx": "motif",
+  "label": "signature end"
+ }
+]
