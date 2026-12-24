@@ -36,21 +36,22 @@ export function kineticFilm(M, K, cfg) {
   // ---------------------------------------------------------------- sound
   const HITS = [];
   const hit = (bb, l, s, o) => HITS.push(o ? [bb, l, s, o] : [bb, l, s]);
-  hit(0, 'hook slam', 'thud', { pitch: 'A1' }); hit(0, 'hook whoosh', 'whoosh', { len: 0.35 });
+  const QUIET = !!cfg.quiet;   // quiet: one sound per important moment (paper & ink palette rule)
+  hit(0, 'hook slam', 'thud', { pitch: 'A1' }); if (!QUIET) hit(0, 'hook whoosh', 'whoosh', { len: 0.35 });
   const G0 = HOOK - 1.8, CH = cfg.hook.style === 'cover';
-  if (CH) { (cfg.hook.hits || []).forEach(([o, l, sfx, opt]) => hit(o, l, sfx, opt)); hit(HOOK - 0.9, 'hook push', 'whoosh', { len: 0.45 }); hit(HOOK, 'hook land', 'sub'); }
+  if (CH) { (cfg.hook.hits || []).forEach(([o, l, sfx, opt]) => hit(o, l, sfx, opt)); hit(HOOK - 0.9, 'hook push', 'whoosh', { len: 0.45 }); if (!QUIET) hit(HOOK, 'hook land', 'sub'); }
   else { [1, 1.8].forEach((x) => hit(x * HOOK / 4, 'tags', 'tick')); hit(G0, 'tags gather', 'whoosh', { len: 0.4 });
     hit(HOOK, 'riser into wipe', 'riser', { len: 1.1 }); hit(HOOK, 'ring wipe', 'impact'); }
   SCENES.forEach((s) => {
-    if (s.kind === 'part') { if (s.b0 > HOOK) hit(s.b0, 'push', 'whoosh', { len: 0.45 }); hit(s.b0 + 0.1, 'part', 'sub'); hit(s.b0 + 0.6, 'part title', 'whoosh', { len: 0.3 }); }
+    if (s.kind === 'part') { if (s.b0 > HOOK) hit(s.b0, 'push', 'whoosh', { len: 0.45 }); if (!QUIET) { hit(s.b0 + 0.1, 'part', 'sub'); hit(s.b0 + 0.6, 'part title', 'whoosh', { len: 0.3 }); } }
     if (s.kind === 'item') {
-      if (s.b0 > HOOK && SCENES[SCENES.indexOf(s) - 1].kind !== 'part') { hit(s.b0, 'push', 'whoosh', { len: 0.45 }); hit(s.b0, 'sub', 'sub'); }
-      hit(s.b0 + 0.9, 'title', 'whoosh', { len: 0.25 }); hit(s.b0 + 2.0, 'arabic', 'tick');
+      if (s.b0 > HOOK && SCENES[SCENES.indexOf(s) - 1].kind !== 'part') { hit(s.b0, 'push', 'whoosh', { len: 0.45 }); if (!QUIET) hit(s.b0, 'sub', 'sub'); }
+      if (!QUIET) { hit(s.b0 + 0.9, 'title', 'whoosh', { len: 0.25 }); hit(s.b0 + 2.0, 'arabic', 'tick'); }
       if (LONG && s.it.tip) hit(s.b0 + (s.it.tipAt || 12), 'tip', 'tok', { pitch: 'G5' });
       (s.it.vig.hits || []).forEach(([o, l, sfx, opt]) => { if (o < s.len - 0.5) hit(s.b0 + o, l, sfx, opt); });
     }
     if (s.kind === 'recap') { hit(s.b0, 'recap push', 'whoosh', { len: 0.45 }); (cfg.recap.vig.hits || []).forEach(([o, l, sfx, opt]) => hit(s.b0 + o, l, sfx, opt)); }
-    if (s.kind === 'end') { hit(s.b0, 'end wipe', 'impact'); hit(s.b0 + 2, 'follow', 'tick'); }
+    if (s.kind === 'end') { hit(s.b0, 'end wipe', 'impact'); if (!QUIET) hit(s.b0 + 2, 'follow', 'tick'); }
   });
 
   // ---------------------------------------------------------------- drawing
@@ -220,14 +221,14 @@ export function kineticFilm(M, K, cfg) {
       const top = kind === 'tiktok' ? 330 : 260;
       txt(ctx, 'LEARN UI/UX', X0, top, 28, { w: 600, family: F.mono, color: C.sub }); txt(ctx, 'AG STUDIO', W - X0, top, 28, { w: 600, family: F.mono, color: C.sub, align: 'right' });
       const size = Math.min(...cv.lines.map((l) => fit(ctx, l, 170, CW)));
-      cv.lines.forEach((s, i) => txt(ctx, s, X0, top + 200 + i * size * 1.02, size, { color: '#FFFFFF' }));
+      cv.lines.forEach((s, i) => lineAccent(ctx, s, X0, top + 200 + i * size * 1.02, size, cv.accent));
       const ya = top + 200 + (cv.lines.length - 1) * size * 1.02 + 120;
       txt(ctx, cv.ar, XC, ya, fit(ctx, cv.ar, 72, CW, 700, F.ar), { family: F.ar, align: 'right', rtl: true });
       cv.art(ctx, X0, ya + 60, CW, top + 1100 - ya - 60);
     } else {
       txt(ctx, 'LEARN UI/UX', X0, 110, 30, { w: 600, family: F.mono, color: C.sub }); txt(ctx, 'AG STUDIO', W - X0, 110, 30, { w: 600, family: F.mono, color: C.sub, align: 'right' });
       const size = Math.min(...cv.lines.map((l) => fit(ctx, l, 160, 1000)));
-      cv.lines.forEach((s, i) => txt(ctx, s, X0, 330 + i * size * 1.02, size, { color: '#FFFFFF' }));
+      cv.lines.forEach((s, i) => lineAccent(ctx, s, X0, 330 + i * size * 1.02, size, cv.accent));
       txt(ctx, cv.ar, X0 + 1000, 920, fit(ctx, cv.ar, 72, 1000, 700, F.ar), { family: F.ar, align: 'right', rtl: true });
       cv.art(ctx, 1200, 200, 610, 720);
     }
