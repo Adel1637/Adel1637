@@ -104,7 +104,7 @@ if (process.argv[1] && process.argv[1].endsWith('slides.mjs')) {
   const css = baseCss + `body{background:#111}.s{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Plex;background:#252E38;color:#fff;margin-bottom:40px}`
     // zone sûre TikTok : le contenu est réduit et placé hors des zones couvertes par l'interface
     // (onglets en haut, boutons à droite, légende en bas) ; le fond et le grain restent plein écran
-    + `.safe{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:translate(74px,150px) scale(.76);transform-origin:0 0}`;
+    + `.safe{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:translate(70px,350px) scale(.64);transform-origin:0 0}`;
   const safe = (h) => h.replace(/(<section class="s"[^>]*>)([\s\S]*?)(<div class="grain"><\/div><\/section>)/g, '$1<div class="safe">$2</div>$3');
   fs.writeFileSync(path.join(here, 'carousel.html'), `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${safe(s1 + LESSONS.map(lessonSlide).join('') + sEnd)}<script>document.fonts.ready.then(()=>{window.ready=true})</script></body></html>`);
   console.log('slides', 2 + LESSONS.length);
