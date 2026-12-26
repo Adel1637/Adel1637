@@ -1,0 +1,122 @@
+How to design a sign-up form the right way — AG Studio (style logiciel sombre)
+Série : Learn UI/UX · Sans musique, effets sonores « papier et encre » (peu de sons) · -14 LUFS
+Accroche : « How to design a sign-up form? » / « كيف تصمّم نموذج تسجيل بالطريقة الصحيحة؟ » (1re image = couverture)
+Contenu : 5 étapes, chacune montrée avant / après sur deux téléphones (demander moins, laisser essayer d'abord, montrer les règles du mot de passe, vérifier au bon moment, nommer le bouton). Vidéo longue : une scène « comment faire » par étape + liste de vérification.
+L'application montrée (recettes de cuisine) est fictive. Leçons différentes de « How to design a login page ». Les noms Google et Apple apparaissent en texte seulement, sans logo.
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to design a sign-up form the right way ✍️
+
+LÉGENDE (EN + AR)
+5 steps: ask for less, let them try first, show the password rules, check at the right time, name the button. Save it for your next form.
+خمس خطوات: اطلب أقل، دعهم يجرّبون أولًا، أظهر شروط كلمة المرور، تحقّق في الوقت المناسب، واكتب على الزر ما سيحدث. احفظها لنموذجك القادم.
+
+#uxdesign #uidesign #formdesign #learnuiux #تجربة_المستخدم
+
+COMMENTAIRE À ÉPINGLER
+How many fields does your sign-up form have? 👇
+كم حقلًا في نموذج التسجيل لديك؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:00)
+==================================================
+
+TITRE
+How to Design a Sign-Up Form the Right Way | كيف تصمّم نموذج تسجيل بالطريقة الصحيحة؟
+
+DESCRIPTION (EN)
+How to design a sign-up form, in 5 steps:
+1. Ask for less: email and password, the rest can wait.
+2. Let them try first: ask for an account when it helps them.
+3. Show the password rules before they type.
+4. Check a field when they leave it, not while they type.
+5. Name the button: “Create account”, not “Submit”.
+The app in this video is fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+كيف تصمّم نموذج تسجيل، في 5 خطوات:
+1. اطلب أقل: البريد وكلمة المرور، والباقي لاحقًا.
+2. دعهم يجرّبون أولًا: اطلب الحساب عندما يفيدهم.
+3. أظهر شروط كلمة المرور قبل الكتابة.
+4. تحقّق من الحقل عند الخروج منه لا أثناء الكتابة.
+5. اكتب على الزر ما سيحدث: «إنشاء حساب» بدل «إرسال».
+التطبيق في الفيديو خيالي.
+تابعني لمزيد من دروس UI/UX.
+
+HASHTAGS
+#uxdesign #uiux #uidesign #formdesign #signup #learnuiux #تجربة_المستخدم
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (2:34)
+==================================================
+
+TITRE
+How to Design a Sign-Up Form the Right Way (5 Steps + Checklist) | كيف تصمّم نموذج تسجيل بالطريقة الصحيحة؟
+
+DESCRIPTION (EN)
+A sign-up form is the first thing you ask of your users. Make it short and clear. In this video: 5 steps, each one shown before and after on two phones, then how to do it in practice. Then a short checklist before you publish.
+
+Chapters
+0:00 Ask for less
+0:31 Let them try first
+0:58 Show the password rules
+1:25 Check at the right time
+1:52 Name the button
+2:19 Checklist
+
+Checklist
+✓ Only the fields you need today
+✓ People can look around first
+✓ Password rules are visible
+✓ Errors explain, nothing is erased
+✓ The button says what happens
+
+The app in this video is fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+نموذج التسجيل هو أول ما تطلبه من المستخدم، فاجعله قصيرًا وواضحًا. في هذا الفيديو: 5 خطوات، كل خطوة قبل وبعد على هاتفين، ثم كيف تطبّقها عمليًا. ثم قائمة تحقق قصيرة قبل النشر.
+
+الفصول
+0:00 اطلب أقل
+0:31 التجربة أولًا
+0:58 شروط كلمة المرور
+1:25 الوقت المناسب
+1:52 زر واضح
+2:19 قائمة التحقق
+
+قائمة التحقق
+✓ الحقول التي تحتاجها اليوم فقط
+✓ يمكن للزائر أن يتصفّح أولًا
+✓ شروط كلمة المرور ظاهرة
+✓ الأخطاء واضحة ولا يُمحى أي شيء
+✓ الزر يقول ما سيحدث
+
+التطبيق في الفيديو خيالي.
+تابعني لمزيد من دروس UI/UX.
+
+TAGS / HASHTAGS
+#uxdesign #uiux #uidesign #formdesign #signup #learnuiux #تجربة_المستخدم
+
+COMMENTAIRE À ÉPINGLER
+What makes you leave a sign-up form? 👇
+ما الذي يجعلك تترك نموذج التسجيل؟ 👇
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche et lecture des pages le 26 décembre 2026. Aucun chiffre de conversion repris.
+E-mail + mot de passe, le reste plus tard ; e-mail vérifié en quittant le champ, règles du mot de passe en direct ; pas de deuxième champ mot de passe ; ne rien effacer ; bouton « Create account » : https://www.authgear.com/post/login-signup-ux-guide/
+Bouton qui nomme le résultat, « Continue with… » en plus, erreurs à côté du champ : https://kompassify.com/blog/signup-flow-best-practices
+Laisser essayer avant de demander un compte, connexion en une touche : https://www.eleken.co/blog-posts/sign-up-flow
+Désaccord entre sources : Kompassify conseille de vérifier pendant la frappe, Authgear en quittant le champ pour l'e-mail. On garde : e-mail en quittant le champ, règles du mot de passe en direct.
+Mot de passe : NIST SP 800-63B-4 (15 caractères quand le mot de passe est la seule protection, pas de règles de composition, liste des mots de passe courants), lu dans des résumés et non dans le texte officiel : https://randomkeygen.com/guides/nist-password-guidelines · https://passwork.pro/blog/nist-password-guidelines-2026-what-sp-800-63b-4-requires/

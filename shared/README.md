@@ -12,3 +12,16 @@
 **Règle : l'accroche est obligatoire pour chaque vidéo** (`accroche.md`).
 
 Étapes : découpage (avec l'accroche écrite en premier) → `film.js` → `shared/finish.sh <film>` (accroche vérifiée, puis rendu, sons, mixage, couvertures) → textes → zip.
+
+## Style « logiciel sombre » (sujets avant / après, depuis le 26 déc. 2026)
+
+| Fichier | Rôle |
+|---|---|
+| `kit-dark.js` | Boîte à outils d'un sujet : téléphones, fenêtres, champs, bulles, paires avant / après, listes ; `buildTopic` fabrique le Short et la vidéo longue à partir des mêmes étapes |
+| `ui2027-topic.js`, `signup-topic.js`, `aicode-topic.js` | Exemples de sujets : étapes (titres EN + AR, astuce, « comment », erreur) + dessins |
+| `new-film.py` | Crée les dossiers `<clé>-short` et `<clé>-long` |
+| `produce.sh` | Rendu complet de plusieurs films : `finish.sh`, sons papier et encre, mixage, miniature YouTube |
+| `carousel-dark.mjs`, `carousel-shots.py` | Carrousel TikTok (zone visible x 70 à 760, y 350 à 1580) : écrans tirés du Short, puis images `Slide-0N.png` |
+| `package.sh` | Dossier de livraison + zip |
+
+Ordre : `<clé>-topic.js` → `new-film.py` → images de contrôle → `produce.sh` → `carousels/<clé>/carousel.mjs` + `carousel-shots.py` → textes → `package.sh`.

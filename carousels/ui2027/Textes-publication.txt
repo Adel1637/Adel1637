@@ -1,0 +1,124 @@
+UI in 2027: what's in, what's out — AG Studio (style logiciel sombre)
+Série : Learn UI/UX · Sans musique, effets sonores « papier et encre » (peu de sons) · -14 LUFS
+Accroche : « UI in 2027: what's in, what's out? » / « الواجهات في 2027: ما الرائج وما المتراجع؟ » (1re image = couverture)
+Contenu : 4 idées qui montent (agents qui demandent d'abord, écrans qui s'adaptent avec un menu stable, vrais composants, accessibilité dès le départ) et 3 qui reculent (verre partout, IA sur chaque bouton, look « fait par IA »). Chaque idée est montrée avant / après. Vidéo longue : une scène « comment faire » par idée.
+Écrans fictifs. Ces tendances sont des avis de designers, pas des certitudes : aucun pourcentage n'est affiché. À publier de préférence début janvier 2027.
+Photos réelles CC0 (domaine public), Wikimedia Commons : côte d'Acadia https://commons.wikimedia.org/wiki/File:Granite_sea_cliffs_and_surf_along_Ocean_Path_in_a_portrait_view,_Acadia_National_Park,_Maine.jpg · vélo https://commons.wikimedia.org/wiki/File:White_bicycle_(Unsplash).jpg
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+9 images 1080×1920, dans l'ordre Slide-01 à Slide-09. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+UI in 2027: what's in, what's out? 👀
+
+LÉGENDE (EN + AR)
+4 ideas in: agents that ask first, screens that adapt, real components, accessible from day one. 3 out: glass everywhere, AI on every button, the “made by AI” look. Save it for your next project.
+أربع أفكار رائجة: وكلاء يستأذنون أولًا، شاشات تتكيّف، مكوّنات حقيقية، وتصميم يناسب الجميع. وثلاث متراجعة: الزجاج في كل مكان، وذكاء اصطناعي على كل زر، والمواقع المتشابهة. احفظها لمشروعك القادم.
+
+#uidesign #uxdesign #designtrends #learnuiux #تصميم_واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which one do you want to see gone in 2027? 👇
+ما الذي تتمنى أن يختفي في 2027؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:20)
+==================================================
+
+TITRE
+UI in 2027: What's In, What's Out | الواجهات في 2027: ما الرائج وما المتراجع؟
+
+DESCRIPTION (EN)
+UI in 2027, in 7 before / after examples.
+In:
+1. AI agents that show their steps and ask first.
+2. Screens that adapt, with a menu that stays in place.
+3. Designing with real components, not pictures.
+4. Accessible from day one.
+Out:
+5. Glass everywhere.
+6. An AI button on everything.
+7. The generic “made by AI” look.
+The screens in this video are fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+الواجهات في 2027، في 7 أمثلة قبل وبعد.
+الرائج:
+1. وكلاء ذكاء اصطناعي يُظهرون خطواتهم ويستأذنون أولًا.
+2. شاشات تتكيّف مع بقاء القائمة في مكانها.
+3. التصميم بمكوّنات حقيقية لا بصور.
+4. تصميم يناسب الجميع منذ البداية.
+المتراجع:
+5. الزجاج في كل مكان.
+6. زر ذكاء اصطناعي على كل شيء.
+7. المواقع المتشابهة التي يصنعها الذكاء الاصطناعي.
+الشاشات في الفيديو خيالية.
+تابعني لمزيد من دروس UI/UX.
+
+HASHTAGS
+#uidesign #uiux #uxdesign #designtrends #ui2027 #learnuiux #تصميم_واجهات
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:28)
+==================================================
+
+TITRE
+UI in 2027: What's In, What's Out (and How to Do It) | الواجهات في 2027: ما الرائج وما المتراجع؟
+
+DESCRIPTION (EN)
+What changes in UI design in 2027? 4 ideas are in, 3 are out. Each one is shown before and after, then how to apply it in your own project. Trends are opinions, not rules: keep what helps your users.
+
+Chapters
+0:00 In: AI agents that ask first
+0:31 In: screens that adapt
+0:58 In: real components
+1:25 In: accessible from day one
+1:52 Out: glass everywhere
+2:19 Out: AI on every button
+2:47 Out: the “made by AI” look
+3:14 Recap
+
+The screens in this video are fictional.
+Photos: Wikimedia Commons (CC0).
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+ما الذي يتغيّر في تصميم الواجهات في 2027؟ أربع أفكار رائجة وثلاث متراجعة. كل فكرة معروضة قبل وبعد، ثم كيف تطبّقها في مشروعك. الاتجاهات آراء وليست قواعد: احتفظ بما يفيد المستخدمين.
+
+الفصول
+0:00 الرائج: وكلاء يستأذنون أولًا
+0:31 الرائج: شاشات تتكيّف
+0:58 الرائج: مكوّنات حقيقية
+1:25 الرائج: تصميم يناسب الجميع
+1:52 المتراجع: الزجاج في كل مكان
+2:19 المتراجع: ذكاء اصطناعي على كل زر
+2:47 المتراجع: المواقع المتشابهة
+3:14 ملخّص
+
+الشاشات في الفيديو خيالية.
+الصور من Wikimedia Commons (رخصة CC0).
+تابعني لمزيد من دروس UI/UX.
+
+TAGS / HASHTAGS
+#uidesign #uiux #uxdesign #designtrends #ui2027 #learnuiux #تصميم_واجهات
+
+COMMENTAIRE À ÉPINGLER
+Which idea will you try first? 👇
+أيّ فكرة ستجرّبها أولًا؟ 👇
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche et lecture des pages le 26 décembre 2026. Ces pages sont surtout écrites par des agences ou des éditeurs d'outils.
+Sondage de 100 designers (nov. 2026) : agents IA, design dans le code, interfaces génératives, confiance et « undo » : https://www.lyssna.com/blog/ux-design-trends/
+Agents : montrer les étapes, confirmer avant une action coûteuse, annuler ; navigation et paiement stables ; vrais composants ; verre sur la navigation, jamais derrière le texte ; loi européenne : https://lollypop.design/blog/2026/december/design-trends-2027/ (reprend les chiffres de Lyssna)
+Verre lisible, « Reduce Transparency », accessibilité (EAA depuis le 28 juin 2025 : e-commerce, banque, livres numériques, transport) : https://smartters.in/blog/ui-design-trends-2027
+IA sur chaque bouton (articles d'opinion, vus dans les résultats de recherche) : https://uxdesign.cc/nobody-asked-for-the-sparkle-button-ae54ab5065c6 · https://mx.works/notes/nobody-is-asking-for-the-chat-window/
+Look « fait par IA » (résultats de recherche) : https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p · https://www.925studios.co/blog/ai-slop-design-tells
+Page non lue (accès refusé) : seative.agency.

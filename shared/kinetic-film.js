@@ -102,6 +102,7 @@ export function kineticFilm(M, K, cfg) {
   }
   // hook in the "cover" style: the cover visual is the first frame (big question, accent word in blue, topic art)
   function lineAccent(ctx, s, x, y, size, accent) {
+    if (Array.isArray(accent)) accent = accent.find((q) => s.includes(q));   // several blue words, one per line
     const i = accent ? s.indexOf(accent) : -1;
     if (i < 0) { txt(ctx, s, x, y, size, { color: '#FFFFFF' }); return; }
     ctx.font = `700 ${size}px ${F.title}`; const pre = s.slice(0, i), w0 = ctx.measureText(pre).width;

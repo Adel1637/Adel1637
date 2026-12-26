@@ -1,0 +1,130 @@
+How to code with AI without getting lost — AG Studio (style logiciel sombre)
+Série : Learn UI/UX · Sans musique, effets sonores « papier et encre » (peu de sons) · -14 LUFS
+Accroche : « How to code with AI? » / « كيف تبرمج بالذكاء الاصطناعي دون أن تضيع؟ » (1re image = couverture)
+Contenu : 5 habitudes, chacune montrée avant / après dans une fenêtre de chat ou d'éditeur (une petite tâche, le contexte, lire avant d'accepter, essayer de casser, sauvegarder avec Git). Vidéo longue : une scène « comment faire » par habitude + liste de vérification.
+Aucun outil d'IA n'est nommé ni montré : fenêtres génériques, code fictif.
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+7 images 1080×1920, dans l'ordre Slide-01 à Slide-07. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to code with AI without getting lost 🤖
+
+LÉGENDE (EN + AR)
+5 habits: one small task, give it context, read before you accept, try to break it, save every step that works. Save it for your next project.
+خمس عادات: مهمة صغيرة واحدة، أعطه السياق، اقرأ قبل أن تقبل، حاول أن تجعله يفشل، واحفظ كل خطوة ناجحة. احفظها لمشروعك القادم.
+
+#coding #webdevelopment #learntocode #ai #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Do you read the code before you accept it? 👇
+هل تقرأ الكود قبل أن تقبله؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:00)
+==================================================
+
+TITRE
+How to Code with AI Without Getting Lost | كيف تبرمج بالذكاء الاصطناعي دون أن تضيع؟
+
+DESCRIPTION (EN)
+How to code with AI without getting lost, in 5 habits:
+1. One small task at a time.
+2. Give it context: goal, file, error, expected result.
+3. Read the code before you accept it.
+4. Try to break it: empty, too long, offline.
+5. Save every step that works with Git.
+The code in this video is fictional.
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+كيف تبرمج بالذكاء الاصطناعي دون أن تضيع، في 5 عادات:
+1. مهمة صغيرة واحدة في كل مرة.
+2. أعطه السياق: الهدف والملف والخطأ والنتيجة المتوقعة.
+3. اقرأ الكود قبل أن تقبله.
+4. حاول أن تجعله يفشل: حقل فارغ، نص طويل، بلا إنترنت.
+5. احفظ كل خطوة ناجحة باستخدام Git.
+الكود في الفيديو خيالي.
+تابعني لمزيد من دروس UI/UX.
+
+HASHTAGS
+#coding #webdevelopment #learntocode #ai #programming #beginnerdeveloper #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (2:34)
+==================================================
+
+TITRE
+How to Code with AI Without Getting Lost (5 Habits + Checklist) | كيف تبرمج بالذكاء الاصطناعي دون أن تضيع؟
+
+DESCRIPTION (EN)
+AI writes code fast. You still have to understand it. In this video: 5 habits for beginners, each one shown before and after, then how to do it in practice. Then a short checklist before you move on to the next task.
+
+Chapters
+0:00 One small task
+0:31 Give it context
+0:58 Read before you accept
+1:25 Try to break it
+1:52 Save every step with Git
+2:19 Checklist
+
+Git commands in this video
+git add .
+git commit -m "Login works"
+git restore .   (goes back to your last save; it erases the changes you did not save)
+
+Checklist
+✓ I asked for one thing at a time
+✓ I can explain this code
+✓ I tested the strange cases
+✓ The last good version is saved
+✓ No password or key in the code
+Follow for more UI/UX tutorials.
+
+DESCRIPTION (AR)
+الذكاء الاصطناعي يكتب الكود بسرعة، لكن عليك أن تفهمه. في هذا الفيديو: 5 عادات للمبتدئين، كل عادة قبل وبعد، ثم كيف تطبّقها عمليًا. ثم قائمة تحقق قصيرة قبل الانتقال إلى المهمة التالية.
+
+الفصول
+0:00 مهمة صغيرة واحدة
+0:31 السياق الكامل
+0:58 القراءة أولًا
+1:25 الاختبار
+1:52 الحفظ بعد كل خطوة
+2:19 قائمة التحقق
+
+أوامر Git في الفيديو
+git add .
+git commit -m "Login works"
+git restore .
+الأمر الأخير يعيدك إلى آخر نسخة محفوظة ويمحو التغييرات غير المحفوظة.
+
+قائمة التحقق
+✓ طلبت مهمة واحدة في كل مرة
+✓ أستطيع شرح هذا الكود
+✓ اختبرت الحالات غير المتوقعة
+✓ آخر نسخة سليمة محفوظة
+✓ لا كلمة مرور ولا مفتاح في الكود
+تابعني لمزيد من دروس UI/UX.
+
+TAGS / HASHTAGS
+#coding #webdevelopment #learntocode #ai #programming #beginnerdeveloper #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What did the AI break in your project? 👇
+ما الذي أفسده الذكاء الاصطناعي في مشروعك؟ 👇
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche et lecture des pages le 26 décembre 2026. Aucune statistique reprise.
+Tâche précise avant de demander, fichier de règles, lire chaque ligne, cas limites : https://dev.to/remybuilds/5-mistakes-beginners-make-when-vibe-coding-and-how-to-avoid-them-31do (l'auteur y vend son propre modèle)
+Contexte précis (erreur complète, fonction, résultat attendu), « commit after every working state », comprendre les bases : https://abhs.in/blog/vibe-coding-what-it-is-how-to-do-it-right-2026
+Demander une grande appli trop tôt (vu dans les résultats de recherche) : https://zoer.ai/posts/zoer/vibe-coding-guide-beginners-6575
+Mots de passe et clés hors du code, petits commits (vu dans les résultats de recherche) : https://www.mctaba.com/learn/getting-started/git-and-github-basics · https://code24.in/common-git-mistakes-beginners-make-and-how-to-fix-them
+Commandes git add, git commit, git restore : usage standard de Git. `git restore .` ne concerne que les fichiers déjà suivis par Git.
+Page non lue (trop de requêtes) : bdg.am.
