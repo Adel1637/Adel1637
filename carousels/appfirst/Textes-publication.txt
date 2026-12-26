@@ -2,7 +2,7 @@ How to make your first app the right way — AG Studio (style logiciel sombre)
 Série : Learn UI/UX · Sans musique, effets sonores « papier et encre » (peu de sons) · -14 LUFS
 Accroche : « How to make your first app? » / « كيف تصنع تطبيقك الأول؟ » (1re image = couverture, mot APP? en bleu)
 Contenu : 5 étapes, chacune montrée avant / après sur deux téléphones (une seule mission, le parcours avant les écrans, maquette en gris, tous les états, tester sur un vrai téléphone). Vidéo longue : une scène « comment faire » par étape + liste de vérification avant le lancement.
-L'application montrée (arrosage de plantes) est fictive. Aucun chiffre utilisé.
+L'application montrée (suivi d'habitudes : lecture, marche, boire de l'eau) est fictive. Aucun chiffre utilisé.
 
 ==================================================
 1. CARROUSEL TIKTOK (mode Photo)

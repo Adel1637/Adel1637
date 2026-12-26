@@ -1,7 +1,7 @@
 // "How to make your first app the right way" — kinetic dark-software style (Short + long).
 // Same content as appfirst/content.mjs (checked online on 13 Dec 2026): one job, the path before the screens,
 // gray boxes first (thumb zone, tabs with words), every state (loading, empty, error), build and test on a real
-// phone (no-code, Flutter / React Native, Swift; a Mac for the App Store). Fictional plant-watering app, no brand.
+// phone (no-code, Flutter / React Native, Swift; a Mac for the App Store). Fictional habit-tracker app, no brand.
 // Short coordinates: x 80..1000, y 280..1150. Phones are drawn in logical 390 x 819 screen coordinates.
 export function makeApp(M, K) {
   const { lerp, E } = M;
@@ -33,38 +33,38 @@ export function makeApp(M, K) {
     ctx.fillStyle = '#E5E7EB'; ctx.fillRect(0, 735, 390, 1.5); const n = list.length;
     list.forEach((t, i) => { const cx = (i + 0.5) * 390 / n, col = i === on ? ACC : col0; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.roundRect(cx - 12, 752, 24, 24, 7); ctx.stroke(); T(ctx, t, cx, 798, n > 4 ? 11 : 12, 600, col, 'center'); });
   }
-  // the app's main screen: Today, plants to water
+  // the app's main screen: Today, the habits to do
   function today(ctx, o = {}) {
     const big = o.big, top0 = big ? 190 : 176, h = big ? 96 : 80;
-    T(ctx, 'Today', 22, 122, 30, 700, INK); T(ctx, '2 plants need water', 22, 154, 15, 500, SUB);
-    [['Fern', 'Every 3 days'], ['Basil', 'Every 2 days'], ['Cactus', 'Every 14 days']].forEach(([n, sub], k) => {
+    T(ctx, 'Today', 22, 122, 30, 700, INK); T(ctx, '2 habits left today', 22, 154, 15, 500, SUB);
+    [['Read', 'Every evening'], ['Walk', 'Every morning'], ['Drink water', 'All day']].forEach(([n, sub], k) => {
       const y = top0 + h * k, done = k === 2 || (o.done && o.done(k)), ps = big ? 56 : 48;
       rr(ctx, 16, y + (h - ps) / 2, ps, ps, 12, '#E6F4EA');
       T(ctx, n, 16 + ps + 16, y + h / 2 - 3, big ? 21 : 18, 600, INK); T(ctx, sub, 16 + ps + 16, y + h / 2 + 19, big ? 15 : 13, 500, SUB);
-      const bw = big ? 118 : 92, bh = big ? 52 : 38, bx = 374 - bw, by = y + (h - bh) / 2;
-      rr(ctx, bx, by, bw, bh, bh / 2, null, done ? '#D1D5DB' : ACC, big ? 2.5 : 1.6); T(ctx, done ? '✓ Done' : 'Water', bx + bw / 2, by + bh / 2 + (big ? 6 : 5), big ? 18 : 15, 600, done ? '#9CA3AF' : ACC, 'center');
+      const bw = big ? 128 : 100, bh = big ? 52 : 38, bx = 374 - bw, by = y + (h - bh) / 2;
+      rr(ctx, bx, by, bw, bh, bh / 2, null, done ? '#D1D5DB' : ACC, big ? 2.5 : 1.6); T(ctx, done ? '✓ Done' : 'Mark done', bx + bw / 2, by + bh / 2 + (big ? 6 : 5), big ? 18 : 15, 600, done ? '#9CA3AF' : ACC, 'center');
       ctx.fillStyle = '#EEF0F2'; ctx.fillRect(16, y + h - 1, 358, 1);
     });
-    tabs(ctx, ['Today', 'Plants', 'Settings'], 0);
+    tabs(ctx, ['Today', 'Habits', 'Settings'], 0);
   }
   const box = (ctx, x, y, w, h, c = '#E5E7EB', r = 10) => rr(ctx, x, y, w, h, r, c);
-  function pot(ctx, x, y, k = 1) {
+  function pot(ctx, x, y, k = 1) {   // habit icon: a calendar page with a check
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
-    ctx.fillStyle = '#CFE6FF'; ctx.beginPath(); ctx.moveTo(-32, 0); ctx.lineTo(32, 0); ctx.lineTo(24, 50); ctx.lineTo(-24, 50); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = ACC; ctx.globalAlpha *= 0.85; ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(0, -32, -20, -42, -38, -40); ctx.bezierCurveTo(-34, -18, -18, -6, 0, 0); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(2, -36, 24, -54, 44, -50); ctx.bezierCurveTo(40, -24, 20, -6, 0, 0); ctx.fill(); ctx.restore();
+    rr(ctx, -40, -46, 80, 86, 14, '#CFE6FF'); ctx.save(); ctx.beginPath(); ctx.roundRect(-40, -46, 80, 86, 14); ctx.clip(); ctx.fillStyle = ACC; ctx.fillRect(-40, -46, 80, 22); ctx.restore();
+    ctx.fillStyle = '#5B6B7F'; [-20, 20].forEach((dx) => { ctx.beginPath(); ctx.roundRect(dx - 4, -56, 8, 18, 4); ctx.fill(); });
+    check(ctx, 0, 8, 30, ACC); ctx.restore();
   }
   function emptyState(ctx) {
-    T(ctx, 'My plants', 22, 122, 30, 700, INK); pot(ctx, 195, 300, 1.5);
-    T(ctx, 'No plants yet', 195, 420, 24, 700, INK, 'center');
-    T(ctx, 'Add your first plant to get a', 195, 458, 15, 500, SUB, 'center'); T(ctx, 'reminder when it needs water.', 195, 480, 15, 500, SUB, 'center');
-    rr(ctx, 80, 516, 230, 58, 14, ACC); T(ctx, 'Add a plant', 195, 552, 18, 600, '#FFFFFF', 'center');
-    tabs(ctx, ['Today', 'Plants', 'Settings'], 1);
+    T(ctx, 'My habits', 22, 122, 30, 700, INK); pot(ctx, 195, 300, 1.5);
+    T(ctx, 'No habits yet', 195, 420, 24, 700, INK, 'center');
+    T(ctx, 'Add your first habit to get a', 195, 458, 15, 500, SUB, 'center'); T(ctx, 'reminder every day.', 195, 480, 15, 500, SUB, 'center');
+    rr(ctx, 80, 516, 230, 58, 14, ACC); T(ctx, 'Add a habit', 195, 552, 18, 600, '#FFFFFF', 'center');
+    tabs(ctx, ['Today', 'Habits', 'Settings'], 1);
   }
   function wire(ctx, btn = '#9CA3AF') {
     box(ctx, 22, 96, 150, 28); [150, 240, 330].forEach((y) => box(ctx, 22, y, 346, 76));
-    rr(ctx, 22, 640, 346, 58, 12, btn); T(ctx, 'Water now', 195, 676, 17, 600, '#FFFFFF', 'center');
-    tabs(ctx, ['Today', 'Plants', 'Settings'], -1, '#9CA3AF');
+    rr(ctx, 22, 640, 346, 58, 12, btn); T(ctx, 'Mark as done', 195, 676, 17, 600, '#FFFFFF', 'center');
+    tabs(ctx, ['Today', 'Habits', 'Settings'], -1, '#9CA3AF');
   }
   const finger = (ctx, x, y, col, p) => { if (p <= 0) return; ctx.save(); ctx.globalAlpha *= Math.min(1, p) * 0.9; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 36 * p, 0, TAU); ctx.fill(); ctx.restore(); };
 
@@ -80,56 +80,56 @@ export function makeApp(M, K) {
   }
   const PAIR_HITS = [[2.0, 'before', 'thud', { pitch: 'C3' }], [4.4, 'after', 'pop', { pitch: 'A5' }]];
   const V = {};
-  const TILES = ['Plants', 'Shop', 'Forum', 'Weather', 'Recipes', 'Music', 'Calendar', 'Chat', 'News'];
+  const TILES = ['Habits', 'Shop', 'Forum', 'Weather', 'Recipes', 'Music', 'Calendar', 'Chat', 'News'];
   V.job = { draw(ctx, v) { pair(ctx, v,
     (c) => { T(c, 'Home', 22, 122, 30, 700, INK);
       TILES.forEach((n, i) => { const p = ez(v, 0.2 + i * 0.15, 0.6 + i * 0.15); if (p <= 0) return; const x = 21 + 120 * (i % 3), y = 150 + 108 * Math.floor(i / 3);
         fade(c, p, () => { box(c, x, y, 108, 96, '#F1F2F4', 16); c.fillStyle = '#D5D9DF'; c.beginPath(); c.arc(x + 54, y + 36, 13, 0, TAU); c.fill(); T(c, n, x + 54, y + 76, 14, 600, '#374151', 'center'); }); });
       box(c, 21, 482, 348, 64, '#F1F2F4', 12); tabs(c, ['Home', 'Shop', 'Forum', 'Chat', 'News', 'Me'], 0); },
-    (c) => today(c), 'Does everything…', 'One job: water plants'); }, hits: PAIR_HITS };
-  const PATH = ['Home', 'Menu', 'My plants', 'Fern', 'Care'];
+    (c) => today(c), 'Does everything…', 'One job: keep habits'); }, hits: PAIR_HITS };
+  const PATH = ['Home', 'Menu', 'My habits', 'Read', 'Log'];
   V.path = { draw(ctx, v) { pair(ctx, v,
     (c) => { const k = Math.min(4, Math.floor(ez(v, 0.3, 2.2, (q) => q) * 5));
       if (k === 0) { T(c, 'Home', 22, 122, 30, 700, INK); [0, 1, 2, 3].forEach((i) => box(c, 22, 170 + 110 * i, 346, 92, '#F1F2F4', 14)); }
-      else if (k < 3) { T(c, ['', 'Menu', 'My plants'][k], 22, 122, 30, 700, INK); (k === 1 ? ['Home', 'My plants', 'Shop', 'Forum', 'Settings'] : ['Fern', 'Basil', 'Cactus']).forEach((n, i) => { T(c, n, 22, 186 + 58 * i, 18, 600, INK); T(c, '›', 368, 188 + 58 * i, 26, 400, '#9CA3AF', 'right'); c.fillStyle = '#EEF0F2'; c.fillRect(22, 204 + 58 * i, 346, 1); }); }
-      else if (k === 3) { T(c, 'Fern', 22, 122, 30, 700, INK); box(c, 22, 150, 346, 190, '#E6F4EA', 14); T(c, 'Info     Care     Photos', 22, 380, 17, 600, SUB); }
-      else { T(c, 'Home › Menu › My plants › Fern ›', 22, 80, 12, 600, '#9CA3AF'); T(c, 'Care', 22, 122, 30, 700, INK); [190, 220, 250].forEach((y, i) => box(c, 22, y, [346, 300, 320][i], 16, '#F1F2F4', 8)); rr(c, 22, 520, 346, 58, 14, ACC); T(c, 'Water now', 195, 556, 18, 600, '#FFFFFF', 'center'); }
+      else if (k < 3) { T(c, ['', 'Menu', 'My habits'][k], 22, 122, 30, 700, INK); (k === 1 ? ['Home', 'My habits', 'Shop', 'Forum', 'Settings'] : ['Read', 'Walk', 'Drink water']).forEach((n, i) => { T(c, n, 22, 186 + 58 * i, 18, 600, INK); T(c, '›', 368, 188 + 58 * i, 26, 400, '#9CA3AF', 'right'); c.fillStyle = '#EEF0F2'; c.fillRect(22, 204 + 58 * i, 346, 1); }); }
+      else if (k === 3) { T(c, 'Read', 22, 122, 30, 700, INK); box(c, 22, 150, 346, 190, '#E6F4EA', 14); T(c, 'Info     Log     Stats', 22, 380, 17, 600, SUB); }
+      else { T(c, 'Home › Menu › My habits › Read ›', 22, 80, 12, 600, '#9CA3AF'); T(c, 'Log', 22, 122, 30, 700, INK); [190, 220, 250].forEach((y, i) => box(c, 22, y, [346, 300, 320][i], 16, '#F1F2F4', 8)); rr(c, 22, 520, 346, 58, 14, ACC); T(c, 'Mark as done', 195, 556, 18, 600, '#FFFFFF', 'center'); }
       if (v < 2.3) finger(c, 195, [210, 210, 186, 380, 549][k], 'rgba(229,72,77,0.35)', 1);
       if (v > 2.0) { rr(c, 100, 620, 190, 48, 24, RED); T(c, '5 taps', 195, 652, 20, 700, '#FFFFFF', 'center'); } },
     (c) => { today(c, { done: (k) => k === 0 && v > 4.1 }); finger(c, 328, 216, 'rgba(13,153,255,0.35)', v > 3.4 && v < 4.6 ? sp(v, 3.4) : 0);
       if (v > 4.1) { rr(c, 110, 560, 170, 48, 24, ACC); T(c, '1 tap', 195, 592, 20, 700, '#FFFFFF', 'center'); } },
-    '5 taps to water a plant', 'Open, tap, done'); }, hits: PAIR_HITS };
+    '5 taps to log a habit', 'Open, tap, done'); }, hits: PAIR_HITS };
   V.gray = { draw(ctx, v) { pair(ctx, v,
     (c) => { c.fillStyle = '#F4FBF7'; c.fillRect(0, 0, 390, 819);
       const g = c.createLinearGradient(0, 0, 390, 330); g.addColorStop(0, '#12B76A'); g.addColorStop(1, '#0B7A75'); c.fillStyle = g; c.fillRect(0, 0, 390, 330);
       c.fillStyle = 'rgba(255,255,255,0.16)'; c.beginPath(); c.arc(330, 250, 100, 0, TAU); c.fill(); c.beginPath(); c.arc(20, 300, 80, 0, TAU); c.fill();
-      T(c, 'PLANT', 24, 170, 48, 700, '#FFFFFF'); T(c, 'CARE', 24, 218, 48, 700, '#FFFFFF');
+      T(c, 'HABIT', 24, 170, 48, 700, '#FFFFFF'); T(c, 'HERO', 24, 218, 48, 700, '#FFFFFF');
       rr(c, 300, 64, 70, 28, 14, '#FFFFFF'); T(c, '+ Add', 335, 83, 13, 700, '#0B7A75', 'center');
       rr(c, 22, 352, 166, 120, 18, '#FDE2E7'); rr(c, 202, 352, 166, 120, 18, '#FFF1B8'); rr(c, 22, 486, 346, 90, 18, '#D1FADF');
       const q = ez(v, 1.2, 1.9); if (q > 0) { c.strokeStyle = RED; c.lineWidth = 4; c.beginPath(); c.ellipse(335, 78, 52, 30, 0, -Math.PI / 2, -Math.PI / 2 + q * TAU); c.stroke(); } },
     (c) => { wire(c); const z = ez(v, 3.4, 4.2); if (z > 0) { c.save(); c.globalAlpha = z; c.fillStyle = 'rgba(13,153,255,0.14)'; c.beginPath(); c.ellipse(195, 819, 300, 330, 0, Math.PI, TAU); c.fill(); T(c, 'THUMB ZONE', 195, 560, 14, 600, ACC, 'center', F.mono); c.restore(); } },
     'Colors first, button out of reach', 'Gray boxes, action at the bottom', { sb: '#FFFFFF' }); }, hits: PAIR_HITS };
   V.state = { draw(ctx, v) { pair(ctx, v,
-    (c) => { T(c, 'My plants', 22, 122, 30, 700, INK); c.strokeStyle = '#E5E7EB'; c.lineWidth = 5; c.beginPath(); c.arc(195, 400, 22, 0, TAU); c.stroke();
-      const a = v * 3; c.strokeStyle = '#9CA3AF'; c.beginPath(); c.arc(195, 400, 22, a, a + 1.4); c.stroke(); T(c, 'No data', 195, 460, 14, 500, '#C0C4CC', 'center'); tabs(c, ['Today', 'Plants', 'Settings'], 1); },
+    (c) => { T(c, 'My habits', 22, 122, 30, 700, INK); c.strokeStyle = '#E5E7EB'; c.lineWidth = 5; c.beginPath(); c.arc(195, 400, 22, 0, TAU); c.stroke();
+      const a = v * 3; c.strokeStyle = '#9CA3AF'; c.beginPath(); c.arc(195, 400, 22, a, a + 1.4); c.stroke(); T(c, 'No data', 195, 460, 14, 500, '#C0C4CC', 'center'); tabs(c, ['Today', 'Habits', 'Settings'], 1); },
     (c) => emptyState(c), 'Blank… and now what?', 'Tell them what to do'); }, hits: PAIR_HITS };
   V.real = { draw(ctx, v) { pair(ctx, v,
     (c) => { T(c, 'Today', 22, 100, 16, 700, INK);
-      ['Fern', 'Basil', 'Cactus'].forEach((n, i) => { const y = 130 + 34 * i; T(c, n, 22, y, 11, 600, INK); T(c, 'every ' + [3, 2, 14][i] + ' days', 60, y, 11, 400, '#9CA3AF');
-        rr(c, 326, y - 11, 42, 15, 5, null, ACC, 1); T(c, i === 2 ? 'Done' : 'Water', 347, y, 9, 600, ACC, 'center'); c.fillStyle = '#F1F2F4'; c.fillRect(22, y + 10, 346, 1); });
+      ['Read', 'Walk', 'Drink water'].forEach((n, i) => { const y = 130 + 34 * i; T(c, n, 22, y, 11, 600, INK); T(c, ['every evening', 'every morning', 'all day'][i], 100, y, 11, 400, '#9CA3AF');
+        rr(c, 326, y - 11, 42, 15, 5, null, ACC, 1); T(c, i === 2 ? '✓' : 'Mark', 347, y, 9, 600, ACC, 'center'); c.fillStyle = '#F1F2F4'; c.fillRect(22, y + 10, 346, 1); });
       finger(c, 344, 150, 'rgba(229,72,77,0.35)', sp(v, 1.2)); },
     (c) => { today(c, { big: true }); finger(c, 315, 238, 'rgba(13,153,255,0.35)', sp(v, 3.6)); },
     'Too small to tap', 'Big enough to tap'); }, hits: PAIR_HITS };
 
   // ---------------------------------------------------------------- "how" scenes (long film)
-  const SENT = [[['This app helps you', 'txt']], [['water your plants ', 'txt'], ['on time.', 'str']]];
+  const SENT = [[['This app helps you', 'txt']], [['keep your ', 'txt'], ['daily habits.', 'str']]];
   V.jobHow = { draw(ctx, v) {
     rr(ctx, 80, 340, 920, 250, 16, DBG, LINE, 1.5); rr(ctx, 96, 352, 200, 36, 8, '#1F2024'); T(ctx, 'my-app.txt', 112, 377, 17, 600, DIM, 'left', F.mono);
     const total = 45, n = Math.floor(total * ez(v, 0.4, 2.6, (q) => q)); let left = n;
     SENT.forEach((l, i) => { let x = 124; l.forEach(([t, k]) => { if (left <= 0) return; const s = t.slice(0, left); left -= t.length; T(ctx, s, x, 460 + i * 64, 44, 700, COL[k]); ctx.font = `700 44px ${F.title}`; x += ctx.measureText(t).width; }); });
     T(ctx, 'MAIN TASKS → TABS', 80, 660, 22, 600, DIM, 'left', F.mono);
     rr(ctx, 80, 900, 920, 130, 20, '#FFFFFF'); ctx.fillStyle = '#E5E7EB'; ctx.fillRect(80, 900, 920, 2);
-    ['Today', 'Plants', 'Settings'].forEach((s, i) => { const p = sp(v, 3.0 + i * 0.3); if (p <= 0) return; const m = ez(v, 4.4, 5.2, E.inOutCubic);
+    ['Today', 'Habits', 'Settings'].forEach((s, i) => { const p = sp(v, 3.0 + i * 0.3); if (p <= 0) return; const m = ez(v, 4.4, 5.2, E.inOutCubic);
       const x0 = 230 + i * 310, y0 = 740, x1 = 80 + (i + 0.5) * 920 / 3, y1 = 990; const x = lerp(x0, x1, m), y = lerp(y0, y1, m);
       ctx.save(); ctx.translate(x, y); ctx.scale(p, p);
       if (m < 1) { rr(ctx, -120, -38, 240, 76, 38, ACC); T(ctx, s, 0, 10, 28, 700, '#FFFFFF', 'center'); }
@@ -137,11 +137,11 @@ export function makeApp(M, K) {
       ctx.restore(); });
   }, hits: [[0.4, 'typing', 'type', { n: 12, len: 1.2 }], [5.2, 'tabs', 'pop', { pitch: 'A5' }]] };
   V.pathHow = { draw(ctx, v) {
-    const N = ['Open', 'Today', 'Water', 'Done ✓'];
+    const N = ['Open', 'Today', 'Tap', 'Done ✓'];
     N.forEach((s, i) => { const p = sp(v, 0.4 + i * 0.6); const x = 80 + i * 243; if (p <= 0) return;
       if (i > 0) { const a = ez(v, 0.1 + i * 0.6, 0.5 + i * 0.6); ctx.strokeStyle = ACC; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 50, 560); ctx.lineTo(x - 50 + 46 * a, 560); ctx.stroke(); if (a > 0.9) { ctx.fillStyle = ACC; ctx.beginPath(); ctx.moveTo(x - 2, 560); ctx.lineTo(x - 16, 551); ctx.lineTo(x - 16, 569); ctx.closePath(); ctx.fill(); } }
       ctx.save(); ctx.translate(x + 96, 560); ctx.scale(p, p); rr(ctx, -96, -60, 192, 120, 22, i === 3 ? 'rgba(48,164,108,0.16)' : DBG, i === 3 ? GRN : LINE, 2); T(ctx, s, 0, 11, 32, 700, '#FFFFFF', 'center'); ctx.restore(); });
-    fade(ctx, ez(v, 3.2, 3.8), () => { T(ctx, 'NOT THIS', 80, 760, 22, 600, '#FCA5A5', 'left', F.mono); T(ctx, 'Home › Menu › My plants › Fern › Care', 80, 830, 34, 600, '#6B6B73', 'left', F.mono);
+    fade(ctx, ez(v, 3.2, 3.8), () => { T(ctx, 'NOT THIS', 80, 760, 22, 600, '#FCA5A5', 'left', F.mono); T(ctx, 'Home › Menu › My habits › Read › Log', 80, 830, 34, 600, '#6B6B73', 'left', F.mono);
       const s = ez(v, 3.8, 4.4); ctx.fillStyle = RED; ctx.fillRect(80, 818, 860 * s, 4); });
     fade(ctx, ez(v, 4.8, 5.4), () => T(ctx, 'Write the path before any screen.', 540, 1000, 36, 700, '#FFFFFF', 'center'));
   }, hits: [[2.2, 'done', 'pop', { pitch: 'A5' }], [3.8, 'strike', 'thud', { pitch: 'C3' }]] };
@@ -155,10 +155,10 @@ export function makeApp(M, K) {
     fade(ctx, ez(v, 3.6, 4.2), () => { T(ctx, 'TABS WITH', 760, 900, 22, 600, ACC, 'left', F.mono); T(ctx, 'WORDS, NOT', 760, 932, 22, 600, ACC, 'left', F.mono); T(ctx, 'ONLY ICONS', 760, 964, 22, 600, ACC, 'left', F.mono); });
   }, hits: [[2.8, 'easy', 'pop', { pitch: 'A5' }]] };
   V.stateHow = { draw(ctx, v) {
-    const S = [['LOADING', (c) => { box(c, 22, 96, 150, 28); [150, 240, 330].forEach((y) => { const sh = 0.5 + 0.5 * Math.sin(v * 3 + y); box(c, 22, y, 346, 76, `rgba(229,231,235,${0.6 + 0.4 * sh})`); }); tabs(c, ['Today', 'Plants', 'Settings'], 1); }],
+    const S = [['LOADING', (c) => { box(c, 22, 96, 150, 28); [150, 240, 330].forEach((y) => { const sh = 0.5 + 0.5 * Math.sin(v * 3 + y); box(c, 22, y, 346, 76, `rgba(229,231,235,${0.6 + 0.4 * sh})`); }); tabs(c, ['Today', 'Habits', 'Settings'], 1); }],
       ['EMPTY', (c) => emptyState(c)],
-      ['ERROR', (c) => { T(c, 'My plants', 22, 122, 30, 700, INK); c.strokeStyle = RED; c.lineWidth = 5; c.beginPath(); c.arc(195, 320, 40, 0, TAU); c.stroke(); T(c, '!', 195, 340, 52, 700, RED, 'center');
-        T(c, 'Couldn’t load your plants.', 195, 420, 20, 700, INK, 'center'); T(c, 'Check your connection.', 195, 452, 15, 500, SUB, 'center'); rr(c, 100, 490, 190, 54, 14, ACC); T(c, 'Try again', 195, 524, 18, 600, '#FFFFFF', 'center'); tabs(c, ['Today', 'Plants', 'Settings'], 1); }]];
+      ['ERROR', (c) => { T(c, 'My habits', 22, 122, 30, 700, INK); c.strokeStyle = RED; c.lineWidth = 5; c.beginPath(); c.arc(195, 320, 40, 0, TAU); c.stroke(); T(c, '!', 195, 340, 52, 700, RED, 'center');
+        T(c, 'Couldn’t load your habits.', 195, 420, 20, 700, INK, 'center'); T(c, 'Check your connection.', 195, 452, 15, 500, SUB, 'center'); rr(c, 100, 490, 190, 54, 14, ACC); T(c, 'Try again', 195, 524, 18, 600, '#FFFFFF', 'center'); tabs(c, ['Today', 'Habits', 'Settings'], 1); }]];
     S.forEach(([l, fn], i) => { const p = Math.min(1, spr(v, 0.4 + i * 0.7, { stiffness: 220, damping: 16 })); if (p <= 0) return; const x = 95 + i * 305;
       ctx.save(); ctx.globalAlpha *= p; ctx.translate(0, (1 - p) * 50); T(ctx, l, x + 4, 362, 22, 600, DIM, 'left', F.mono); phone(ctx, x, 380, 280, fn); ctx.restore();
       ok(ctx, x + 140, 1000, true, sp(v, 2.8 + i * 0.3), 24); });
@@ -206,12 +206,12 @@ export function makeApp(M, K) {
 
 export const STEPS_T = [
   { k: 'job', name: 'ONE JOB', title: ['GIVE IT', 'ONE JOB.'], en: 'ONE SENTENCE: WHAT DOES YOUR APP DO?', ar: 'امنح تطبيقك مهمة واحدة.', partAr: 'مهمة واحدة',
-    tip: 'WRITE IT: “THIS APP HELPS YOU WATER YOUR PLANTS.”', tipAr: 'اكتبها: «هذا التطبيق يساعدك على سقي نباتاتك».',
+    tip: 'WRITE IT: “THIS APP HELPS YOU KEEP YOUR HABITS.”', tipAr: 'اكتبها: «هذا التطبيق يساعدك على الالتزام بعاداتك».',
     how: [['HOW: ONE', 'SENTENCE.'], 'YOUR 3 TO 5 MAIN TASKS BECOME THE TABS.', 'كيف؟ جملة واحدة، ومهامك الرئيسية تصبح أزرار التنقّل.'],
     mistake: ['An app that tries to do everything.', 'تطبيق يحاول أن يفعل كل شيء.'] },
   { k: 'path', name: 'THE PATH', title: ['MAP THE PATH', 'BEFORE SCREENS.'], en: 'OPEN → TAP → DONE.', ar: 'ارسم المسار قبل الشاشات.', partAr: 'المسار أولًا',
     tip: 'WRITE THE PATH, FROM OPENING THE APP TO THE GOAL.', tipAr: 'اكتب المسار، من فتح التطبيق إلى الهدف.',
-    how: [['HOW: WRITE', 'THE PATH.'], 'OPEN → TODAY → WATER → DONE.', 'كيف؟ اكتب المسار من البداية إلى الهدف.'],
+    how: [['HOW: WRITE', 'THE PATH.'], 'OPEN → TODAY → TAP → DONE.', 'كيف؟ اكتب المسار من البداية إلى الهدف.'],
     mistake: ['Drawing screens one by one, with no path between them.', 'رسم الشاشات واحدة تلو الأخرى، بلا طريق بينها.'] },
   { k: 'gray', name: 'GRAY FIRST', title: ['SKETCH IN GRAY', 'FIRST.'], en: 'MAIN BUTTONS LOW, WHERE THE THUMB REACHES.', ar: 'ارسم بالرمادي أولًا.', partAr: 'الرمادي أولًا',
     tip: 'COLORS AND LOGO COME AFTER THE LAYOUT WORKS.', tipAr: 'الألوان والشعار بعد أن يعمل التخطيط.',
