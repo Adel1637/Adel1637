@@ -1,0 +1,71 @@
+How to learn Python from zero (teaser publicitaire de la série Python for beginners)
+Vidéo verticale 1080×1920 · 0:34 · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to learn Python from zero? » / « كيف تتعلم بايثون من الصفر؟ » (1re image = couverture)
+Style : film publicitaire (studio jaune et bleu, objets en 3D, grandes affiches), volontairement différent des leçons.
+Idée : une commande au café. L'imprimante sort les 12 leçons sur un ticket, prix 0.00, tampon « FREE / مجاني ».
+Slogan : « Python, served simple. » / « بايثون، بكل بساطة. »
+
+==================================================
+QUAND ET COMMENT PUBLIER
+==================================================
+- Publier le teaser avant la première leçon.
+- La vidéo n'annonce aucune date : ajoutez-la vous-même dans la description si vous voulez en donner une.
+- YouTube : quand la première leçon est en ligne, l'ajouter comme « vidéo associée » du Short, puis épingler le commentaire ci-dessous.
+
+==================================================
+1. YOUTUBE SHORTS
+==================================================
+
+TITRE
+How to Learn Python from Zero | كيف تتعلم بايثون من الصفر؟
+
+DESCRIPTION (EN)
+Python, served simple. New free series: Python for beginners, in 12 lessons. You start with one line of code and finish with a complete program, the checkout of a small café.
+
+On the menu:
+- your first program and variables
+- asking the user a question
+- decisions and loops
+- lists and dictionaries
+- your own functions
+- handling errors and saving files
+- libraries, then a complete program
+Real code, real errors, and a challenge in every lesson. No experience needed.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+بايثون، بكل بساطة. سلسلة جديدة ومجانية: بايثون للمبتدئين في 12 درسًا. تبدأ بسطر واحد وتنتهي ببرنامج كامل، وهو صندوق مقهى صغير.
+في القائمة:
+- أول برنامج لك والمتغيرات
+- سؤال المستخدم
+- القرارات والتكرار
+- القوائم والقواميس
+- كتابة دوالك الخاصة
+- التعامل مع الأخطاء وحفظ الملفات
+- المكتبات، ثم برنامج كامل
+أكواد وأخطاء حقيقية، مع تمرين في كل درس. لا تحتاج إلى أي خبرة سابقة.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Have you ever written a line of code? Yes or no 👇
+هل كتبت سطرًا برمجيًا من قبل؟ نعم أم لا 👇
+
+==================================================
+2. TIKTOK (en vidéo)
+==================================================
+
+TITRE
+How to learn Python from zero 🐍
+
+LÉGENDE (EN + AR)
+Python, served simple. 12 free lessons, from your first line to a complete program. No experience needed. Follow to get every lesson.
+بايثون، بكل بساطة. لديك 12 درسًا مجانيًا، من أول سطر إلى برنامج كامل، دون خبرة سابقة. تابعني حتى لا يفوتك أي درس.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What would you order first from the menu? 👇
+ما أول درس ستختاره من القائمة؟ 👇
