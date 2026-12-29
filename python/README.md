@@ -1,0 +1,11 @@
+# Série Python (AG Studio, Learn Design & Code)
+
+Programme : 12 leçons, de zéro à la caisse d'un petit café. Document pour Adel : `node python/programme.mjs` → `livraisons/Programme-Python/Programme-serie-Python.pdf`.
+
+- `code/NN_nom.py` : code de la leçon ; `NN_error.py` : erreur étudiée ; `NN_challenge.py` : solution du défi.
+- `run_all.py <chemin de python>` : exécute tous les fichiers et écrit `outputs.json` / `outputs.js`. Les vidéos lisent ces sorties, donc **ne jamais taper un résultat à la main** : modifier le code, puis relancer `run_all.py`.
+- Format « leçon détaillée » : `shared/lesson.js` (éditeur, terminal, légendes EN + AR, étapes Start, Predict, Run, Understand, Change, Fix, Your turn).
+- Nouvelle leçon : `python3 shared/new-lesson.py <clé> "<titre>" <fonction> <temps short> <temps long>`, contenu dans `shared/pyNN-topic.js` (modèle : `shared/py01-topic.js`).
+- Rendu : `shared/produce.sh pyNN-short` et `shared/produce.sh pyNN-long`.
+- Carrousel : `python3 shared/carousel-shots.py pyNN <étapes> <dossier> 815 <temps de chaque capture>` (`flat: true` dans `carousel.mjs`).
+- Pas de numéro de leçon dans les vidéos : l'ordre est celui de la playlist.

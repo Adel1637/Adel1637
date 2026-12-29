@@ -1,0 +1,161 @@
+{
+ "python": "Python 3.15.3",
+ "files": {
+  "01_capital.py": {
+   "exit": 1,
+   "out": "Traceback (most recent call last):\n  File \"first_program.py\", line 1, in <module>\n    Print(\"Welcome to the café!\")\n    ^^^^^\nNameError: name 'Print' is not defined. Did you mean: 'print'?"
+  },
+  "01_challenge.py": {
+   "exit": 0,
+   "out": "====================\n    PYTHON CAFÉ\n===================="
+  },
+  "01_change.py": {
+   "exit": 0,
+   "out": "Welcome, Sara!\nOpen from 8 to 18"
+  },
+  "01_error.py": {
+   "exit": 1,
+   "out": "  File \"first_program.py\", line 2\n    print(\"Welcome to the café!)\n          ^\nSyntaxError: unterminated string literal (detected at line 2)"
+  },
+  "01_first_program.py": {
+   "exit": 0,
+   "out": "Welcome to the café!\nOpen from 8 to 18"
+  },
+  "01_repeat.py": {
+   "exit": 0,
+   "out": "Welcome, Sara!\n===================="
+  },
+  "01_swap.py": {
+   "exit": 0,
+   "out": "Open from 8 to 18\nWelcome to the café!"
+  },
+  "02_challenge.py": {
+   "exit": 0,
+   "out": "Latte + cake = 7.50"
+  },
+  "02_error.py": {
+   "exit": 1,
+   "out": "Traceback (most recent call last):\n  File \"order.py\", line 2, in <module>\n    print(pric)\n          ^^^^\nNameError: name 'pric' is not defined. Did you mean: 'price'?"
+  },
+  "02_variables.py": {
+   "exit": 0,
+   "out": "2 x Latte = 7.00"
+  },
+  "03_challenge.py": {
+   "exit": 0,
+   "out": "Total? 24\nHow many people? 3\nEach person pays 8.00"
+  },
+  "03_error.py": {
+   "exit": 1,
+   "out": "How many coffees? 2\nTraceback (most recent call last):\n  File \"order.py\", line 2, in <module>\n    total = quantity * 3.5\n            ~~~~~~~~~^~~~~\nTypeError: can't multiply sequence by non-int of type 'float'"
+  },
+  "03_input.py": {
+   "exit": 0,
+   "out": "Your name? Sara\nHow many coffees? 2\nThanks Sara! Total: 7.00"
+  },
+  "04_challenge.py": {
+   "exit": 0,
+   "out": "We are closed"
+  },
+  "04_error.py": {
+   "exit": 1,
+   "out": "  File \"discount.py\", line 3\n    print(\"Discount!\")\n    ^^^^^\nIndentationError: expected an indented block after 'if' statement on line 2"
+  },
+  "04_if.py": {
+   "exit": 0,
+   "out": "To pay: 22"
+  },
+  "05_challenge.py": {
+   "exit": 0,
+   "out": "Ready in 3 min\nReady in 2 min\nReady in 1 min\nYour coffee is ready!"
+  },
+  "05_error.py": {
+   "exit": 0,
+   "out": "Coffee 1: stamp\nCoffee 2: stamp\nCoffee 3: stamp\nCoffee 4: stamp"
+  },
+  "05_loops.py": {
+   "exit": 0,
+   "out": "Coffee 1: stamp\nCoffee 2: stamp\nCoffee 3: stamp\nCoffee 4: stamp\nCoffee 5: stamp\nThe next one is free!"
+  },
+  "05_while.py": {
+   "exit": 0,
+   "out": "Add a drink (or done): Latte\nAdd a drink (or done): Tea\nAdd a drink (or done): done\nOrder closed"
+  },
+  "06_challenge.py": {
+   "exit": 0,
+   "out": "Most expensive: 4.0\nTotal: 9.5"
+  },
+  "06_error.py": {
+   "exit": 1,
+   "out": "Traceback (most recent call last):\n  File \"order.py\", line 2, in <module>\n    print(order[2])\n          ~~~~~^^^\nIndexError: list index out of range"
+  },
+  "06_lists.py": {
+   "exit": 0,
+   "out": "- Latte\n- Cake\n2 items"
+  },
+  "07_challenge.py": {
+   "exit": 0,
+   "out": "Latte: 3.50\nTea: 2.00\nJuice: 3.00"
+  },
+  "07_dictionaries.py": {
+   "exit": 0,
+   "out": "Total: 7.50"
+  },
+  "07_error.py": {
+   "exit": 1,
+   "out": "Traceback (most recent call last):\n  File \"menu.py\", line 2, in <module>\n    print(menu[\"Juice\"])\n          ~~~~^^^^^^^^^\nKeyError: 'Juice'"
+  },
+  "08_challenge.py": {
+   "exit": 0,
+   "out": "8.5\n9.5"
+  },
+  "08_error.py": {
+   "exit": 0,
+   "out": "None"
+  },
+  "08_functions.py": {
+   "exit": 0,
+   "out": "7.5\n6.0"
+  },
+  "09_challenge.py": {
+   "exit": 0,
+   "out": "What would you like? Juice\nSorry, no Juice today"
+  },
+  "09_error.py": {
+   "exit": 1,
+   "out": "How many coffees? two\nTraceback (most recent call last):\n  File \"order.py\", line 1, in <module>\n    quantity = int(input(\"How many coffees? \"))\nValueError: invalid literal for int() with base 10: 'two'"
+  },
+  "09_errors.py": {
+   "exit": 0,
+   "out": "How many coffees? two\nPlease type a number, like 2\nHow many coffees? 2\n2 coffees, coming up!"
+  },
+  "10_challenge.py": {
+   "exit": 0,
+   "out": "1 sales saved"
+  },
+  "10_error.py": {
+   "exit": 1,
+   "out": "Traceback (most recent call last):\n  File \"receipt.py\", line 1, in <module>\n    with open(\"reciept.txt\") as file:\n         ~~~~^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'reciept.txt'"
+  },
+  "10_files.py": {
+   "exit": 0,
+   "out": "Latte\nCake"
+  },
+  "11_challenge.py": {
+   "exit": 0,
+   "out": "Drink of the day: Tea"
+  },
+  "11_error.py": {
+   "exit": 1,
+   "out": "Traceback (most recent call last):\n  File \"receipt.py\", line 1, in <module>\n    import cafe_tolls\nModuleNotFoundError: No module named 'cafe_tolls'. Did you mean: 'cafe_tools'?"
+  },
+  "11_libraries.py": {
+   "exit": 0,
+   "out": "Receipt of 2027-01-15\nTotal: 7.5\nLucky number: 71"
+  },
+  "12_cafe.py": {
+   "exit": 0,
+   "out": "Latte     3.50\nTea       2.00\nCake      4.00\nAdd an item (or done): latte\nAdd an item (or done): juice\nSorry, no Juice today\nAdd an item (or done): cake\nAdd an item (or done): done\nLatte     3.50\nCake      4.00\nTOTAL     7.50\nReceipt saved. See you soon!"
+  }
+ }
+}

@@ -3,6 +3,7 @@
 //   hook: { lines: [..], ar, en, tags: ['HTML', 'CSS', ...] },      // frame 0 full, tags move, then gather + ring wipe
 //      or hook: { style: 'cover', lines, accent: 'START?', ar, en?, art(ctx, v, t, long), hits } // the cover visual as frame 0, then a push
 //   items: [{ title: [..], ar, en, vig: { draw(ctx, v), hits }, len?, tip?, tipAr?, tipAt?, part? }],
+//      or { full(ctx, v, topline), hold, bg, vig: { hits }, len }        // full-frame scene; hold = no push before the next one (shared/lesson.js)
 //   parts?: [{ en, ar, count }],                                      // long only: part cards before the items of each part
 //   label: (i, n) => 'STEP 01 / 05',
 //   recap: { title: [..], ar, en, vig, len? },
@@ -46,7 +47,8 @@ export function kineticFilm(M, K, cfg) {
   SCENES.forEach((s) => {
     if (s.kind === 'part') { if (s.b0 > HOOK) hit(s.b0, 'push', 'whoosh', { len: 0.45 }); if (!QUIET) { hit(s.b0 + 0.1, 'part', 'sub'); hit(s.b0 + 0.6, 'part title', 'whoosh', { len: 0.3 }); } }
     if (s.kind === 'item') {
-      if (s.b0 > HOOK && SCENES[SCENES.indexOf(s) - 1].kind !== 'part') { hit(s.b0, 'push', 'whoosh', { len: 0.45 }); if (!QUIET) hit(s.b0, 'sub', 'sub'); }
+      const held = SCENES[SCENES.indexOf(s) - 1].it && SCENES[SCENES.indexOf(s) - 1].it.hold;
+      if (s.b0 > HOOK && !held && SCENES[SCENES.indexOf(s) - 1].kind !== 'part') { hit(s.b0, 'push', 'whoosh', { len: 0.45 }); if (!QUIET) hit(s.b0, 'sub', 'sub'); }
       if (!QUIET) { hit(s.b0 + 0.9, 'title', 'whoosh', { len: 0.25 }); hit(s.b0 + 2.0, 'arabic', 'tick'); }
       if (LONG && s.it.tip) hit(s.b0 + (s.it.tipAt || 12), 'tip', 'tok', { pitch: 'G5' });
       (s.it.vig.hits || []).forEach(([o, l, sfx, opt]) => { if (o < s.len - 0.5) hit(s.b0 + o, l, sfx, opt); });
@@ -184,7 +186,8 @@ export function kineticFilm(M, K, cfg) {
     maskUp(ctx, `SEEN IN: ${it.seen}`, X0, 664, fit(ctx, `SEEN IN: ${it.seen}`, 26, CW, 600, F.mono), ez(v, 2.4, 3.2), { w: 600, family: F.mono, color: C.sel });
   }
   function item(ctx, v, s) {
-    ctx.fillStyle = s.bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = s.it.bg || s.bg; ctx.fillRect(0, 0, W, H);
+    if (s.it.full) { s.it.full(ctx, v, topline); return; }   // the scene draws the whole frame (shared/lesson.js)
     topline(ctx, cfg.label(s.i, cfg.items.length));
     vig(ctx, () => { s.it.vig.draw(ctx, v); if (s.it.real) realShot(ctx, v, s.it.real); });
     textBlock(ctx, v, s.it);
@@ -252,7 +255,7 @@ export function kineticFilm(M, K, cfg) {
       ctx.save();
       if (COVER) { cover(ctx, COVER); ctx.restore(); return; }
       let s = SCENES[0]; SCENES.forEach((x) => { if (u >= x.b0) s = x; });
-      const v = u - s.b0, push = s.next && (s.kind === 'item' || s.kind === 'part' || (s.kind === 'hook' && cfg.hook.style === 'cover'));
+      const v = u - s.b0, push = s.next && !(s.it && s.it.hold) && (s.kind === 'item' || s.kind === 'part' || (s.kind === 'hook' && cfg.hook.style === 'cover'));
       const pe = push ? ez(v, s.len - 0.9, s.len, E.inOutCubic) : 0;
       if (pe > 0) {
         const dx = s.dir === 'left' ? -W : 0, dy = s.dir === 'up' ? -H : 0;

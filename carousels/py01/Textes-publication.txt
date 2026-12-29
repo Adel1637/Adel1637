@@ -1,0 +1,122 @@
+How to write your first Python program — AG Studio (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons) · -14 LUFS
+Accroche : « How to write your first Python program? » / « كيف تكتب أول برنامج بلغة بايثون؟ » (1re image = couverture)
+Contenu : installer Python, écrire 3 lignes, les lancer, les comprendre mot par mot, les modifier, lire et corriger 2 vraies erreurs, puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : créer la playlist « Python for beginners | بايثون للمبتدئين » et y mettre la vidéo longue. L'ordre de la playlist remplace les numéros.
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to write your first Python program 🐍
+
+LÉGENDE (EN + AR)
+6 steps, no experience needed: write, run, understand, read the error, then try it yourself. Save it and open your computer.
+ست خطوات دون خبرة سابقة: اكتب، شغّل، افهم، اقرأ الخطأ، ثم جرّب بنفسك. احفظها وافتح حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What does your sign say? Write it in the comments 👇
+ماذا كتبت على لافتتك؟ شاركها في التعليقات 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:01)
+==================================================
+
+TITRE
+How to Write Your First Python Program | كيف تكتب أول برنامج بلغة بايثون؟
+
+DESCRIPTION (EN)
+Your first Python program, step by step:
+1. Write three lines in a .py file.
+2. Run it: python, then the file name.
+3. print shows text on the screen.
+4. The quotes mean: this is text.
+5. Read the error: the last line says what, the line number says where.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+أول برنامج لك بلغة بايثون، خطوة بخطوة:
+1. اكتب ثلاثة أسطر في ملف بايثون.
+2. شغّله من الطرفية باسم الملف.
+3. الدالة print تعرض النص على الشاشة.
+4. علامتا التنصيص تعنيان أن هذا نص.
+5. اقرأ رسالة الخطأ: السطر الأخير يذكر المشكلة، ورقم السطر يحدّد مكانها.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:50)
+==================================================
+
+TITRE
+How to Write Your First Python Program (Step by Step for Beginners) | كيف تكتب أول برنامج بلغة بايثون؟
+
+DESCRIPTION (EN)
+Start Python from zero. You install it, write three lines, run them and understand every word. Then you change the code, read two real error messages, fix them, and solve a small challenge.
+
+Chapters
+0:00 What you will build
+0:21 Install Python and create your file
+0:52 Read the code and guess
+1:07 Run your program
+1:21 Understand every line
+2:05 Change the code
+2:28 Read and fix two errors
+3:15 Your turn: the challenge
+3:35 What you can do now
+
+The code
+# My first program
+print("Welcome to the café!")
+print("Open from 8 to 18")
+
+The solution
+print("=" * 20)
+print("    PYTHON CAFÉ")
+print("=" * 20)
+
+Python is free: python.org/downloads (version in this video: 3.15.3)
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+ابدأ بايثون من الصفر: ثبّته، واكتب ثلاثة أسطر، وشغّلها وافهم كل كلمة فيها. ثم غيّر الكود، واقرأ رسالتي خطأ حقيقيتين وأصلحهما، وحُلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما ستبنيه
+0:21 تثبيت بايثون وإنشاء الملف
+0:52 اقرأ الكود وخمّن
+1:07 شغّل برنامجك
+1:21 افهم كل سطر
+2:05 غيّر الكود
+2:28 اقرأ الخطأ وأصلحه
+3:15 دورك: التحدي
+3:35 ما أصبحت تجيده
+
+بايثون مجاني، ويمكن تنزيله من الموقع الرسمي: python.org/downloads (الإصدار في هذا الفيديو: 3.15.3)
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Share your solution to the challenge 👇 Where did you get stuck?
+شاركنا حلك للتحدي 👇 وأين توقفت؟
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Lues le 29 décembre 2026.
+Version et installation (3.15.3 ; Windows : « Python install manager » ; macOS : installateur) : https://www.python.org/downloads/
+Ordre des notions : https://docs.python.org/3/tutorial/index.html (le tutoriel officiel précise qu'il vise des programmeurs, pas des débutants complets) · https://cs50.harvard.edu/python/weeks/ · https://rabietech.com/learn-python-from-scratch-30-day-plan/
+Méthode PRIMM (vue en résumé de recherche) : https://teachcomputing.org/blog/using-primm-to-structure-programming-lessons/
+Codes et sorties : python/code/01_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3. L'installation sur Windows et Mac n'a pas été testée sur de vraies machines.

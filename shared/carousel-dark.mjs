@@ -1,5 +1,5 @@
 // TikTok carousel builder, kinetic dark-software style (1080x1920), for topics built with shared/kit-dark.js.
-// buildCarousel({ dir, cover, steps, label, end }) writes <dir>/carousel.html. The screens (vis-N.png, art.png) are
+// buildCarousel({ dir, cover, steps, label, end, flat }) writes <dir>/carousel.html. The screens (vis-N.png, art.png) are
 // crops of the Short, made by shared/carousel-shots.py.
 // Everything sits in the TikTok Photo-mode safe zone measured on 24 Dec 2026: x 70..760, y 350..1580.
 import fs from 'fs';
@@ -29,7 +29,7 @@ const FIT = `<script>document.fonts.ready.then(()=>{document.querySelectorAll('[
 const swipe = (lbl = 'SWIPE →') => `<div class="swipe"><span class="sp">${lbl}</span><span class="ar" style="font-size:36px">اسحب للمزيد</span></div>`;
 const blue = (l, acc) => { const a = [].concat(acc).find((q) => l.includes(q)); return a ? l.replace(a, `<span style="color:#0D99FF">${a}</span>`) : l; };
 
-export function buildCarousel({ dir, cover, steps, label, end }) {
+export function buildCarousel({ dir, cover, steps, label, end, flat }) {
   const n = steps.length, L = cover.lines, cs = cover.size || 84, ht = L.length * cs * 0.98;
   const png = fs.readFileSync(path.join(dir, 'art.png')), ah = 690 * png.readUInt32BE(20) / png.readUInt32BE(16), y0 = 88 + ht + 84, at = Math.round(y0 + Math.max(0, (1096 - y0 - ah) / 2));   // art centred between the Arabic line and the footer
   let html = `<div class="s" style="background:#161616"><div class="z">
@@ -41,7 +41,7 @@ export function buildCarousel({ dir, cover, steps, label, end }) {
  ${swipe(cover.swipe)}</div></div>`;
   steps.forEach((s, i) => {
     const [a, b] = s.title;
-    html += `<div class="s" style="background:${i % 2 ? '#222222' : '#1B1B1B'}"><div class="z">
+    html += `<div class="s" style="background:${flat ? '#1A1A1B' : i % 2 ? '#222222' : '#1B1B1B'}"><div class="z">
  <div class="top"><span>${label(s, i, n)}</span><span>AG STUDIO</span></div>
  <div class="rail">${steps.map((_, k) => `<i class="${k < i ? 'on' : k === i ? 'cur' : ''}"></i>`).join('')}</div>
  <div class="h" data-fit="690" style="top:82px;font-size:64px;max-width:690px">${a}</div>
