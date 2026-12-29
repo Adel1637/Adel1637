@@ -22,9 +22,9 @@ export function makePyTeaser(M, K) {
   const PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
   const TILES = [
     ['FIRST LINE', 'أول سطر', (ctx, u) => {
-      const s = line('01_first_program.py', 2), n = Math.floor(s.length * ez(u, 0.5, 3.2, (q) => q)); code(ctx, s, 40, CY + 30, 47, n);
-      if (u < 3.4 && Math.floor(u * 2) % 2 === 0) { ctx.fillStyle = ACC; ctx.fillRect(42 + n * 47 * 0.6, CY - 8, 4, 48); }
-      fade(ctx, ez(u, 3.6, 4.2), () => { screen(ctx, 290, 170); mono(ctx, out('01_first_program.py')[0], 76, 392, 56, '#FFFFFF'); });
+      const s = line('01_first_program.py', 2), n = Math.floor(s.length * ez(u, 1.3, 4, (q) => q)); code(ctx, s, 40, CY + 30, 47, n);
+      if (u < 4.2 && Math.floor(u * 2) % 2 === 0) { ctx.fillStyle = ACC; ctx.fillRect(42 + n * 47 * 0.6, CY - 8, 4, 48); }
+      fade(ctx, ez(u, 4.4, 5), () => { screen(ctx, 290, 170); mono(ctx, out('01_first_program.py')[0], 76, 392, 56, '#FFFFFF'); });
     }],
     ['VARIABLES', 'المتغيرات', (ctx, u) => {
       code(ctx, line('02_variables.py', 4), 40, CY, 46); boxed(ctx, 'price', '3.5', 160, sp(u, 0.4), '#93C5FD'); mono(ctx, '×', 310, 394, 60, DIM, 'center'); boxed(ctx, 'quantity', '2', 460, sp(u, 1), '#93C5FD'); mono(ctx, '=', 610, 394, 60, DIM, 'center'); boxed(ctx, 'total', '7.0', 760, sp(u, 1.9), '#86EFAC');
@@ -75,7 +75,7 @@ export function makePyTeaser(M, K) {
   const pos = (i) => [Math.floor(i / 4) * (TW + GAP), (i % 4) * (TH + GAP)];
 
   // ---------------------------------------------------------------- when each tile turns on, and the way of the camera
-  const ON = [0.2, 9.6, 14.3, 15.9, 20.3, 21.9, 26.3, 27.9, 32.3, 33.9, 38.3, 39.6], RUN = 42.5, LEN = 56, WALL = 14, FY = 790;
+  const ON = [-1, 9.6, 14.3, 15.9, 20.3, 21.9, 26.3, 27.9, 32.3, 33.9, 38.3, 39.6], RUN = 42.5, LEN = 56, WALL = 14, FY = 790;
   const pair = (i) => { const [x, y] = pos(i); return [x + TW / 2, y + TH + GAP / 2, 1]; };
   const STOPS = [[0, [TW / 2, TH / 2 + 150, 1.0]], [9, pair(0)], [13.5, pair(2)], [19.5, pair(4)], [25.5, pair(6)], [31.5, pair(8)], [37.5, pair(10)]], MOVE = 1.15;
   const WALLCAM = [(3 * TW + 2 * GAP) / 2, (4 * TH + 3 * GAP) / 2, 920 / (3 * TW + 2 * GAP)];
@@ -164,9 +164,9 @@ export function makePyTeaser(M, K) {
     beats: HOOK + LEN + WALL + 12, ON, STOPS, RUN, LEN, TILES,
     cfg: {
       fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'], quiet: true, end: 'button', hookLen: HOOK, label: () => '',
-      fast: [...STOPS.slice(1).map(([t]) => HOOK + t), HOOK + RUN],
-      hook: { style: 'cover', hits: [], ...hook, art: AF.hookArt }, cover: { ...hook, art: AF.coverArt },
-      items: [{ hold: true, len: LEN, bg: '#161616', full: flight, vig: { hits: [pop(3.7, 'D5'), pop(ON[1], 'E5'), pop(ON[2], 'F#5'), pop(ON[4], 'A5'), pop(ON[6], 'B5'), pop(ON[8], 'D6'), pop(ON[10], 'E6'), [RUN + 9.7, 'receipt', 'success']] } }],
+      fast: [...STOPS.slice(1).map(([t]) => HOOK + t), HOOK + RUN, HOOK + LEN, HOOK + LEN + 1.2],
+      hook: { style: 'cover', hits: [], ...hook, art: AF.hookArt }, cover: { ...hook, art(ctx, x, y, w) { const k = 0.94; ctx.save(); ctx.translate(x + (w - 900 * k) / 2, y + 10); ctx.scale(k, k); art(ctx); ctx.restore(); } },
+      items: [{ hold: true, len: LEN, bg: '#161616', full: flight, vig: { hits: [pop(3.5, 'D5'), pop(ON[1], 'E5'), pop(ON[2], 'F#5'), pop(ON[4], 'A5'), pop(ON[6], 'B5'), pop(ON[8], 'D6'), pop(ON[10], 'E6'), [RUN + 9.7, 'receipt', 'success']] } }],
       recap: { len: WALL, full: wall, vig: { hits: [] } },
     },
   };
