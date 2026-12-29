@@ -9,7 +9,7 @@ Dialogue en **français**. **Thèmes de la chaîne : UI/UX, design et développe
 ## Contenu
 - **Titres et accroches en « How to… » / « كيف… »** dès que le sujet s'y prête (28 jours au 2 déc. 2026 : « How to write an error message people understand » 1,1 k et « How to ask for app permissions the right way » 1,0 k, loin devant les autres ; formule gagnante = How to + un moment UX précis + « the right way / that people understand »). Garder l'accroche style couverture avec le mot clé en bleu. Vérifier l'effet dans YouTube Studio (vues, « Regardées / Balayées », part de « Recherche YouTube »).
 - Contenu neutre : jamais ses projets (Safaa, kit RH, Tawzen, modèles Excel). Interfaces fictives et génériques.
-- Aucun chiffre inventé (revenus, vues, abonnés, statistiques). Pas de numéro d'épisode ni d'annonce de l'épisode suivant.
+- Aucun chiffre inventé (revenus, vues, abonnés, statistiques). Pas de numéro d'épisode ni d'annonce de l'épisode suivant. Exception demandée par Adel (29 déc. 2026) : le teaser de la série Python annonce **une nouvelle leçon chaque jour sur son compte** (« A new lesson every day. On my account. / درس جديد كل يوم. على حسابي. »).
 - Chiffres arabes standard **1, 2, 3** (pas ١، ٢، ٣). Une phrase arabe ne commence pas par un mot latin ou un chiffre.
 - **ي / ى** : le ي final garde ses points (الكحلي، الزمرّدي، الرمادي) ; ى seulement pour les mots qui s'écrivent avec alif maqsoura (على، إلى، حتى، مستوى). Vérifier sur les images rendues que les points ne sont pas coupés (`maskUp` de `shared/kinetic.js` laisse de la place sous l'arabe depuis le 4 déc. 2026).
 - Logos : seulement les fichiers fournis, jamais redessinés (sinon le nom en texte).

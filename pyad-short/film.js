@@ -22,7 +22,7 @@ const YEL = (c) => bg(c, '#FFE44F', '#FFDB1F'), BLU = (c) => bg(c, '#1C78FF', '#
 const wave = (v, k = 1) => (d) => [d, 0.1 * k * Math.sin(d * 0.75 + v * 0.55) + 0.05 * k * Math.sin(d * 1.7 - v * 0.8), 0.03 * k * Math.sin(d * 0.6 + v * 0.45), 0.035 * k * Math.sin(d * 0.9 + v * 0.6)];
 
 // ---------------------------------------------------------------- the shots (v = beats since the start of the shot)
-const T = { hook: 0, no: 7, print: 16, total: 40.5, pack: 50, end: 61, all: 73 };
+const T = { hook: 0, no: 7, print: 16, total: 40.5, pack: 50, daily: 61, end: 71, all: 83 };
 
 // 1. cover: the question on the wall, the printer starts
 function hook(c, v, dy = 0) {
@@ -59,13 +59,23 @@ function receipt(c, v) {
 }
 // 5. the product shot and the slogan
 function pack(c, v) {
-  BLU(c); put(c, BRAND.series, TX, 118, F.sm(30), '#FFFFFF'); const s = 182, L = [['PYTHON,', COL.yellow], ['SERVED', '#FFFFFF'], ['SIMPLE.', '#FFFFFF']]; L.forEach(([t, col], i) => put(c, t, TX - 4, 390 + i * s * 1.14, F.big(s), col, slam(v, 0.5 + i * 0.45)));
-  put(c, 'بايثون، بكل بساطة.', TX + 515, 945, F.ar(fit(c, 'بايثون، بكل بساطة.', F.ar, 66, 515)), COL.yellow, { rtl: true, al: 'right', a: ez(v, 1.9, 2.5), ox: -60 * (1 - ez(v, 1.9, 2.9)) });
+  YEL(c); put(c, BRAND.series, TX, 118, F.sm(30), COL.ink); const s = 182, L = [['PYTHON,', COL.blue], ['SERVED', COL.ink], ['SIMPLE.', COL.ink]]; L.forEach(([t, col], i) => put(c, t, TX - 4, 390 + i * s * 1.14, F.big(s), col, slam(v, 0.5 + i * 0.45)));
+  put(c, 'بايثون، بكل بساطة.', TX + 515, 945, F.ar(fit(c, 'بايثون، بكل بساطة.', F.ar, 66, 515)), COL.blue, { rtl: true, al: 'right', a: ez(v, 1.9, 2.5), ox: -60 * (1 - ez(v, 1.9, 2.9)) });
   const dr = spr(v, 0.1, 90, 11), q = v / 11;
-  SET.render(c, { shade: COL.blueS, cup: { pos: [-1.75, 0.35, 1.0], ry: -0.18 + 0.22 * q }, paper: { from: 0, to: PAPERH, stamped: true, path: wave(v, 1), pos: [1.98, 1.1 + 10 * (1 - dr), -0.3], rz: -0.03 + 0.015 * Math.sin(v * 0.5), ry: -0.12 }, cam: [lerp(-1.1, -0.6, q), 7.2, lerp(30.4, 29.6, q)], look: [0.15, 5.2, 0], focus: [0, 4, 0], wallZ: -2.6 });
-  const e = ez(v, 3, 3.8), g = ez(v, 3.4, 4.2); put(c, '12 LESSONS,', TX, 1070 + 30 * (1 - e), F.ar(50), '#FFFFFF', { a: e }); put(c, 'ONE COMPLETE PROGRAM.', TX, 1134 + 30 * (1 - e), F.ar(fit(c, 'ONE COMPLETE PROGRAM.', F.ar, 50, 515)), '#FFFFFF', { a: e }); put(c, 'دروس قصيرة، ثم برنامج كامل.', TX + 515, 1216 + 30 * (1 - g), F.ar(fit(c, 'دروس قصيرة، ثم برنامج كامل.', F.ar, 50, 515)), '#FFFFFF', { al: 'right', rtl: true, a: g });
+  SET.render(c, { shade: COL.yellowS, cup: { pos: [-1.75, 0.35, 1.0], ry: -0.18 + 0.22 * q }, paper: { from: 0, to: PAPERH, stamped: true, path: wave(v, 1), pos: [1.98, 1.1 + 10 * (1 - dr), -0.3], rz: -0.03 + 0.015 * Math.sin(v * 0.5), ry: -0.12 }, cam: [lerp(-1.1, -0.6, q), 7.2, lerp(30.4, 29.6, q)], look: [0.15, 5.2, 0], focus: [0, 4, 0], wallZ: -2.6 });
+  const e = ez(v, 3, 3.8), g = ez(v, 3.4, 4.2); put(c, '12 LESSONS,', TX, 1070 + 30 * (1 - e), F.ar(50), COL.ink, { a: e }); put(c, 'ONE COMPLETE PROGRAM.', TX, 1134 + 30 * (1 - e), F.ar(fit(c, 'ONE COMPLETE PROGRAM.', F.ar, 50, 515)), COL.ink, { a: e }); put(c, 'دروس قصيرة، ثم برنامج كامل.', TX + 515, 1216 + 30 * (1 - g), F.ar(fit(c, 'دروس قصيرة، ثم برنامج كامل.', F.ar, 50, 515)), COL.ink, { al: 'right', rtl: true, a: g });
 }
-// 6. the button
+// 6. the promise: a new lesson every day. The cups move on by one, like the days
+const STEP = 1.55;
+function daily(c, v) {
+  BLU(c); sign(c, '#FFFFFF'); const a = 'A NEW LESSON', b = 'EVERY DAY.', s1 = fit(c, a, F.big, 260, TWD), s2 = fit(c, b, F.big, 300, TWD), y1 = 190 + s1 * 0.95, y2 = y1 + s2 * 1.12;
+  put(c, a, TX - 4, y1, F.big(s1), '#FFFFFF', { k: 1 + 0.05 * (1 - ez(v, 0, 0.7)) }); put(c, b, TX - 4, y2, F.big(s2), COL.yellow, slam(v, 0.5));
+  put(c, 'درس جديد كل يوم.', W - TX, y2 + 150, F.ar(110), COL.yellow, { al: 'right', rtl: true, ...slam(v, 1.0) });
+  const e = ez(v, 2, 2.9); put(c, 'On my account.', TX, y2 + 262 + 24 * (1 - e), F.ar(54), '#FFFFFF', { a: e }); put(c, 'على حسابي.', W - TX, y2 + 262 + 24 * (1 - e), F.ar(58), '#FFFFFF', { al: 'right', rtl: true, a: e });
+  let at = 1; for (let i = 0; i < 5; i++) at += ez(v, 1.5 + i * STEP, 1.5 + i * STEP + 0.75, IO);
+  SET.render(c, { shade: COL.blueS, row: { at, gap: 2.55, ry: -0.06 }, cam: [-0.9, 5.2, 17.4], look: [0, 3.35, 0], focus: [0, 2, 0] });
+}
+// 7. the button
 const CLICK = 5.4;
 function end(c, v) {
   YEL(c); sign(c, COL.ink); const s1 = fit(c, 'KEEP IT', F.big, 300, TWD), s2 = fit(c, 'SIMPLE.', F.big, 330, TWD); put(c, 'KEEP IT', TX - 4, 470, F.big(s1), COL.ink, slam(v, 0.1)); put(c, 'SIMPLE.', TX - 4, 830, F.big(s2), COL.blue, slam(v, 0.55)); put(c, 'اجعلها بسيطة.', W - TX, 975, F.ar(104), COL.ink, { al: 'right', rtl: true, ...slam(v, 1.1) });
@@ -74,12 +84,12 @@ function end(c, v) {
   const e = ez(v, 2.2, 3.1), t = `Follow for more ${BRAND.topic}`, a = `تابعني لمزيد من ${BRAND.topicAr}`; put(c, t, TX, 1528 + 30 * (1 - e), F.sm(fit(c, t, F.sm, 54, TWD)), COL.ink, { a: e }); const g = ez(v, 2.6, 3.5); put(c, a, W - TX, 1616 + 30 * (1 - g), F.ar(fit(c, a, F.ar, 58, TWD)), COL.ink, { al: 'right', rtl: true, a: g });
 }
 
-const SHOTS = [[T.hook, hook], [T.no, no], [T.print, receipt], [T.pack, pack], [T.end, end]];
+const SHOTS = [[T.hook, hook], [T.no, no], [T.print, receipt], [T.pack, pack], [T.daily, daily], [T.end, end]];
 M.film({
   fonts: ['400 100px Anton', '700 60px Mono', '900 60px Cairo', '700 60px Cairo'], shutter: 0.55,
-  samples: (t) => { const u = t / B, S = T.total + HITAT, X = T.total + TEAR, R = [[T.no, T.no + 0.7, 4], [T.no + 0.7, T.no + 1.3, 10], [T.no + 4.4, T.no + 5.8, 8], [S - 1.3, S + 0.8, 18], [S + 0.8, S + 1.6, 10], [X, X + 0.5, 20], [T.pack, T.pack + 1.0, 14], [T.end + CLICK - 2, T.end + CLICK, 4]], h = R.find(([a, b]) => u > a && u < b); return h ? h[2] : 1; },
-  // four soft touches, no more (Adel: more is « trop gênant »); each one on the frame of its contact
-  hits: [[T.no + 1.1, 'cup lands', 'set'], [T.no + 5.6, 'cup lands again', 'set', { gain: 0.8 }], [T.total + HITAT, 'stamp', 'stamp'], [T.end + CLICK + 0.02, 'button down', 'press']],
+  samples: (t) => { const u = t / B, S = T.total + HITAT, X = T.total + TEAR, R = [[T.no, T.no + 0.7, 4], [T.no + 0.7, T.no + 1.3, 10], [T.no + 4.4, T.no + 5.8, 8], [S - 1.3, S + 0.8, 18], [S + 0.8, S + 1.6, 10], [X, X + 0.5, 20], [T.pack, T.pack + 1.0, 14], [T.end + CLICK - 2, T.end + CLICK, 4], ...[0, 1, 2, 3, 4].map((i) => [T.daily + 1.5 + i * STEP, T.daily + 2.25 + i * STEP, 6])], h = R.find(([a, b]) => u > a && u < b); return h ? h[2] : 1; },
+  // five soft touches, no more (Adel: more is « trop gênant »); each one on the frame of its contact. The first one is the sound on image 0 (shared/accroche.md)
+  hits: [[0.2, 'printer button', 'press', { gain: 0.8 }], [T.no + 1.1, 'cup lands', 'set'], [T.no + 5.6, 'cup lands again', 'set', { gain: 0.8 }], [T.total + HITAT, 'stamp', 'stamp'], [T.end + CLICK + 0.02, 'button down', 'press']],
   async init() { await Promise.all(['900 60px Cairo', '700 60px Cairo'].map((f) => document.fonts.load(f, 'بايثون للمبتدئين'))); SET = await makeSet(W, H); },
   draw(ctx, u) {
     if (COVER) { hook(ctx, 3.2, COVER === 'tiktok' ? 100 : 40); return; }

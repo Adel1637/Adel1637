@@ -84,6 +84,13 @@ export async function makeSet(W, H) {
   const slv = new THREE.MeshStandardMaterial({ roughness: 0.75, map: canvasTex(2048, 512, (c, w, h) => { c.fillStyle = COL.blue; c.fillRect(0, 0, w, h); c.fillStyle = '#FFFFFF'; c.textAlign = 'center'; c.textBaseline = 'middle'; [0.25, 0.75].forEach((x) => { c.font = '700 74px Mono'; c.fillStyle = COL.yellow; c.fillText('print("Hello")', w * x, h * 0.52); }); }) });
   const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.81, 0.715, 1.02, 64, 1, true), slv); sleeve.position.y = 1.25; sleeve.castShadow = sleeve.receiveShadow = true; cup.add(sleeve); sleeve.rotation.y = Math.PI / 2 * 3;
 
+  // a row of the same cups, one per lesson: each sleeve carries a line of code of its lesson
+  const row = new THREE.Group(); scene.add(row);
+  const rowCups = ['print("Hello")', 'name = "Lina"', 'input("Name?")', 'if age >= 18:', 'for i in menu:', '["tea", "pie"]', '{"tea": 2}', 'def hello():'].map((code) => {
+    const q = cup.clone(), m = slv.clone(); m.map = canvasTex(2048, 512, (c, w, h) => { c.fillStyle = COL.blue; c.fillRect(0, 0, w, h); c.textAlign = 'center'; c.textBaseline = 'middle'; [0.25, 0.75].forEach((x) => { c.font = '700 74px Mono'; c.fillStyle = COL.yellow; c.fillText(code, w * x, h * 0.52); }); });
+    q.children[q.children.length - 1].material = m; row.add(q); return q;
+  });
+
   // ---------------------------------------------------------------- rubber stamp (pushes along -z)
   const st = new THREE.Group(); scene.add(st); mesh(new RoundedBoxGeometry(2.16, 1.34, 0.42, 5, 0.12), black, 0, 0, 0.22, st); const wood = mat(COL.yellow, { roughness: 0.35 });
   const hp = new THREE.SplineCurve([[0.46, 0], [0.45, 0.08], [0.24, 0.3], [0.16, 0.7], [0.19, 1.05], [0.36, 1.35], [0.4, 1.6], [0.3, 1.85], [0.12, 1.96], [0.001, 1.98]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(60);
@@ -101,11 +108,12 @@ export async function makeSet(W, H) {
   const aim = (s) => { cam.fov = s.fov || 24; cam.position.set(...s.cam); cam.up.set(0, 1, 0); cam.lookAt(...s.look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); };
   // s = the whole state of the picture
   function render(ctx, s) {
-    const on = (o, v) => { o.visible = !!v; }; on(pr, s.printer); on(cup, s.cup); on(paper, s.paper); on(st, s.stamp); on(big, s.button); on(ptr, s.pointer);
+    const on = (o, v) => { o.visible = !!v; }; on(pr, s.printer); on(cup, s.cup); on(row, s.row); on(paper, s.paper); on(st, s.stamp); on(big, s.button); on(ptr, s.pointer);
     aim(s);
     const f = s.focus || [0, 2, 0], d = s.sun || [-6, 10, 9]; sun.target.position.set(...f); sun.position.set(f[0] + d[0], f[1] + d[1], f[2] + d[2]); shF.color.set(s.shade); floor.visible = s.floor !== false; wall.position.z = s.wallZ ?? -3.4;
     if (s.printer) { pr.position.set(...(s.printer.pos || [0, 0, 0])); pr.rotation.set(0, s.printer.ry || 0, 0); pr.scale.set(1, 1, 1); btn.position.z = 1.62 - 0.07 * (s.printer.press || 0); }
     if (s.cup) { cup.position.set(...s.cup.pos); cup.rotation.set(s.cup.rx || 0, s.cup.ry || 0, s.cup.rz || 0); const q = s.cup.sq || 0; cup.scale.set(1 + q * 0.5, 1 - q, 1 + q * 0.5); }
+    if (s.row) rowCups.forEach((q, i) => { q.position.set((i - s.row.at) * s.row.gap, 0, 0); q.rotation.set(0, s.row.ry || 0, 0); });
     if (s.paper) { setPaper(s.paper.from, s.paper.to, s.paper.path || table); paper.position.set(...(s.paper.pos || SLOT)); paper.rotation.set(s.paper.rx || 0, s.paper.ry || 0, s.paper.rz || 0); const m = s.paper.stamped ? T1 : T0; if (pm.map !== m) { pm.map = m; } }
     if (s.stamp) { st.position.set(...s.stamp.pos); st.rotation.set(s.stamp.rx || 0, s.stamp.ry || 0, s.stamp.rz || 0); }
     if (s.button) { big.position.set(...s.button.pos); big.scale.setScalar(s.button.k ?? 1); cap.position.z = 0.34 - 0.3 * s.button.press; lbl.position.z = cap.position.z + 0.575; const m = s.button.on ? L1 : L0; if (lm.map !== m) lm.map = m; capM.color.set(s.button.on ? COL.green : COL.blue); }

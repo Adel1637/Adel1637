@@ -1,16 +1,17 @@
 How to learn Python from zero (teaser publicitaire de la série Python for beginners)
-Vidéo verticale 1080×1920 · 0:34 · Sans musique, 4 sons doux à faible volume (gobelet, tampon, bouton)
+Vidéo verticale 1080×1920 · 0:39 · Sans musique, 5 sons doux à faible volume (bouton de l'imprimante, gobelet, tampon, bouton Follow)
 Version « sans-son » fournie aussi : pour ajouter un son de la bibliothèque TikTok ou YouTube au moment de publier
 Accroche : « How to learn Python from zero? » / « كيف تتعلم بايثون من الصفر؟ » (1re image = couverture)
 Style : film publicitaire (studio jaune et bleu, objets en 3D, grandes affiches), volontairement différent des leçons.
 Idée : une commande au café. L'imprimante sort les 12 leçons sur un ticket, prix 0.00, tampon « FREE / مجاني ».
 Slogan : « Python, served simple. » / « بايثون، بكل بساطة. »
+Annonce : « A new lesson every day. On my account. » / « درس جديد كل يوم. على حسابي. »
 
 ==================================================
 QUAND ET COMMENT PUBLIER
 ==================================================
-- Publier le teaser avant la première leçon.
-- La vidéo n'annonce aucune date : ajoutez-la vous-même dans la description si vous voulez en donner une.
+- La vidéo promet une leçon par jour : publier le teaser la veille de la leçon 1, puis les 12 leçons sur 12 jours de suite, dans l'ordre des dossiers.
+- Garder la même heure chaque jour. Le plus sûr : programmer les 12 vidéos à l'avance.
 - YouTube : quand la première leçon est en ligne, l'ajouter comme « vidéo associée » du Short, puis épingler le commentaire ci-dessous.
 
 ==================================================
@@ -21,7 +22,7 @@ TITRE
 How to Learn Python from Zero | كيف تتعلم بايثون من الصفر؟
 
 DESCRIPTION (EN)
-Python, served simple. New free series: Python for beginners, in 12 lessons. You start with one line of code and finish with a complete program, the checkout of a small café.
+Python, served simple. New free series: Python for beginners, in 12 lessons, with a new lesson every day on my account. You start with one line of code and finish with a complete program, the checkout of a small café.
 
 On the menu:
 - your first program and variables
@@ -32,10 +33,11 @@ On the menu:
 - handling errors and saving files
 - libraries, then a complete program
 Real code, real errors, and a challenge in every lesson. No experience needed.
+Follow so you don't miss a lesson.
 Follow for more design & code tutorials.
 
 DESCRIPTION (AR)
-بايثون، بكل بساطة. سلسلة جديدة ومجانية: بايثون للمبتدئين في 12 درسًا. تبدأ بسطر واحد وتنتهي ببرنامج كامل، وهو صندوق مقهى صغير.
+بايثون، بكل بساطة. سلسلة جديدة ومجانية: بايثون للمبتدئين في 12 درسًا، مع درس جديد كل يوم على حسابي. تبدأ بسطر واحد وتنتهي ببرنامج كامل، وهو صندوق مقهى صغير.
 في القائمة:
 - أول برنامج لك والمتغيرات
 - سؤال المستخدم
@@ -45,6 +47,7 @@ DESCRIPTION (AR)
 - التعامل مع الأخطاء وحفظ الملفات
 - المكتبات، ثم برنامج كامل
 أكواد وأخطاء حقيقية، مع تمرين في كل درس. لا تحتاج إلى أي خبرة سابقة.
+تابعني حتى لا يفوتك أي درس.
 تابعني لمزيد من دروس التصميم والبرمجة.
 
 HASHTAGS
@@ -62,8 +65,8 @@ TITRE
 How to learn Python from zero 🐍
 
 LÉGENDE (EN + AR)
-Python, served simple. 12 free lessons, from your first line to a complete program. No experience needed. Follow to get every lesson.
-بايثون، بكل بساطة. لديك 12 درسًا مجانيًا، من أول سطر إلى برنامج كامل، دون خبرة سابقة. تابعني حتى لا يفوتك أي درس.
+Python, served simple. 12 free lessons, from your first line to a complete program. A new lesson every day on my account. No experience needed. Follow to get every lesson.
+بايثون، بكل بساطة. لديك 12 درسًا مجانيًا، من أول سطر إلى برنامج كامل، دون خبرة سابقة. درس جديد كل يوم على حسابي. تابعني حتى لا يفوتك أي درس.
 
 #python #learntocode #coding #programming #تعلم_البرمجة
 
