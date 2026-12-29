@@ -1,0 +1,40 @@
+// "How to use dictionaries in Python" — lesson 7 of the Python series. Kit: shared/py-topic.js. Outputs: python/outputs.js (real runs).
+import { pyTopic } from './py-topic.js';
+const B = '#93C5FD', MENU = [['"Latte"', '3.5', B, 'its price'], ['"Tea"', '2.0', B, 'its price'], ['"Cake"', '4.0', B, 'its price']];
+export const makePy07 = (M, K) => pyTopic(M, K, {
+  file: 'menu.py',
+  hook: { lines: ['HOW TO USE', 'DICTIONARIES', 'IN PYTHON?'], accent: 'DICTIONARIES', ar: 'كيف تستخدم القواميس في بايثون؟', en: 'ONE NAME. ONE VALUE. ONE MENU.' },
+  art(k, ctx) { k.artCode(k, ctx, 'menu = {"Latte": 3.5,\n        "Tea": 2.0}', 25, 270); k.tilt(ctx, 480, 530, 2, () => MENU.forEach(([a, b], i) => k.tagged(ctx, 185 + i * 290, 530 + k.bob(i), 265, 230, a, b, B))); },
+  long: (k) => { const { S, e, r, d, rE, dE, mk, mt, GRN, RED } = k; return [
+    S(0, 17, 'tm', { tm: r('07_challenge.py', 0.6, { cols: 30 }) }, [0.4, 'By the end, your program will show a menu with prices.', 'في نهاية هذا الدرس، سيعرض برنامجك قائمة طعام بأسعارها.']),
+    S(0, 25, 'stage', { stage: k.row(MENU), hits: [[3, 'menu', 'pop', { pitch: 'A5' }]] }, ['A dictionary links a key to a value.', 'القاموس يربط كل مفتاح بقيمة.'], [12.5, 'Here, the key is the drink and the value is the price.', 'هنا المفتاح هو اسم المنتج، والقيمة هي سعره.']),
+    S(1, 18, 'ed', { ed: e('07_first.py', { type: [0.8, 8], cols: 44 }) }, ['Type this menu. Curly brackets, then key: value.', 'اكتب هذه القائمة: قوسان معقوفان، ثم مفتاح وقيمة.']),
+    S(1, 16, 'splitw', { ed: e('07_first.py', { cols: 40 }), tm: k.think() }, ['What will menu["Latte"] show? Take a guess.', 'ماذا سيعرض menu["Latte"]؟ خمّن قبل أن تكمل.']),
+    S(2, 14, 'splitw', { ed: e('07_first.py', { cols: 40 }), tm: r('07_first.py') }, ['You give the name. Python gives the price.', 'تعطيه الاسم، فيعطيك بايثون السعر.']),
+    S(3, 26, 'splitw', { ed: e('07_first.py', { cols: 40, focus: [1], marks: [mk(1, '"Latte"', 1, 'key'), mk(1, '3.5', 1.8, 'value', GRN), mk(1, ', ', 13.4)] }), tm: d('07_first.py') }, ['On the left of the colon, the key. Then the value.', 'قبل النقطتين المفتاح، وبعدهما القيمة.'], [13, 'A comma separates each pair.', 'وتفصل فاصلة بين كل زوج وآخر.']),
+    S(3, 26, 'stage', { stage: k.cards([['List', 'order[0]', 'find by position', '#86EFAC', 0.6], ['Dictionary', 'menu["Latte"]', 'find by name', '#93C5FD', 6, k.ACC]], { arrows: false }), hits: [[6, 'dictionary', 'pop', { pitch: 'A5' }]] }, ['With a list, you ask for a position.', 'في القائمة تطلب العنصر بموضعه.'], [13, 'With a dictionary, you ask for a name.', 'وفي القاموس تطلب القيمة باسمها.']),
+    S(4, 26, 'split', { ed: e('07_edit.py', { cols: 38, focus: [3, 4], marks: [mk(3, '"Cake"', 1, 'new key', GRN), mk(4, '"Tea"', 13.4, 'known key')] }), tm: r('07_edit.py', 14.4) }, ['A new key is added to the menu.', 'المفتاح الجديد يُضاف إلى القائمة.'], [13, 'A known key: its price is replaced.', 'أما المفتاح الموجود فيتغيّر سعره.']),
+    S(4, 18, 'splitw', { ed: e('07_items.py', { cols: 40, focus: [3, 4], marks: [mk(3, 'name, price', 1, 'the pair'), mk(3, '.items()', 3, undefined, GRN)] }), tm: r('07_items.py', 4) }, ['items( ) gives each name with its price.', 'الدالة items تعطي كل اسم مع سعره.']),
+    S(4, 17, 'splitw', { ed: e('07_in.py', { cols: 40, focus: [3, 4], marks: [mk(3, ' in ', 1, 'is it a key?')] }), tm: r('07_in.py', 2) }, ['in checks if a key is in the dictionary.', 'الكلمة in تتحقق من وجود المفتاح في القاموس.']),
+    S(4, 28, 'splitw', { ed: e('07_dictionaries.py', { cols: 42, focus: [5, 6], focusAt: 13, marks: [mk(6, 'menu[item]', 14, 'the price of this item', GRN)] }), tm: r('07_dictionaries.py') }, ['A list for the order, a dictionary for the prices.', 'قائمة للطلبية، وقاموس للأسعار.'], [13.4, 'For each item, find its price and add it.', 'لكل عنصر، ابحث عن سعره وأضفه إلى المجموع.']),
+    S(5, 17, 'stack', { ed: e('07_error.py', { cols: 60 }), tm: rE('07_error.py', 1.4) }, ['Break it on purpose: ask for a missing drink.', 'أفسد البرنامج عمدًا: اطلب مشروبًا غير موجود.']),
+    S(5, 16, 'stack', { ed: e('07_error.py', { cols: 60, focus: [2], marks: [mk(2, '"Juice"', 1.6, 'not in the menu', RED)] }), tm: dE('07_error.py', { focus: [5], marks: [mt(5, "KeyError: 'Juice'", 1, undefined, RED)] }) }, ['KeyError: this key does not exist.', 'الخطأ KeyError يعني أن هذا المفتاح غير موجود.']),
+    S(5, 18, 'stack', { ed: e('07_get.py', { cols: 60, focus: [2], marks: [mk(2, '.get(', 0.8, undefined, GRN), mk(2, '"not on the menu"', 2, 'if missing', GRN)] }), tm: r('07_get.py', 3, { cols: 64 }) }, ['get( ) never crashes: you choose the answer.', 'الدالة get لا توقف البرنامج، وأنت تختار الجواب.']),
+    S(5, 26, 'stack', { ed: e('07_case_error.py', { cols: 60, focus: [2], marks: [mk(2, '"latte"', 13.4, 'small l', RED)] }), tm: rE('07_case_error.py', 1.4) }, ['Another trap: the drink exists, but Python stops.', 'فخ آخر: المشروب موجود، لكن البرنامج يتوقف.'], [13, 'Capital letters count: "Latte" is not "latte".', 'الحروف الكبيرة مهمة: يختلف "Latte" عن "latte".']),
+    S(6, 24, 'splitw', { ed: e('', { cols: 40 }), tm: k.goal('07_challenge.py', 0.8, { cols: 22 }) }, ['Your turn: start with Latte and Tea, add a juice.', 'دورك الآن: ابدأ بـ Latte وTea ثم أضف عصيرًا.'], [12, 'Then show the whole menu, with two decimals.', 'ثم اعرض القائمة كلها برقمين بعد الفاصلة.']),
+    S(6, 22, 'splitw', { ed: e('07_challenge.py', { type: [0.6, 8.5], cols: 40 }), tm: r('07_challenge.py', 9.4) }, ['One solution. Yours can be different and still work.', 'هذا أحد الحلول، وقد يختلف حلك ويعمل جيدًا.']),
+  ]; },
+  sectionsShort: ['WRITE', 'READ', 'CHANGE', 'LOOP', 'FIX', 'YOUR TURN'],
+  short: (k) => { const { S, e, r, d, rE, mk, mt, GRN, RED } = k; return [
+    S(0, 17, 'stage', { stage: k.row(MENU), hits: [[3, 'menu', 'pop', { pitch: 'A5' }]] }, ['A dictionary links a name to a value.', 'القاموس يربط كل اسم بقيمة.']),
+    S(1, 15, 'split', { ed: e('07_first.py', { cols: 34, focus: [3], marks: [mk(3, '"Latte"', 1, 'the key')] }), tm: r('07_first.py', 1.6, { cols: 28 }) }, ['Give the name,\nget the price.', 'أعطه الاسم، فيعطيك السعر.']),
+    S(2, 17, 'split', { ed: e('07_edit.py', { cols: 34, focus: [3, 4], marks: [mk(3, '"Cake"', 1, 'new'), mk(4, '"Tea"', 4, 'changed', GRN)] }), tm: r('07_edit.py', 5) }, ['New key: added.\nKnown key: replaced.', 'المفتاح الجديد يُضاف،\nوالموجود تتغيّر قيمته.']),
+    S(3, 15, 'split', { ed: e('07_items.py', { cols: 34, focus: [3, 4], marks: [mk(3, '.items()', 1, 'name and price')] }), tm: r('07_items.py', 1.6, { cols: 28 }) }, ['items( ) reads the names and the prices.', 'الدالة items تقرأ الأسماء والأسعار معًا.']),
+    S(4, 15, 'stack', { ed: e('07_error.py', { cols: 34, focus: [2], marks: [mk(2, '"Juice"', 7, 'not in the menu', RED)] }), tm: rE('07_error.py', 0.6) }, ['KeyError: this name\nis not in the menu.', 'الخطأ KeyError يعني أن الاسم غير موجود.']),
+    S(4, 15, 'stack', { ed: e('07_get.py', { cols: 34, focus: [2], marks: [mk(2, '.get(', 0.8, undefined, GRN)] }), tm: r('07_get.py', 1.6, { cols: 32 }) }, ['get( ) answers\ninstead of crashing.', 'الدالة get تعطي جوابًا بدل أن يتوقف البرنامج.']),
+    S(5, 20, 'split', { ed: e('07_challenge.py', { type: [1.4, 8.4], cols: 34 }), tm: r('07_challenge.py', 9, { cols: 28 }) }, ['Your turn: add a juice\nand show the menu.', 'دورك الآن: أضف عصيرًا واعرض القائمة.']),
+  ]; },
+  recapS: [['{"Latte": 3.5}', 'a key and its value'], ['menu["Latte"]', 'reads the price'], ['menu["Cake"] = 4.0', 'adds or replaces'], ['.items( )', 'names and values'], ['.get( )', 'no crash if missing']],
+  recapL: ['I can link a name to a value', 'I can read, add and change a value', 'I can choose: list or dictionary', 'I can read everything with items( )', 'I can fix a KeyError'],
+  recapShort: { title: ['ASK A NAME,', 'GET A VALUE.'], ar: 'اطلب الاسم تحصل على القيمة.', en: 'CAPITAL LETTERS COUNT.' },
+});

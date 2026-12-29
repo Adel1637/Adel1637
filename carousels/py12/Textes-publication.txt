@@ -1,0 +1,126 @@
+How to build a complete Python program (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to build a complete Python program? » / « كيف تبني برنامجًا كاملًا بلغة بايثون؟ » (1re image = couverture)
+Contenu : la caisse d'un petit café construite morceau par morceau : découper, une fonction par partie, tester chaque fonction seule, assembler, enregistrer le ticket, refuser un article inconnu, puis un défi avec sa solution (un jus et une remise). Il réunit les notions des onze leçons précédentes.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to use Python libraries ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to build a complete Python program 🐍
+
+LÉGENDE (EN + AR)
+A small café checkout, built part by part: menu, order, receipt, file. 6 steps, then a challenge. Save it and try it on your computer.
+صندوق مقهى صغير نبنيه جزءًا بعد جزء: القائمة والطلبية والإيصال والملف. ست خطوات ثم تحدٍّ. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What program do you want to build next? 👇
+ما البرنامج الذي تريد بناءه بعد هذا؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:07)
+==================================================
+
+TITRE
+How to Build a Complete Python Program | كيف تبني برنامجًا كاملًا بلغة بايثون؟
+
+DESCRIPTION (EN)
+A small café checkout, part by part:
+1. Cut the program into parts: one part, one function.
+2. Part 1 shows the menu, from a dictionary.
+3. Part 2 takes the order and refuses unknown items.
+4. Part 3 builds the receipt, line by line.
+5. Then call them all and save the receipt in a file.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+صندوق مقهى صغير، جزءًا بعد جزء:
+1. قسّم البرنامج إلى أجزاء، ولكل جزء دالة.
+2. الجزء الأول يعرض القائمة من قاموس.
+3. الجزء الثاني يأخذ الطلبية ويرفض العناصر المجهولة.
+4. الجزء الثالث يكتب الإيصال سطرًا بعد سطر.
+5. ثم استدعِ الدوال كلها واحفظ الإيصال في ملف.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:22)
+==================================================
+
+TITRE
+How to Build a Complete Python Program, Step by Step | كيف تبني برنامجًا كاملًا بلغة بايثون؟
+
+DESCRIPTION (EN)
+You build a small café checkout from zero: it shows the menu, takes an order, prints a receipt and saves it in a file. You cut the program into functions, test each one alone, put them together, and refuse unknown items. At the end, you add a new drink and a discount by yourself.
+
+Chapters
+0:00 The finished program
+0:17 Cut it into parts
+0:30 Part 1: the menu, in columns
+0:55 Part 2: the order
+1:20 Test the order alone
+1:31 Part 3: the receipt
+1:51 Part 4: put it together
+2:03 Run the complete program
+2:23 When the item is unknown
+2:40 Your turn: the challenge
+3:05 What you can do now
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+تبني صندوق مقهى صغيرًا من الصفر: يعرض القائمة، ويأخذ الطلبية، ويطبع الإيصال ثم يحفظه في ملف. تقسّم البرنامج إلى دوال، وتختبر كل دالة وحدها، ثم تجمعها، وترفض العناصر المجهولة. وفي النهاية تضيف بنفسك مشروبًا جديدًا وخصمًا.
+
+الفصول
+0:00 البرنامج النهائي
+0:17 قسّمه إلى أجزاء
+0:30 الجزء الأول: القائمة في أعمدة
+0:55 الجزء الثاني: الطلبية
+1:20 اختبر الطلبية وحدها
+1:31 الجزء الثالث: الإيصال
+1:51 الجزء الرابع: اجمع الأجزاء
+2:03 شغّل البرنامج كاملًا
+2:23 عندما يكون العنصر مجهولًا
+2:40 دورك: التحدي
+3:05 ما أصبحت تجيده
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 3:14 à 3:22 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+You built a complete program 👏 What will you add to it? 👇
+لقد بنيت برنامجًا كاملًا 👏 وماذا ستضيف إليه؟ 👇
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+Leçon de synthèse : aucune source nouvelle, elle reprend les notions des leçons précédentes (voir leurs textes).
+Codes et sorties : python/code/12_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

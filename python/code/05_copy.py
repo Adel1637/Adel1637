@@ -1,0 +1,5 @@
+print("Coffee 1: stamp")
+print("Coffee 2: stamp")
+print("Coffee 3: stamp")
+print("Coffee 4: stamp")
+print("Coffee 5: stamp")

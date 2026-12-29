@@ -1,0 +1,122 @@
+How to handle errors without crashing (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to handle errors without crashing? » / « كيف تتعامل مع الأخطاء دون أن يتوقف برنامجك؟ » (1re image = couverture)
+Contenu : try et except, ce que Python saute quand une ligne échoue, redemander avec while True et break, le piège de except sans nom (il cache nos propres fautes), une vraie NameError révélée, puis un défi avec sa solution (KeyError).
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to write your own functions ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to handle errors without crashing in Python 🐍
+
+LÉGENDE (EN + AR)
+One wrong answer should not stop your program. Learn try and except in 6 steps, then answer politely when a drink is missing. Save it and try it on your computer.
+لا يجب أن توقف إجابة خاطئة برنامجك. تعلّم try وexcept في ست خطوات، ثم أجب بلطف عندما يكون المشروب غير متوفر. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Which error do you see most often? 👇
+ما الخطأ الذي يظهر لك أكثر من غيره؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:05)
+==================================================
+
+TITRE
+How to Handle Errors Without Crashing in Python | كيف تتعامل مع الأخطاء في بايثون؟
+
+DESCRIPTION (EN)
+Errors happen. Be ready:
+1. Put the risky line under try.
+2. except says what to do if it goes wrong.
+3. while True asks again. break leaves the loop.
+4. Always name the error, like ValueError.
+5. except alone hides your own mistakes.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+الأخطاء تحدث، فكن مستعدًا:
+1. ضع السطر الذي قد يفشل تحت الكلمة try.
+2. الكلمة except تحدّد ما يحدث عند الخطأ.
+3. الجملة while True تعيد السؤال، وتخرج break من الحلقة.
+4. اذكر دائمًا اسم الخطأ، مثل ValueError.
+5. الكلمة except وحدها تخفي أخطاءك أنت.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (2:59)
+==================================================
+
+TITRE
+How to Handle Errors Without Crashing in Python: try, except | كيف تتعامل مع الأخطاء في بايثون؟
+
+DESCRIPTION (EN)
+The user types "two" instead of 2, and your program stays polite. You protect the risky line with try, answer with except, and ask again until the answer is right. Then you meet a dangerous trap: an except without a name that hides your own mistakes. You fix it and solve a small challenge.
+
+Chapters
+0:00 What you will build
+0:13 Why the program stops
+0:33 Read the code, guess, run it
+0:58 What Python skips
+1:10 One error, by its name
+1:26 Ask again until it is right
+1:49 The trap: except alone
+2:18 Your turn: the challenge
+2:41 What you can do now
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+يكتب المستخدم كلمة بدل العدد 2، ويبقى برنامجك لطيفًا. تحمي السطر الذي قد يفشل بالكلمة try، وتجيب بالكلمة except، وتعيد السؤال حتى تصح الإجابة. ثم تكتشف فخًا خطيرًا: كتابة except دون اسم تخفي أخطاءك أنت. تصلحه وتحلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما ستبنيه
+0:13 لماذا يتوقف البرنامج
+0:33 اقرأ الكود وخمّن ثم شغّله
+0:58 ما الذي يتجاوزه بايثون
+1:10 خطأ واحد باسمه
+1:26 أعد السؤال حتى تصح الإجابة
+1:49 الفخ: كتابة except وحدها
+2:18 دورك: التحدي
+2:41 ما أصبحت تجيده
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 2:51 à 2:59 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+Share your solution to the challenge 👇 Which error did you catch?
+شاركنا حلك للتحدي 👇 وما الخطأ الذي التقطته؟
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+except sans nom, attraper la bonne erreur : https://peps.python.org/pep-0760/ · https://realpython.com/python-exceptions/ · https://www.30secondsofcode.org/python/s/bare-except/
+Codes et sorties : python/code/09_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

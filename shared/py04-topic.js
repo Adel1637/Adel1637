@@ -1,0 +1,45 @@
+// "How to make your program decide" — lesson 4 of the Python series (if, elif, else). Kit: shared/py-topic.js. Outputs: python/outputs.js (real runs).
+import { pyTopic } from './py-topic.js';
+const STEPS = [['total >= 30', 'discount 5', false], ['total >= 20', 'discount 2', true], ['else', 'no discount', false]];
+export const makePy04 = (M, K) => pyTopic(M, K, {
+  file: 'discount.py',
+  hook: { lines: ['HOW TO MAKE', 'YOUR PROGRAM', 'DECIDE?'], accent: 'DECIDE?', ar: 'كيف تجعل برنامجك يتخذ القرار؟', en: 'WITH IF, ELIF AND ELSE.' },
+  art(k, ctx) { k.artCode(k, ctx, 'if total >= 20:\n    discount = 2\nelse:\n    discount = 0', 24, 310);
+    k.tilt(ctx, 520, 500, 2.5, () => { const y = 390 + k.bob(1); [['total = 24', 'discount 2', true], ['total = 12', 'no discount', false]].forEach(([a, b, g], i) => { k.rr(ctx, 130, y + i * 130, 760, 108, 20, g ? '#173A2A' : k.DBG, g ? k.GRN : k.LINE, 3); k.mono(ctx, a, 165, y + i * 130 + 68, 38, '#FDE68A'); k.T(ctx, b, g ? 780 : 850, y + i * 130 + 68, 38, 700, '#FFFFFF', 'right'); if (g) k.ok(ctx, 835, y + 54, true, 1, 30); }); }); },
+  long: (k) => { const { S, e, r, d, rE, dE, mk, mt, GRN, RED } = k; return [
+    S(0, 18, 'tm', { tm: r('04_if.py', 0.6, { cols: 30 }) }, [0.4, 'By the end, your program will choose the discount itself.', 'في نهاية هذا الدرس، سيختار برنامجك الخصم بنفسه.']),
+    S(0, 25, 'stage', { stage: k.ladder('total = 24', STEPS), hits: [[7.6, 'true', 'pop', { pitch: 'A5' }]] }, ['Python reads the conditions from top to bottom.', 'يقرأ بايثون الشروط من الأعلى إلى الأسفل.'], [12.5, 'It stops at the first one that is true.', 'ثم يتوقف عند أول شرط صحيح.']),
+    S(1, 18, 'ed', { ed: e('04_first.py', { type: [0.8, 9], cols: 40 }) }, ['Start with one condition. Type this program.', 'ابدأ بشرط واحد، واكتب هذا البرنامج.']),
+    S(1, 16, 'splitw', { ed: e('04_first.py', { cols: 36 }), tm: k.think() }, ['The total is 24. What will it show?', 'المجموع هو 24، فماذا سيعرض البرنامج؟']),
+    S(2, 15, 'splitw', { ed: e('04_first.py', { cols: 36 }), tm: r('04_first.py') }, ['24 is more than 20: both lines appear.', 'العدد 24 أكبر من 20، فظهر السطران معًا.']),
+    S(3, 26, 'splitw', { ed: e('04_first.py', { cols: 36, focus: [3], marks: [mk(3, 'total >= 20', 1, 'the question'), mk(3, ':', 13.4, 'colon', GRN)] }), tm: d('04_first.py') }, ['After if, you write a question: true or false.', 'بعد الكلمة if تكتب سؤالًا جوابه صحيح أو خطأ.'], [13, 'End the line with a colon. It opens the block.', 'اختم السطر بنقطتين، فهما تفتحان الكتلة.']),
+    S(3, 26, 'splitw', { ed: e('04_first.py', { cols: 36, focus: [4, 6], marks: [mk(4, '    ', 1, '4 spaces', GRN), mk(6, 'print', 13.4, 'no space')] }), tm: d('04_first.py') }, ['4 spaces: this line depends on the condition.', 'أربع مسافات: هذا السطر مرتبط بالشرط.'], [13, 'No space: this line always runs.', 'دون مسافة: هذا السطر يُنفّذ دائمًا.']),
+    S(3, 17, 'splitw', { ed: e('04_low.py', { cols: 36, focus: [1], marks: [mk(1, '12', 0.8)] }), tm: r('04_low.py', 2) }, ['With 12, Python skips the block.', 'مع العدد 12 يتجاوز بايثون هذه الكتلة.']),
+    S(3, 18, 'splitw', { ed: e('04_else.py', { cols: 36, focus: [5, 6], marks: [mk(5, 'else:', 1, 'if not', GRN)] }), tm: r('04_else.py', 2.4) }, ['else means: in all the other cases.', 'الكلمة else تعني: في كل الحالات الأخرى.']),
+    S(3, 28, 'split', { ed: e('04_compare.py', { cols: 26, focus: [3, 4, 5], marks: [mk(3, '==', 1, 'equal'), mk(5, '>=', 14.4, 'or equal', GRN)] }), tm: r('04_compare.py', 2.4) }, ['Two = signs compare. One = sign stores a value.', 'علامتا == للمقارنة، وعلامة = واحدة لحفظ القيمة.'], [14, '20 is not more than 20, but it is equal: use >=', 'العدد 20 ليس أكبر من 20 بل يساويه: استعمل >=']),
+    S(4, 24, 'ed', { ed: e('04_if.py', { type: [0.8, 12], cols: 40 }) }, ['Now three cases: elif adds another condition.', 'والآن ثلاث حالات: الكلمة elif تضيف شرطًا آخر.']),
+    S(4, 16, 'splitw', { ed: e('04_if.py', { cols: 36, focus: [5, 6], marks: [mk(6, 'discount = 2', 7, 'chosen', GRN)] }), tm: r('04_if.py') }, ['24 is under 30, but over 20: discount 2.', 'العدد 24 أقل من 30 وأكبر من 20: الخصم 2.']),
+    S(4, 16, 'splitw', { ed: e('04_big.py', { cols: 36, focus: [1, 3, 4], marks: [mk(1, '35', 0.8), mk(4, 'discount = 5', 7, 'chosen', GRN)] }), tm: r('04_big.py', 1.4) }, ['Change the total to 35: another block runs.', 'غيّر المجموع إلى 35، فتُنفّذ كتلة أخرى.']),
+    S(4, 17, 'splitw', { ed: e('04_and.py', { cols: 36, focus: [4], marks: [mk(4, 'and', 1, 'both')] }), tm: r('04_and.py', 2) }, ['and: the two conditions must be true.', 'الكلمة and تعني أن الشرطين معًا صحيحان.']),
+    S(5, 17, 'stack', { ed: e('04_error.py', { cols: 60 }), tm: rE('04_error.py', 1.4) }, ['Break it on purpose: remove the 4 spaces.', 'أفسد البرنامج عمدًا: احذف المسافات الأربع.']),
+    S(5, 16, 'stack', { ed: e('04_error.py', { cols: 60, focus: [3] }), tm: dE('04_error.py', { focus: [1, 4], marks: [mt(4, 'expected an indented block', 1, undefined, RED)] }) }, ['The message is clear: a block needs spaces.', 'الرسالة واضحة: الكتلة تحتاج إلى مسافات.']),
+    S(5, 16, 'stack', { ed: e('04_fixed.py', { cols: 60, focus: [3], marks: [mk(3, '    ', 0.8, undefined, GRN)] }), tm: r('04_fixed.py', 2, { cols: 64 }) }, ['Press Tab, or type 4 spaces. Fixed.', 'اضغط Tab أو اكتب أربع مسافات: تم الإصلاح.']),
+    S(5, 19, 'stack', { ed: e('04_equal_error.py', { cols: 60, focus: [2], marks: [mk(2, '=', 1, undefined, RED)] }), tm: rE('04_equal_error.py', 1.4, { marks: [mt(4, "Maybe you meant '=='", 8, undefined, GRN)] }) }, ['Another trap: one = sign instead of two.', 'فخ آخر: علامة = واحدة بدل علامتين.']),
+    S(5, 28, 'splitw', { ed: e('04_order.py', { cols: 36, focus: [3, 4], marks: [mk(3, 'total >= 20', 8, 'true first', RED)] }), tm: r('04_order.py', 1, { marks: [mt(1, '33', 7, 'not 30', RED)] }) }, ['No error, but a wrong price: the order is wrong.', 'لا رسالة خطأ لكن السعر خاطئ: الترتيب غير صحيح.'], [14, 'Start with the biggest number, then go down.', 'ابدأ بالعدد الأكبر ثم انزل إلى الأصغر.']),
+    S(6, 25, 'splitw', { ed: e('', { cols: 40 }), tm: k.goal('04_challenge.py', 0.8, { cols: 20 }) }, ['Your turn: say if the café is open. It is 19:00.', 'دورك الآن: هل المقهى مفتوح؟ الساعة الآن 19:00.'], [12.4, 'Open from 8 to 18. Hint: use and.', 'يفتح من 8 إلى 18. تلميح: استعمل الكلمة and.']),
+    S(6, 24, 'splitw', { ed: e('04_challenge.py', { type: [0.6, 10], cols: 36 }), tm: r('04_challenge.py', 11) }, ['One solution. Yours can be different and still work.', 'هذا أحد الحلول، وقد يختلف حلك ويعمل جيدًا.']),
+  ]; },
+  sectionsShort: ['ASK', 'RUN', 'ELSE', 'ELIF', 'FIX', 'YOUR TURN'],
+  short: (k) => { const { S, e, r, d, rE, dE, mk, mt, GRN, RED } = k; return [
+    S(0, 15, 'ed', { ed: e('04_first.py', { type: [0.6, 7.5], cols: 30 }) }, ['if asks a question:\ntrue or false?', 'الكلمة if تطرح سؤالًا: صحيح أم خطأ؟']),
+    S(1, 15, 'split', { ed: e('04_first.py', { cols: 30, focus: [3, 4], marks: [mk(4, '    ', 7, '4 spaces', GRN)] }), tm: r('04_first.py', 0.6, { cols: 28 }) }, ['24 is more than 20,\nso the block runs.', 'العدد 24 أكبر من 20،\nفتُنفّذ الكتلة.']),
+    S(2, 15, 'split', { ed: e('04_else.py', { cols: 30, focus: [5, 6], marks: [mk(5, 'else:', 0.8, 'if not', GRN)] }), tm: r('04_else.py', 1.6, { cols: 28 }) }, ['else means:\nin all the other cases.', 'الكلمة else تعني:\nفي كل الحالات الأخرى.']),
+    S(3, 22, 'stage', { stage: k.ladder('total = 24', STEPS, { at: 5.4 }), hits: [[7, 'true', 'pop', { pitch: 'A5' }]] }, ['elif adds another case. Python stops at the first true one.', 'الكلمة elif تضيف حالة أخرى، ويتوقف بايثون عند أول شرط صحيح.']),
+    S(4, 15, 'stack', { ed: e('04_error.py', { cols: 26, focus: [3] }), tm: rE('04_error.py', 0.6) }, ['No spaces after if?\nPython stops.', 'لا مسافات بعد if؟\nيتوقف البرنامج.']),
+    S(4, 14, 'stack', { ed: e('04_fixed.py', { cols: 26, focus: [3], marks: [mk(3, '    ', 0.8, undefined, GRN)] }), tm: r('04_fixed.py', 1.6, { cols: 32 }) }, ['Press Tab, or type 4 spaces. Fixed.', 'اضغط Tab أو اكتب أربع مسافات: تم الإصلاح.']),
+    S(5, 20, 'split', { ed: e('04_challenge.py', { type: [1.4, 9.4], cols: 30 }), tm: r('04_challenge.py', 10, { cols: 28 }) }, ['Your turn: is the café open at 19:00?', 'دورك الآن: هل المقهى مفتوح في الساعة 19:00؟']),
+  ]; },
+  recapS: [['if', 'asks a question'], ['4 spaces', 'the block under the question'], ['elif', 'another case'], ['else', 'all the other cases'], ['==', 'compares, = stores']],
+  recapL: ['I can ask a question with if', 'I can write a block with 4 spaces', 'I can add cases with elif and else', 'I can compare with ==, > and >=', 'I can fix an IndentationError'],
+  recapShort: { title: ['YOUR PROGRAM', 'DECIDES.'], ar: 'برنامجك يقرّر بنفسه.', en: 'BIGGEST NUMBER FIRST, THEN GO DOWN.' },
+});

@@ -1,0 +1,23 @@
+{
+ "code": "import cowsay\n\ncowsay.cow(\"Coffee is ready!\")",
+ "before": "Traceback (most recent call last):\n  File \"receipt.py\", line 1, in <module>\n    import cowsay\nModuleNotFoundError: No module named 'cowsay'",
+ "pip": [
+  "Collecting cowsay",
+  "  Downloading cowsay-6.1-py3-none-any.whl.metadata (5.6 kB)",
+  "Downloading cowsay-6.1-py3-none-any.whl (25 kB)",
+  "Installing collected packages: cowsay",
+  "Successfully installed cowsay-6.1"
+ ],
+ "run": [
+  "  ________________",
+  "| Coffee is ready! |",
+  "  ================",
+  "                \\",
+  "                 \\",
+  "                   ^__^",
+  "                   (oo)\\_______",
+  "                   (__)\\       )\\/\\",
+  "                       ||----w |",
+  "                       ||     ||"
+ ]
+}

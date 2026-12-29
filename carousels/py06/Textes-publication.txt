@@ -1,0 +1,122 @@
+How to use lists in Python (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to use lists in Python? » / « كيف تستخدم القوائم في بايثون؟ » (1re image = couverture)
+Contenu : créer une liste, les positions qui commencent à 0, len, -1, parcourir avec for, append, remove, remplacer, in, une vraie IndexError et une ValueError corrigées, puis un défi avec sa solution (max et sum).
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to repeat code without copying it ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to use lists in Python 🐍
+
+LÉGENDE (EN + AR)
+Keep a whole order under one name. Learn lists in 6 steps, then find the highest price and the total. Save it and try it on your computer.
+احفظ طلبية كاملة باسم واحد. تعلّم القوائم في ست خطوات، ثم أوجد أعلى سعر والمجموع. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What would you put in your first list? 👇
+ماذا ستضع في أول قائمة لك؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:07)
+==================================================
+
+TITRE
+How to Use Lists in Python | كيف تستخدم القوائم في بايثون؟
+
+DESCRIPTION (EN)
+Many values, one name:
+1. Write a list with square brackets and commas.
+2. Positions start at 0: order[0] is the first item.
+3. append( ) adds an item, remove( ) takes one out.
+4. for reads the list, one item at a time.
+5. IndexError? This position does not exist.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+عدة قيم باسم واحد:
+1. اكتب القائمة بقوسين مربعين وفواصل.
+2. تبدأ المواضع من 0، فالعنصر الأول في الموضع 0.
+3. الدالة append تضيف عنصرًا، والدالة remove تحذفه.
+4. الكلمة for تقرأ القائمة عنصرًا بعد عنصر.
+5. الخطأ IndexError يعني أن الموضع غير موجود.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:13)
+==================================================
+
+TITRE
+How to Use Lists in Python: append, remove, for, len | كيف تستخدم القوائم في بايثون؟
+
+DESCRIPTION (EN)
+You keep a whole café order in one list. You read an item by its position, add one, remove one, replace one, and show them all with for. Then you read two real error messages, fix them, and solve a small challenge with max( ) and sum( ).
+
+Chapters
+0:00 What you will build
+0:11 What a list is
+0:23 Read the code, guess, run it
+0:45 Positions start at 0, then for
+1:15 Add, replace, check, remove
+1:51 Fix an IndexError
+2:18 Remove an item safely
+2:34 Your turn: the challenge
+2:56 What you can do now
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+تحفظ طلبية مقهى كاملة في قائمة واحدة. تقرأ العنصر بموضعه، وتضيف عنصرًا وتحذف آخر وتستبدل ثالثًا، ثم تعرضها كلها بالكلمة for. بعدها تقرأ رسالتي خطأ حقيقيتين وتصلحهما، وتحلّ تحديًا صغيرًا بالدالتين max وsum.
+
+الفصول
+0:00 ما ستبنيه
+0:11 ما هي القائمة
+0:23 اقرأ الكود وخمّن ثم شغّله
+0:45 المواضع تبدأ من 0 ثم for
+1:15 أضف واستبدل وتحقّق واحذف
+1:51 أصلح خطأ الموضع
+2:18 احذف عنصرًا بأمان
+2:34 دورك: التحدي
+2:56 ما أصبحت تجيده
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 3:05 à 3:13 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+Share your solution to the challenge 👇 What is in your list?
+شاركنا حلك للتحدي 👇 وماذا في قائمتك؟
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+Listes et IndexError : https://pythonbeginnerhelp.pages.dev/errors/keyerror-vs-indexerror-in-python-explained/ · https://lectures.scientific-python.org/intro/language/control_flow.html
+Codes et sorties : python/code/06_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

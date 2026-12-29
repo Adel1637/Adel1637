@@ -1,0 +1,42 @@
+// "How to use lists in Python" — lesson 6 of the Python series. Kit: shared/py-topic.js. Outputs: python/outputs.js (real runs).
+import { pyTopic } from './py-topic.js';
+const G = '#86EFAC', BOX = [['0', '"Latte"', G, 'first item'], ['1', '"Tea"', G, 'second item'], ['2', '"Cake"', G, 'third item']];
+export const makePy06 = (M, K) => pyTopic(M, K, {
+  file: 'order.py',
+  hook: { lines: ['HOW TO USE', 'LISTS', 'IN PYTHON?'], accent: 'LISTS', ar: 'كيف تستخدم القوائم في بايثون؟', en: 'MANY VALUES. ONE NAME.' },
+  art(k, ctx) { k.artCode(k, ctx, 'order = ["Latte", "Tea"]\norder.append("Cake")', 25, 270); k.tilt(ctx, 480, 530, 2, () => [['0', '"Latte"'], ['1', '"Tea"'], ['2', '"Cake"']].forEach(([a, b], i) => k.tagged(ctx, 185 + i * 290, 530 + k.bob(i), 265, 230, a, b, G))); },
+  long: (k) => { const { S, e, r, d, rE, dE, mk, mt, GRN, RED } = k; return [
+    S(0, 17, 'tm', { tm: r('06_lists.py', 0.6, { cols: 30 }) }, [0.4, 'By the end, your program will keep a whole order.', 'في نهاية هذا الدرس، سيحفظ برنامجك طلبية كاملة.']),
+    S(0, 25, 'stage', { stage: k.row(BOX), hits: [[3, 'items', 'pop', { pitch: 'A5' }]] }, ['A list keeps many values under one name.', 'القائمة تحفظ عدة قيم باسم واحد.'], [12.5, 'Each value has a position. The first one is 0.', 'لكل قيمة موضع، والموضع الأول هو 0.']),
+    S(1, 18, 'ed', { ed: e('06_first.py', { type: [0.8, 8.5], cols: 44 }) }, ['Type this list. Square brackets, then commas.', 'اكتب هذه القائمة: قوسان مربعان وفواصل بينها.']),
+    S(1, 16, 'splitw', { ed: e('06_first.py', { cols: 40 }), tm: k.think() }, ['What will order[0] show? Take a guess.', 'ماذا سيعرض order[0]؟ خمّن قبل أن تكمل.']),
+    S(2, 14, 'splitw', { ed: e('06_first.py', { cols: 40 }), tm: r('06_first.py') }, ['The first item, then the number of items.', 'العنصر الأول، ثم عدد العناصر.']),
+    S(3, 26, 'splitw', { ed: e('06_first.py', { cols: 40, focus: [3, 4], marks: [mk(3, '[0]', 1, 'position 0'), mk(4, 'len', 13.4, 'length', GRN)] }), tm: d('06_first.py') }, ['Python counts positions from 0, not from 1.', 'يبدأ بايثون عدّ المواضع من 0 وليس من 1.'], [13, 'len( ) counts the items: there are 3.', 'الدالة len تعدّ العناصر، وعددها هنا 3.']),
+    S(3, 18, 'splitw', { ed: e('06_last.py', { cols: 40, focus: [3, 4], marks: [mk(4, '[-1]', 1, 'the last one', GRN)] }), tm: r('06_last.py', 2) }, ['-1 is the last item, whatever the length.', 'الموضع ‎-1 هو العنصر الأخير مهما كان الطول.']),
+    S(3, 18, 'splitw', { ed: e('06_loop.py', { cols: 40, focus: [3, 4], marks: [mk(3, 'item', 1, 'one by one')] }), tm: r('06_loop.py', 2) }, ['for reads the list, one item at a time.', 'الكلمة for تقرأ القائمة عنصرًا بعد عنصر.']),
+    S(4, 26, 'splitw', { ed: e('06_edit.py', { cols: 38, focus: [3, 4], marks: [mk(3, 'append', 1, 'add at the end', GRN), mk(4, 'remove', 13.4, 'take out', RED)] }), tm: r('06_edit.py', 14.4) }, ['append( ) adds an item at the end.', 'الدالة append تضيف عنصرًا في آخر القائمة.'], [13, 'remove( ) takes one out.', 'الدالة remove تحذف عنصرًا من القائمة.']),
+    S(4, 17, 'splitw', { ed: e('06_replace.py', { cols: 40, focus: [3], marks: [mk(3, 'order[1]', 1, 'position 1')] }), tm: r('06_replace.py', 2, { cols: 28 }) }, ['Change an item with its position.', 'غيّر عنصرًا باستعمال موضعه.']),
+    S(4, 17, 'splitw', { ed: e('06_in.py', { cols: 40, focus: [3], marks: [mk(3, 'in', 1, 'is it inside?')] }), tm: r('06_in.py', 2) }, ['in checks if an item is in the list.', 'الكلمة in تتحقق من وجود العنصر في القائمة.']),
+    S(4, 18, 'splitw', { ed: e('06_lists.py', { cols: 38 }), tm: r('06_lists.py') }, ['All together: add, remove, then show the order.', 'اجمعها كلها: أضف، احذف، ثم اعرض الطلبية.']),
+    S(5, 17, 'stack', { ed: e('06_error.py', { cols: 60 }), tm: rE('06_error.py', 1.4) }, ['Break it on purpose: ask for order[2].', 'أفسد البرنامج عمدًا: اطلب order[2].']),
+    S(5, 26, 'stack', { ed: e('06_error.py', { cols: 60, focus: [2], marks: [mk(2, '[2]', 13.4, 'does not exist', RED)] }), tm: dE('06_error.py', { focus: [5], marks: [mt(5, 'list index out of range', 1, undefined, RED)] }) }, ['IndexError: this position does not exist.', 'الخطأ IndexError يعني أن هذا الموضع غير موجود.'], [13, 'Two items: the positions are 0 and 1.', 'عنصران فقط، فالموضعان هما 0 و1.']),
+    S(5, 15, 'stack', { ed: e('06_fixed.py', { cols: 60, focus: [2], marks: [mk(2, '[1]', 0.8, undefined, GRN)] }), tm: r('06_fixed.py', 2, { cols: 64 }) }, ['Last position = length - 1. Fixed.', 'الموضع الأخير يساوي الطول ناقص 1: تم الإصلاح.']),
+    S(5, 17, 'stack', { ed: e('06_remove_error.py', { cols: 60, focus: [2] }), tm: rE('06_remove_error.py', 1.4) }, ['Another trap: removing an item that is not there.', 'فخ آخر: حذف عنصر غير موجود.']),
+    S(5, 17, 'stack', { ed: e('06_safe.py', { cols: 60, focus: [2, 3], marks: [mk(2, 'if "Juice" in order', 0.8, undefined, GRN)] }), tm: r('06_safe.py', 2, { cols: 64 }) }, ['Check with in first, then remove.', 'تحقّق أولًا بالكلمة in ثم احذف.']),
+    S(6, 24, 'splitw', { ed: e('', { cols: 40 }), tm: k.goal('06_challenge.py', 0.8, { cols: 24 }) }, ['Your turn: the prices are 3.5, 4.0 and 2.0.', 'دورك الآن: الأسعار هي 3.5 و4.0 و2.0.'], [12, 'Find the highest and the total. Hint: max, sum.', 'أوجد الأعلى والمجموع. تلميح: الدالتان max وsum.']),
+    S(6, 22, 'splitw', { ed: e('06_challenge.py', { type: [0.6, 8], cols: 40 }), tm: r('06_challenge.py', 9) }, ['One solution. Yours can be different and still work.', 'هذا أحد الحلول، وقد يختلف حلك ويعمل جيدًا.']),
+  ]; },
+  sectionsShort: ['WRITE', 'READ', 'CHANGE', 'LOOP', 'FIX', 'YOUR TURN'],
+  short: (k) => { const { S, e, r, d, rE, mk, mt, GRN, RED } = k; return [
+    S(0, 17, 'stage', { stage: k.row(BOX), hits: [[3, 'items', 'pop', { pitch: 'A5' }]] }, ['A list keeps many values under one name.', 'القائمة تحفظ عدة قيم باسم واحد.']),
+    S(1, 15, 'split', { ed: e('06_first.py', { cols: 32, focus: [3], marks: [mk(3, '[0]', 1, 'position 0')] }), tm: r('06_first.py', 1.6, { cols: 28 }) }, ['Positions start at 0.\norder[0] is the first item.', 'تبدأ المواضع من 0،\nوالعنصر الأول هو order[0].']),
+    S(2, 16, 'split', { ed: e('06_edit.py', { cols: 32, focus: [3, 4], marks: [mk(3, 'append', 1, 'add', GRN), mk(4, 'remove', 4, 'take out', RED)] }), tm: r('06_edit.py', 5, { cols: 28 }) }, ['append adds an item.\nremove takes one out.', 'الدالة append تضيف عنصرًا،\nوالدالة remove تحذفه.']),
+    S(3, 15, 'split', { ed: e('06_loop.py', { cols: 32, focus: [3, 4], marks: [mk(3, 'item', 1, 'one by one')] }), tm: r('06_loop.py', 1.6, { cols: 28 }) }, ['for reads the list,\none item at a time.', 'الكلمة for تقرأ القائمة عنصرًا بعد عنصر.']),
+    S(4, 16, 'stack', { ed: e('06_error.py', { cols: 26, focus: [2], marks: [mk(2, '[2]', 7, 'does not exist', RED)] }), tm: rE('06_error.py', 0.6) }, ['Two items: positions 0 and 1. There is no 2.', 'عنصران في الموضعين 0 و1، ولا يوجد موضع 2.']),
+    S(4, 14, 'stack', { ed: e('06_fixed.py', { cols: 26, focus: [2], marks: [mk(2, '[1]', 0.8, undefined, GRN)] }), tm: r('06_fixed.py', 1.6, { cols: 32 }) }, ['Last position:\nlength - 1. Fixed.', 'الموضع الأخير يساوي الطول ناقص 1.']),
+    S(5, 20, 'split', { ed: e('06_challenge.py', { type: [1.4, 8], cols: 32 }), tm: r('06_challenge.py', 8.6, { cols: 28 }) }, ['Your turn: find the highest price and the total.', 'دورك الآن: أوجد أعلى سعر والمجموع.']),
+  ]; },
+  recapS: [['["Latte", "Tea"]', 'many values, one name'], ['order[0]', 'the first item'], ['append( )', 'adds at the end'], ['for item in order', 'one by one'], ['len( )', 'counts the items']],
+  recapL: ['I can keep many values in a list', 'I know positions start at 0', 'I can add, change and remove an item', 'I can read a list with for', 'I can fix an IndexError'],
+  recapShort: { title: ['MANY VALUES,', 'ONE NAME.'], ar: 'قيم كثيرة باسم واحد.', en: 'THE FIRST POSITION IS 0.' },
+});

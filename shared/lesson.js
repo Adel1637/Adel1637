@@ -4,6 +4,7 @@
 //
 // scene = { sec, len, layout: 'split' | 'splitw' | 'stack' | 'ed' | 'tm' | 'stage',
 //   ed: { file, src, type?: [from, to], keep?: chars already there, focus?: [line numbers], marks?: [{ line, s, nth?, at, label, col, right?: label under the end of the mark }], dirty? },
+//   ed.start: number of the first line shown (excerpt of a longer file) ; tm.title: another window than the terminal (a text file)
 //   tm: { lines: [{ k: 'cmd' | 'out' | 'err' | 'ask' (ans = the typed part), s, at }], marks?: [{ i, at, label, col }], count?: { at, n } },
 //   stage?(ctx, v, rect), over?(ctx, v, rect) drawn on top of the windows, caps: [{ at, en, ar }], hits }
 const KW = new Set('if elif else for while in def return import from as try except break continue and or not with True False None class'.split(' '));
@@ -54,32 +55,39 @@ export function makeLesson(M, K, D) {
       const cy = top + i * size * lh, on = !e.focus || e.focus.includes(i + 1); if (left <= 0 && i > 0) { return; }
       if (e.focus && on && fp > 0) { ctx.save(); ctx.globalAlpha *= fp; ctx.fillStyle = 'rgba(13,153,255,0.13)'; ctx.fillRect(x + 1, cy - size * 1.14, w - 2, size * 1.6); ctx.fillStyle = ACC; ctx.fillRect(x + 1, cy - size * 1.14, 5, size * 1.6); ctx.restore(); }
       ctx.save(); if (!on) ctx.globalAlpha *= 1 - 0.68 * fp;
-      mono(ctx, String(i + 1), x + num - 14, cy, size * 0.72, on && e.focus ? '#D6ECFF' : '#6B6C75', 'right');
+      mono(ctx, String(i + (e.start || 1)), x + num - 14, cy, size * 0.72, on && e.focus ? '#D6ECFF' : '#6B6C75', 'right');
       let col = 0; pyTokens(l).forEach(([s, c]) => { const n = Math.max(0, Math.min(s.length, left - col)); if (n) mono(ctx, s.slice(0, n), x0 + col * W1, cy, size, c === 'com' ? '#9A9BA5' : COL[c]); col += s.length; });
       ctx.restore();
       if (typing && left <= l.length) caret(ctx, x0 + Math.max(0, left) * W1, cy, size, 0);
       left -= l.length + 1;
     });
     if (!e.type && e.src === '') caret(ctx, x0, top, size, v);
+    // e.side: labels that would hide the next line of code go to the end of their own line (same colour as the box)
+    const LS = Math.max(LONG ? 25 : 26, size * 0.6), tag = (m) => { ctx.font = `600 ${LS}px ${F.title}`; return ctx.measureText(m.label).width + LS * 1.5; }, side = new Map();
+    if (e.side) [...new Set((e.marks || []).map((m) => m.line))].forEach((n) => {
+      const ms = e.marks.filter((m) => m.line === n && m.label), nx = lines[n] || '', up = nx.trim(), a = x0 + Math.max(0, nx.search(/\S/)) * W1, b = x0 + nx.length * W1 + (e.marks.some((m) => m.line === n + 1 && m.label) ? 300 : 0); if (!ms.length) return;
+      const at = ms.map((m) => { const c = x0 + lines[n - 1].indexOf(m.s) * W1 - 6, t = tag(m), q = m.right ? c + m.s.length * W1 + 12 - t : Math.min(c, x + w - t - 20); return [q, q + t]; }), hit = (up && at.some(([q, t]) => q < b + 6 && t > a - 6)) || at.some(([q], i) => i && q < at[i - 1][1] + 4) || top + (n - 1) * size * lh + size * 0.58 + LS * 1.7 > y + h - 4, tot = ms.reduce((q, m) => q + tag(m) + 12, 0); let bx = x0 + lines[n - 1].length * W1 + 26;
+      if (hit && bx + tot < x + w - 8) ms.forEach((m) => { side.set(m, bx); bx += tag(m) + 12; });
+    });
     (e.marks || []).forEach((m) => {
       const p = Math.min(1, spr(v, m.at || 1, { stiffness: 260, damping: 16 })); if (p <= 0) return;
       const l = lines[m.line - 1]; let c = -1; for (let k = 0; k <= (m.nth || 0); k++) c = l.indexOf(m.s, c + 1);
       const mx = x0 + c * W1 - 6, my = top + (m.line - 1) * size * lh, mw = m.s.length * W1 + 12, col = m.col || ACC;
       ctx.save(); ctx.globalAlpha *= p; rr(ctx, mx, my - size * 1.02, mw, size * 1.4, 8, null, col, 3.5);
-      if (m.label) { const ls = Math.max(LONG ? 25 : 26, size * 0.6); ctx.font = `600 ${ls}px ${F.title}`; const tw = ctx.measureText(m.label).width + ls * 1.5, bx = m.right ? mx + mw - tw : Math.min(mx, x + w - tw - 20), by = my + size * 0.58; rr(ctx, bx, by, tw, ls * 1.7, ls * 0.5, col); T(ctx, m.label, bx + tw / 2, by + ls * 1.2, ls, 600, '#FFFFFF', 'center'); }
+      if (m.label) { const ls = LS, tw = tag(m), sd = side.get(m), bx = sd || (m.right ? mx + mw - tw : Math.min(mx, x + w - tw - 20)), by = sd ? my - size * 0.32 - ls * 0.85 : my + size * 0.58; rr(ctx, bx, by, tw, ls * 1.7, ls * 0.5, col); T(ctx, m.label, bx + tw / 2, by + ls * 1.2, ls, 600, '#FFFFFF', 'center'); }
       ctx.restore();
     });
     ctx.restore();
   }
 
   function terminal(ctx, v, t, r) {
-    const [x, y, w, h] = r; chrome(ctx, r, 'Terminal', { fill: '#202125' });
+    const [x, y, w, h] = r; chrome(ctx, r, t.title || 'Terminal', { fill: '#202125' });
     ctx.save(); ctx.beginPath(); ctx.rect(x, y + 51, w, h - 52); ctx.clip();
     if (t.count) { count(ctx, v, t.count, x + w / 2, y + 50 + (h - 50) / 2); ctx.restore(); return; }
     const L = t.lines || [], longest = Math.max(24, t.cols || 0, ...L.map((l) => l.s.length + (l.k === 'cmd' ? 2 : 0)));
-    let size = Math.min(LONG ? 42 : 38, (w - 64) / longest / 0.6); size = Math.min(size, (h - 78) / Math.max(4, L.length) / 1.25); const min = LONG ? 22 : 27, wrapAt = size < min ? Math.floor((w - 64) / min / 0.6) : 0; if (wrapAt) size = min;
+    let size = Math.min(LONG ? 42 : 38, (w - 64) / longest / 0.6); size = Math.min(size, (h - 92) / Math.max(4, L.length) / 1.25); const min = LONG ? 22 : 27, wrapAt = t.wrap || (size < min ? Math.floor((w - 64) / min / 0.6) : 0); if (t.wrap) size = Math.min(LONG ? 42 : 38, (w - 64) / t.wrap / 0.6); else if (wrapAt) size = min;
     const rows = []; L.forEach((l, i) => { const s = (l.k === 'cmd' ? '$ ' : '') + l.s; if (wrapAt && s.length > wrapAt) { let q = s; while (q.length > wrapAt) { let c = q.lastIndexOf(' ', wrapAt); if (c < 8) c = wrapAt; rows.push([l, i, q.slice(0, c)]); q = '  ' + q.slice(c).trimStart(); } rows.push([l, i, q]); } else rows.push([l, i, s]); });
-    const lh = Math.min(1.62, (h - 78) / rows.length / size), W1 = cw(ctx, size), top = y + 66 + size * 1.1, box = {};
+    const lh = Math.min(1.62, (h - 92) / rows.length / size), W1 = cw(ctx, size), top = y + 66 + size * 1.1, box = {};
     rows.forEach(([l, i, s], n) => {
       const at = l.at || 0, cy = top + n * size * lh; if (v < at) return; const k = l.k === 'cmd' && l.at !== undefined && !l.done ? s.slice(0, 2 + Math.floor((s.length - 2) * ez(v, at, at + (l.dur || 2), (q) => q))) : s;
       const dim = t.focus && !t.focus.includes(i) ? 1 - 0.65 * ez(v, t.focusAt || 0.3, (t.focusAt || 0.3) + 0.6) : 1;

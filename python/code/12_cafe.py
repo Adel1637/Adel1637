@@ -19,16 +19,18 @@ def take_order():
 
 
 def make_receipt(order):
-    lines = [f"{item:<8}{MENU[item]:>6.2f}" for item in order]
-    total = sum(MENU[item] for item in order)
-    lines.append(f"{'TOTAL':<8}{total:>6.2f}")
-    return "\n".join(lines)
+    text = ""
+    total = 0
+    for item in order:
+        text = text + f"{item:<8}{MENU[item]:>6.2f}\n"
+        total = total + MENU[item]
+    return text + f"TOTAL   {total:>6.2f}"
 
 
 show_menu()
 receipt = make_receipt(take_order())
 print(receipt)
 
-with open("receipt.txt", "w", encoding="utf-8") as file:
+with open("receipt.txt", "w") as file:
     file.write(receipt)
 print("Receipt saved. See you soon!")

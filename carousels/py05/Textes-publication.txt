@@ -1,0 +1,124 @@
+How to repeat code without copying it (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to repeat code without copying it? » / « كيف تكرّر الأوامر دون نسخها؟ » (1re image = couverture)
+Contenu : for et range, pourquoi range s'arrête avant la fin, ce qui est dans la boucle et ce qui n'y est pas, while avec une condition, trois pièges (un tampon manquant, une ligne répétée par erreur, une boucle sans fin et Ctrl + C), puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to make your program decide ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to repeat code without copying it in Python 🐍
+
+LÉGENDE (EN + AR)
+Stop copying the same line. Learn for, range and while in 6 steps, then make a countdown for your coffee. Save it and try it on your computer.
+لا تنسخ السطر نفسه. تعلّم for وrange وwhile في ست خطوات، ثم اصنع عدًا تنازليًا لقهوتك. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+for or while: which one is easier for you? 👇
+أيهما أسهل لك: for أم while؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:08)
+==================================================
+
+TITRE
+How to Repeat Code Without Copying It in Python | كيف تكرّر الأوامر دون نسخها؟
+
+DESCRIPTION (EN)
+Let Python do the boring part:
+1. for repeats the lines under it.
+2. Only the lines with 4 spaces are repeated.
+3. range(1, 4) gives 1, 2, 3. It stops before 4.
+4. while repeats as long as the condition is true.
+5. A loop that never ends? Press Ctrl + C.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+دع بايثون يقوم بالعمل المتكرر:
+1. الكلمة for تكرّر الأسطر التي تحتها.
+2. تتكرر الأسطر ذات المسافات الأربع فقط.
+3. الدالة range تتوقف قبل العدد الأخير.
+4. الكلمة while تكرّر ما دام الشرط صحيحًا.
+5. حلقة لا تنتهي؟ اضغط Ctrl + C.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:04)
+==================================================
+
+TITRE
+How to Repeat Code Without Copying It in Python: for, range, while | كيف تكرّر الأوامر دون نسخها؟
+
+DESCRIPTION (EN)
+You fill a loyalty card with two lines of code instead of five copied ones. You learn for, range and while, find out what is inside the loop and what is not, and fix three classic traps: one stamp missing, a line repeated by mistake, and a loop that never ends. Then you solve a small challenge.
+
+Chapters
+0:00 What you will build
+0:20 Read the code, guess, run it
+0:43 How for and range work
+1:03 What is inside the loop
+1:20 Repeat with while
+1:32 When you do not know how many times
+1:48 One stamp is missing
+2:04 A line repeated by mistake, an endless loop
+2:25 Your turn: the challenge
+2:46 What you can do now
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+تملأ بطاقة ولاء بسطرين من الكود بدل خمسة أسطر منسوخة. تتعلّم for وrange وwhile، وتعرف ما بداخل الحلقة وما بخارجها، وتصلح ثلاثة أخطاء شائعة: ختم ناقص، وسطر يتكرر دون قصد، وحلقة لا تنتهي. ثم تحلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما ستبنيه
+0:20 اقرأ الكود وخمّن ثم شغّله
+0:43 كيف تعمل for مع range
+1:03 ما بداخل الحلقة
+1:20 التكرار بالكلمة while
+1:32 عندما لا تعرف عدد المرات
+1:48 ختم واحد ناقص
+2:04 سطر يتكرر دون قصد وحلقة لا تنتهي
+2:25 دورك: التحدي
+2:46 ما أصبحت تجيده
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 2:56 à 3:04 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+Share your countdown 👇 What boring task would you repeat with a loop?
+شاركنا العد التنازلي الخاص بك 👇 وما العمل الممل الذي ستكرره بحلقة؟
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+Boucles for et while : https://lectures.scientific-python.org/intro/language/control_flow.html · https://digitalskills.nottingham.ac.uk/applied_python/episodes/02-loops_and_control_flow.html
+Codes et sorties : python/code/05_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

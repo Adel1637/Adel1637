@@ -1,0 +1,37 @@
+// "How to handle errors without crashing" — lesson 9 of the Python series (try, except, ask again). Kit: shared/py-topic.js. Outputs: python/outputs.js (real runs).
+import { pyTopic } from './py-topic.js';
+export const makePy09 = (M, K) => pyTopic(M, K, {
+  file: 'order.py',
+  hook: { lines: ['HOW TO HANDLE', 'ERRORS WITHOUT', 'CRASHING?'], accent: 'ERRORS', ar: 'كيف تتعامل مع الأخطاء دون أن يتوقف برنامجك؟', en: 'WITH TRY AND EXCEPT.' },
+  art(k, ctx) { k.artCode(k, ctx, 'try:\n    quantity = int(answer)\nexcept ValueError:\n    print("Try again")', 28, 310); k.artRun(k, ctx, k.d('09_first.py').lines, 32, 370, 300); },
+  long: (k) => { const { S, e, r, d, rE, dE, mk, mt, GRN, RED } = k; return [
+    S(0, 20, 'tm', { tm: r('09_errors.py', 0.6, { cols: 34 }) }, [0.4, 'By the end, a wrong answer will not stop your program.', 'في نهاية هذا الدرس، لن توقف إجابة خاطئة برنامجك.']),
+    S(0, 18, 'stack', { ed: e('09_error.py', { cols: 60 }), tm: rE('09_error.py', 1) }, ['For now, if the user types "two", everything stops.', 'حاليًا إذا كتب المستخدم two يتوقف كل شيء.']),
+    S(0, 25, 'stage', { stage: k.cards([['try', 'int("two")', 'try this first', '#93C5FD', 0.6], ['ValueError', 'not a number', 'Python cannot do it', '#FCA5A5', 2.6, k.RED], ['except', 'print("...")', 'do this instead', '#86EFAC', 12.7, k.GRN]]), hits: [[12.7, 'except', 'pop', { pitch: 'A5' }]] }, ['try means: try this, it can go wrong.', 'الكلمة try تعني: جرّب هذا، وقد لا ينجح.'], [12.5, 'except means: if it goes wrong, do this instead.', 'الكلمة except تعني: إن لم ينجح فافعل هذا.']),
+    S(1, 20, 'ed', { ed: e('09_first.py', { type: [0.8, 10.5], cols: 46 }) }, ['Type this program, with the two blocks.', 'اكتب هذا البرنامج بكتلتيه.']),
+    S(1, 16, 'splitw', { ed: e('09_first.py', { cols: 42 }), tm: k.think() }, ['You answer "two". What will it show?', 'إذا أجبت بـ two فماذا سيعرض البرنامج؟']),
+    S(2, 17, 'splitw', { ed: e('09_first.py', { cols: 42 }), tm: r('09_first.py') }, ['No red message. The program stays polite.', 'لا رسالة خطأ، والبرنامج يجيب بلطف.']),
+    S(3, 26, 'splitw', { ed: e('09_first.py', { cols: 56, focus: [2, 3], marks: [mk(2, 'int(', 1, 'fails here', RED), mk(3, 'print', 13.4, 'skipped')] }), tm: d('09_first.py') }, ['int( ) fails: Python leaves the try block at once.', 'تفشل الدالة int فيغادر بايثون كتلة try فورًا.'], [13, 'The next line is skipped.', 'ويتجاوز السطر الذي يليها.']),
+    S(3, 17, 'splitw', { ed: e('09_first.py', { cols: 42, focus: [4, 5], marks: [mk(4, 'ValueError', 1, 'only this error', GRN)] }), tm: d('09_first.py') }, ['except ValueError catches this error only.', 'الكلمة except هنا تلتقط الخطأ ValueError فقط.']),
+    S(3, 17, 'splitw', { ed: e('09_first_ok.py', { cols: 42, focus: [2, 3], marks: [mk(3, 'print', 8, 'runs', GRN)] }), tm: r('09_first_ok.py') }, ['With 2, there is no error: except is ignored.', 'مع العدد 2 لا يوجد خطأ، فلا تُنفّذ كتلة except.']),
+    S(4, 24, 'ed', { ed: e('09_errors.py', { type: [0.8, 12.5], cols: 46 }) }, ['Better: ask again until the answer is right.', 'والأفضل: أعد السؤال حتى تصبح الإجابة صحيحة.']),
+    S(4, 26, 'splitw', { ed: e('09_errors.py', { cols: 44, focus: [1, 4], focusAt: 6, marks: [mk(1, 'while True', 6.4, 'again and again'), mk(4, 'break', 13.4, 'leaves the loop', GRN)] }), tm: r('09_errors.py', 0.6) }, ['while True repeats without end.', 'الجملة while True تكرّر بلا نهاية.'], [13, 'break leaves the loop when the answer is good.', 'الكلمة break تخرج من الحلقة عندما تصح الإجابة.']),
+    S(5, 18, 'splitw', { ed: e('09_bare.py', { cols: 42 }), tm: r('09_bare.py', 1, { marks: [mt(2, undefined, 9, 'but 2 is right', RED)] }), hits: [[9, 'wrong', 'thud', { pitch: 'C3' }]] }, ['A dangerous trap: you type 2, and it says no.', 'فخ خطير: تكتب 2 فيرفض البرنامج إجابتك.']),
+    S(5, 26, 'splitw', { ed: e('09_bare.py', { cols: 42, focus: [3, 4], marks: [mk(4, 'except:', 1, 'catches everything', RED), mk(3, 'quantty', 13.4, 'typo', RED)] }), tm: d('09_bare.py') }, ['except alone catches every error, even yours.', 'الكلمة except وحدها تلتقط كل خطأ، حتى خطأك أنت.'], [13, 'Here it hides a spelling mistake in the code.', 'هنا تخفي خطأً إملائيًا في الكود.']),
+    S(5, 18, 'stack', { ed: k.part('09_typo_error.py', 3, 5, { cols: 60, focus: [2], marks: [mk(2, 'ValueError', 0.8, undefined, GRN)] }), tm: rE('09_typo_error.py', 1.4) }, ['Name the error: now Python shows the real problem.', 'اذكر اسم الخطأ، فيظهر لك بايثون المشكلة الحقيقية.']),
+    S(6, 25, 'splitw', { ed: e('', { cols: 42 }), tm: { lines: [...k.goal('09_challenge_ok.py', 0.8).lines, { k: 'out', s: '', at: 1 }, ...k.goal('09_challenge.py', 1.8).lines] } }, ['Your turn: show the price of what the user types.', 'دورك الآن: اعرض سعر ما يكتبه المستخدم.'], [12.6, 'Not on the menu? Say sorry. Hint: KeyError.', 'غير موجود في القائمة؟ اعتذر بلطف. تلميح: KeyError.']),
+    S(6, 24, 'splitw', { ed: e('09_challenge.py', { type: [0.6, 9.5], cols: 42 }), tm: r('09_challenge.py', 10.4) }, ['One solution. Yours can be different and still work.', 'هذا أحد الحلول، وقد يختلف حلك ويعمل جيدًا.']),
+  ]; },
+  sectionsShort: ['CRASH', 'TRY', 'EXCEPT', 'AGAIN', 'FIX', 'YOUR TURN'],
+  short: (k) => { const { S, e, r, d, rE, mk, mt, GRN, RED } = k; return [
+    S(0, 15, 'stack', { ed: e('09_error.py', { cols: 30 }), tm: rE('09_error.py', 0.6) }, ['One wrong answer,\nand the program stops.', 'إجابة خاطئة واحدة، فيتوقف البرنامج.']),
+    S(1, 16, 'split', { ed: e('09_first.py', { cols: 34, focus: [1, 2], marks: [mk(1, 'try:', 1, 'can go wrong')] }), tm: d('09_error.py', { cols: 34, lines: [d('09_error.py').lines[0]] }) }, ['Put the risky line\nunder try.', 'ضع السطر الذي قد يفشل تحت الكلمة try.']),
+    S(2, 16, 'split', { ed: e('09_first.py', { cols: 34, focus: [4, 5], marks: [mk(4, 'ValueError', 0.8, 'this error', GRN)] }), tm: r('09_first.py', 0.8) }, ['except says what to do\nif it goes wrong.', 'الكلمة except تحدّد ما يحدث عند الخطأ.']),
+    S(3, 22, 'split', { ed: k.part('09_errors.py', 1, 6, { cols: 34, focus: [1, 4], focusAt: 1, marks: [mk(1, 'while True', 1, 'again'), mk(4, 'break', 12.4, 'leaves', GRN)] }), tm: r('09_errors.py', 0.6) }, ['Ask again until the answer is right. break stops the loop.', 'أعد السؤال حتى تصح الإجابة، ثم تخرج break من الحلقة.']),
+    S(4, 17, 'split', { ed: e('09_bare.py', { cols: 34, focus: [3, 4], marks: [mk(4, 'except:', 7.6, 'catches all', RED), mk(3, 'quantty', 9, 'typo', RED)] }), tm: r('09_bare.py', 0.6), hits: [[7.6, 'wrong', 'thud', { pitch: 'C3' }]] }, ['except alone hides\nyour own mistakes.', 'الكلمة except وحدها تخفي أخطاءك أنت.']),
+    S(5, 21, 'split', { ed: e('09_challenge.py', { type: [1.4, 9.4], cols: 34 }), tm: r('09_challenge.py', 10) }, ['Your turn: say sorry if the drink is missing.', 'دورك الآن: اعتذر إذا كان المشروب غير متوفر.']),
+  ]; },
+  recapS: [['try', 'this line can go wrong'], ['except ValueError', 'what to do then'], ['while True', 'ask again'], ['break', 'leave the loop'], ['except alone?', 'never: it hides mistakes']],
+  recapL: ['I can protect a line with try', 'I can answer an error with except', 'I can ask again until it is right', 'I can leave a loop with break', 'I always name the error I expect'],
+  recapShort: { title: ['ERRORS HAPPEN.', 'BE READY.'], ar: 'الأخطاء تحدث، فكن مستعدًا.', en: 'ALWAYS NAME THE ERROR YOU EXPECT.' },
+});

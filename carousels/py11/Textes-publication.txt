@@ -1,0 +1,144 @@
+How to use Python libraries (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to use Python libraries? » / « كيف تستخدم مكتبات بايثون؟ » (1re image = couverture)
+Contenu : import, bibliothèque.outil, from … import, son propre fichier comme bibliothèque, environnement virtuel puis pip (vraie installation de cowsay 6.1), une vraie ModuleNotFoundError corrigée, le piège du fichier nommé random.py, puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to save data to a file ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to use Python libraries 🐍
+
+LÉGENDE (EN + AR)
+Do not write it again: import it. Learn libraries in 6 steps, then let Python choose the drink of the day. Save it and try it on your computer.
+لا تكتبه من جديد، بل استورده. تعلّم المكتبات في ست خطوات، ثم دع بايثون يختار مشروب اليوم. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+Which Python library do you want to try first? 👇
+ما أول مكتبة بايثون تريد تجربتها؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:03)
+==================================================
+
+TITRE
+How to Use Python Libraries: import and pip | كيف تستخدم مكتبات بايثون؟
+
+DESCRIPTION (EN)
+Do not write it again, import it:
+1. import loads code that is already written.
+2. Library, dot, tool: random.randint(1, 6).
+3. Your own file can be a library too.
+4. For the others: create an environment, then use pip.
+5. Never name your file like a library.
+On Windows, activate the environment with .venv\Scripts\activate
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+لا تكتبه من جديد، بل استورده:
+1. الكلمة import تجلب كودًا مكتوبًا مسبقًا.
+2. اسم المكتبة، ثم نقطة، ثم الأداة.
+3. يمكن أن يكون ملفك أنت مكتبة أيضًا.
+4. لبقية المكتبات: أنشئ بيئة افتراضية ثم استعمل pip.
+5. لا تسمِّ ملفك أبدًا باسم مكتبة.
+على ويندوز، فعّل البيئة بالأمر .venv\Scripts\activate
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:01)
+==================================================
+
+TITRE
+How to Use Python Libraries: import, pip, venv | كيف تستخدم مكتبات بايثون؟
+
+DESCRIPTION (EN)
+You use code that other people wrote, and your own code too. You import a library that comes with Python, turn your own file into a library, then create an environment and install a library with pip. You fix a real ModuleNotFoundError, avoid a famous trap (a file named random.py), and solve a small challenge.
+
+Chapters
+0:00 What you will build
+0:11 Three kinds of libraries
+0:23 Read the code, guess, run it
+0:46 Library, dot, tool
+1:07 Your own file as a library
+1:23 Create an environment
+1:36 Install with pip
+1:53 Fix a ModuleNotFoundError
+2:09 The random.py trap
+2:22 Your turn: the challenge
+2:44 What you can do now
+
+The commands
+Create the environment: python -m venv .venv
+Activate it (Mac, Linux): source .venv/bin/activate
+Activate it (Windows): .venv\Scripts\activate
+Install a library: python -m pip install cowsay
+On Mac and Linux, if python is not found, type python3.
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+تستعمل كودًا كتبه غيرك، وكودك أنت أيضًا. تستورد مكتبة تأتي مع بايثون، وتحوّل ملفك إلى مكتبة، ثم تنشئ بيئة افتراضية وتثبّت مكتبة بالأداة pip. تصلح خطأ حقيقيًا، وتتجنب فخًا مشهورًا (ملف باسم random.py)، وتحلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما ستبنيه
+0:11 ثلاثة أنواع من المكتبات
+0:23 اقرأ الكود وخمّن ثم شغّله
+0:46 المكتبة ثم النقطة ثم الأداة
+1:07 ملفك أنت كمكتبة
+1:23 أنشئ بيئة افتراضية
+1:36 التثبيت بالأداة pip
+1:53 أصلح خطأ المكتبة غير الموجودة
+2:09 فخ الملف random.py
+2:22 دورك: التحدي
+2:44 ما أصبحت تجيده
+
+الأوامر
+إنشاء البيئة: python -m venv .venv
+تفعيلها على ماك ولينكس: source .venv/bin/activate
+تفعيلها على ويندوز: .venv\Scripts\activate
+تثبيت مكتبة: python -m pip install cowsay
+على ماك ولينكس، إذا لم يعمل الأمر python فاكتب python3.
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 2:53 à 3:01 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+What is your drink of the day? 👇 Run the program and share the result.
+ما مشروب اليوم عندك؟ 👇 شغّل البرنامج وشاركنا النتيجة.
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+venv et pip : https://docs.python.org/3/installing/index.html · https://packaging.python.org/en/latest/specifications/externally-managed-environments/ · https://python.land/virtual-environments/installing-packages-with-pip
+Fichier nommé comme une bibliothèque : https://docs.astral.sh/ruff/rules/stdlib-module-shadowing/
+Session pip : python/pip_session.py, vraie installation de cowsay 6.1 dans un environnement neuf.
+Codes et sorties : python/code/11_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

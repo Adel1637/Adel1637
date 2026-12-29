@@ -1,0 +1,131 @@
+How to save data to a file (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to save data to a file? » / « كيف تحفظ البيانات في ملف؟ » (1re image = couverture)
+Contenu : pourquoi une variable disparaît, with open, écrire avec "w", aller à la ligne avec \n, lire, ajouter avec "a", le piège de "w" qui efface tout, une vraie FileNotFoundError corrigée, puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to handle errors without crashing ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to save data to a file in Python 🐍
+
+LÉGENDE (EN + AR)
+When a program ends, its variables disappear. Learn to save data to a file in 6 steps, then count your sales. Save it and try it on your computer.
+عندما ينتهي البرنامج تختفي متغيّراته. تعلّم حفظ البيانات في ملف في ست خطوات، ثم احسب مبيعاتك. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What would you save in a file? 👇
+ماذا ستحفظ في ملف؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:02)
+==================================================
+
+TITRE
+How to Save Data to a File in Python | كيف تحفظ البيانات في ملف؟
+
+DESCRIPTION (EN)
+Keep your data after the program ends:
+1. Variables disappear. A file stays.
+2. "w" creates the file and writes in it.
+3. Without "w", you read the file.
+4. "a" adds a line at the end.
+5. Careful: "w" erases the old content.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+احتفظ ببياناتك بعد انتهاء البرنامج:
+1. المتغيّرات تختفي، أما الملف فيبقى.
+2. الحرف "w" ينشئ الملف ويكتب فيه.
+3. دون "w" تقرأ محتوى الملف.
+4. الحرف "a" يضيف سطرًا في آخر الملف.
+5. انتبه: الحرف "w" يمحو المحتوى القديم.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:15)
+==================================================
+
+TITRE
+How to Save Data to a File in Python: open, write, read | كيف تحفظ البيانات في ملف؟
+
+DESCRIPTION (EN)
+You save a café receipt in a text file, read it again, and add a line at the end. You see why "w" can erase everything, read a real FileNotFoundError, fix it, and solve a small challenge: a program that remembers each sale.
+
+Chapters
+0:00 Why use a file
+0:15 What you will build
+0:31 Guess, then run it
+0:58 open( ), "w" and with
+1:18 Go to a new line
+1:30 Read a file
+1:47 Add with "a"
+1:59 The trap: "w" erases
+2:11 Fix a FileNotFoundError
+2:35 Your turn: the challenge
+2:58 What you can do now
+
+Note: this video uses Python 3.15, which opens text files in UTF-8 by default. With an older version on Windows, add encoding="utf-8" inside open( ) if you write Arabic text.
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+تحفظ إيصال مقهى في ملف نصي، ثم تقرؤه من جديد وتضيف سطرًا في آخره. ترى كيف قد يمحو الحرف "w" كل شيء، وتقرأ خطأ حقيقيًا وتصلحه، وتحلّ تحديًا صغيرًا: برنامج يتذكر كل عملية بيع.
+
+الفصول
+0:00 لماذا نستعمل ملفًا
+0:15 ما ستبنيه
+0:31 خمّن ثم شغّله
+0:58 الدالة open والحرف "w"
+1:18 الانتقال إلى سطر جديد
+1:30 اقرأ ملفًا
+1:47 الإضافة بالحرف "a"
+1:59 الفخ: الحرف "w" يمحو
+2:11 أصلح خطأ الملف غير الموجود
+2:35 دورك: التحدي
+2:58 ما أصبحت تجيده
+
+ملاحظة: يستعمل هذا الفيديو بايثون 3.15 الذي يفتح الملفات النصية بترميز UTF-8 تلقائيًا. مع إصدار أقدم على ويندوز، أضف encoding="utf-8" داخل الدالة open إذا كتبت نصًا عربيًا.
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 3:07 à 3:15 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+How many sales did you save? 👇 Share your result.
+كم عملية بيع حفظت؟ 👇 شاركنا النتيجة.
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+UTF-8 par défaut depuis Python 3.15 : https://docs.python.org/3/whatsnew/3.15.html · https://realpython.com/python315-utf8-default/
+Modes "w" et "a", with open : https://dev.to/menocode/how-to-work-with-files-in-python-read-write-append-2c9i · https://www.kdnuggets.com/?p=205312
+Codes et sorties : python/code/10_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

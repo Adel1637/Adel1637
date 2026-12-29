@@ -1,0 +1,124 @@
+How to write your own functions (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to write your own functions? » / « كيف تكتب دوالك الخاصة؟ » (1re image = couverture)
+Contenu : def, les valeurs données à la fonction, l'appel, return, la valeur par défaut, le total de n'importe quelle commande en une ligne, le piège None (return oublié), une vraie TypeError corrigée, puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to use dictionaries in Python ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to write your own functions in Python 🐍
+
+LÉGENDE (EN + AR)
+Write it once, use it everywhere. Learn def and return in 6 steps, then write a function that adds a tip. Save it and try it on your computer.
+اكتبها مرة واحدة واستعملها في كل مكان. تعلّم def وreturn في ست خطوات، ثم اكتب دالة تضيف الإكرامية. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What would your first function do? 👇
+ماذا ستفعل أول دالة تكتبها؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:07)
+==================================================
+
+TITRE
+How to Write Your Own Functions in Python | كيف تكتب دوالك الخاصة؟
+
+DESCRIPTION (EN)
+Write it once, use it everywhere:
+1. def gives a name to a few lines.
+2. Call it by its name, as many times as you want.
+3. return gives the result back to your program.
+4. A default value is used when you say nothing.
+5. It shows None? The return is missing.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+اكتبها مرة واحدة واستعملها في كل مكان:
+1. الكلمة def تعطي اسمًا لعدة أسطر.
+2. استدعها باسمها كلما أردت.
+3. الكلمة return تعيد النتيجة إلى برنامجك.
+4. القيمة الافتراضية تُستعمل إن لم تحدّد شيئًا.
+5. تظهر None؟ الكلمة return ناقصة.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:09)
+==================================================
+
+TITRE
+How to Write Your Own Functions in Python: def and return | كيف تكتب دوالك الخاصة؟
+
+DESCRIPTION (EN)
+You write a function that calculates the total of any order in one line. You learn def, how to give values to a function, how return sends the result back, and how a default value works. Then you find out why a function can give None, fix a real TypeError, and solve a small challenge.
+
+Chapters
+0:00 What you will build
+0:11 A small machine with a name
+0:22 Read the code, guess, run it
+0:45 def, values, call
+1:06 return and a default value
+1:26 The total of any order
+1:51 Why it shows None
+2:14 Fix a TypeError
+2:30 Your turn: the challenge
+2:52 What you can do now
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+تكتب دالة تحسب مجموع أي طلبية في سطر واحد. تتعلّم الكلمة def، وكيف تعطي الدالة قيمًا، وكيف تعيد return النتيجة، وكيف تعمل القيمة الافتراضية. ثم تعرف لماذا قد تظهر None، وتصلح خطأ حقيقيًا، وتحلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما ستبنيه
+0:11 آلة صغيرة لها اسم
+0:22 اقرأ الكود وخمّن ثم شغّله
+0:45 التعريف والقيم والاستدعاء
+1:06 الكلمة return والقيمة الافتراضية
+1:26 مجموع أي طلبية
+1:51 لماذا تظهر None
+2:14 أصلح خطأ القيمة الناقصة
+2:30 دورك: التحدي
+2:52 ما أصبحت تجيده
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 3:01 à 3:09 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+Share your function 👇 What does it do?
+شاركنا دالتك 👇 وماذا تفعل؟
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+return ou print, None : https://realpython.com/lessons/returning-vs-printing · https://runestone.academy/ns/books/published/fopp/Functions/Printvsreturn.html
+Codes et sorties : python/code/08_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

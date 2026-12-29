@@ -1,0 +1,128 @@
+How to use dictionaries in Python (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to use dictionaries in Python? » / « كيف تستخدم القواميس في بايثون؟ » (1re image = couverture)
+Contenu : clé et valeur, liste ou dictionnaire, ajouter et remplacer, items, in, calculer un total avec une liste et un dictionnaire, deux vraies KeyError (absent, puis majuscule), get, puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to use lists in Python ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to use dictionaries in Python 🐍
+
+LÉGENDE (EN + AR)
+Give a name, get a price. Learn dictionaries in 6 steps, then build a small menu. Save it and try it on your computer.
+أعطه اسمًا، فيعطيك سعرًا. تعلّم القواميس في ست خطوات، ثم ابنِ قائمة أسعار صغيرة. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+List or dictionary: which one do you use more? 👇
+أيهما تستعمل أكثر: القائمة أم القاموس؟ 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:08)
+==================================================
+
+TITRE
+How to Use Dictionaries in Python | كيف تستخدم القواميس في بايثون؟
+
+DESCRIPTION (EN)
+Give a name, get a value:
+1. A dictionary links a key to a value.
+2. Ask with the name, not with a position.
+3. A new key is added. A known key is replaced.
+4. items( ) reads the names and the values.
+5. get( ) answers instead of crashing.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+أعطه اسمًا تحصل على قيمة:
+1. القاموس يربط كل مفتاح بقيمة.
+2. اطلب القيمة بالاسم لا بالموضع.
+3. المفتاح الجديد يُضاف، والموجود تتغيّر قيمته.
+4. الدالة items تقرأ الأسماء والقيم معًا.
+5. الدالة get تعطي جوابًا بدل أن يتوقف البرنامج.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:07)
+==================================================
+
+TITRE
+How to Use Dictionaries in Python: keys, items, get | كيف تستخدم القواميس في بايثون؟
+
+DESCRIPTION (EN)
+You build a café menu where each drink has its price. You read a price by its name, add a drink, change a price, and calculate an order with a list and a dictionary. Then you meet two real KeyErrors, fix them, and solve a small challenge.
+
+Chapters
+0:00 What you will build
+0:11 A key and its value
+0:23 Read the code, guess, run it
+0:45 How to write a dictionary
+0:58 List or dictionary?
+1:10 Add and replace
+1:22 items( ) and in
+1:38 Calculate an order
+1:52 Fix a KeyError
+2:15 The capital letter trap
+2:28 Your turn: the challenge
+2:49 What you can do now
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+تبني قائمة مقهى لكل مشروب فيها سعر. تقرأ السعر بالاسم، وتضيف مشروبًا، وتغيّر سعرًا، وتحسب طلبية باستعمال قائمة وقاموس. ثم يظهر لك خطآن حقيقيان في المفاتيح فتصلحهما، وتحلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما ستبنيه
+0:11 المفتاح وقيمته
+0:23 اقرأ الكود وخمّن ثم شغّله
+0:45 كيف تكتب قاموسًا
+0:58 القائمة أم القاموس؟
+1:10 أضف واستبدل
+1:22 الدالة items والكلمة in
+1:38 احسب طلبية
+1:52 أصلح خطأ المفتاح
+2:15 فخ الحرف الكبير
+2:28 دورك: التحدي
+2:49 ما أصبحت تجيده
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 2:59 à 3:07 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+Share your menu 👇 What did you add to it?
+شاركنا قائمتك 👇 وماذا أضفت إليها؟
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+KeyError et get : https://realpython.com/python-keyerror/ · https://pythonbeginnerhelp.pages.dev/errors/keyerror-vs-indexerror-in-python-explained/ · https://www.freecodecamp.org/news/python-dictionary-data-structure-explained/
+Codes et sorties : python/code/07_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

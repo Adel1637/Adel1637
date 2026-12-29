@@ -1,0 +1,43 @@
+// "How to build a complete Python program" — lesson 12 of the Python series (the café checkout, function by function). Kit: shared/py-topic.js. Outputs: python/outputs.js (real runs).
+import { pyTopic } from './py-topic.js';
+const ALL = '12_cafe.py';
+export const makePy12 = (M, K) => pyTopic(M, K, {
+  file: 'cafe.py',
+  hook: { lines: ['HOW TO BUILD', 'A COMPLETE', 'PYTHON PROGRAM?'], accent: 'PYTHON PROGRAM?', ar: 'كيف تبني برنامجًا كاملًا بلغة بايثون؟', en: 'A SMALL CAFÉ CHECKOUT, STEP BY STEP.' },
+  art(k, ctx) { k.artCode(k, ctx, 'show_menu()\nreceipt = make_receipt(take_order())\nprint(receipt)', 36, 280); k.artRun(k, ctx, k.txt('x', k.PY.files['12_receipt.py'].out.split('\n')).lines, 18, 350, 320); },
+  long: (k) => { const { S, e, r, d, rE, dE, mk, mt, GRN, RED, PY } = k, P = (a, b, x) => k.part(ALL, a, b, x), T8 = PY.files[ALL].out.split('\n'); return [
+    S(0, 30, 'tm', { tm: r(ALL, 0.6, { cols: 40, step: 0.3 }) }, [0.4, 'This is the finished program: a small café checkout.', 'هذا هو البرنامج النهائي: صندوق مقهى صغير.'], [15, 'It shows the menu, takes an order, prints a receipt.', 'يعرض القائمة، ويأخذ الطلبية، ثم يطبع الإيصال.']),
+    S(0, 26, 'stage', { stage: k.cards([['1. Menu', 'show_menu', 'dictionary, for', '#FDE68A', 0.6], ['2. Order', 'take_order', 'list, while, if', '#FDE68A', 2.2], ['3. Receipt', 'make_receipt', 'loop, total', '#FDE68A', 3.8], ['4. Save', 'open( )', 'file', '#FDE68A', 5.4, k.ACC]], { h: 280 }), hits: [[5.4, 'plan', 'pop', { pitch: 'A5' }]] }, ['Do not write everything at once. Cut it into parts.', 'لا تكتب كل شيء دفعة واحدة، بل قسّمه إلى أجزاء.'], [13, 'One part, one function. Then test each one.', 'لكل جزء دالة، ثم اختبر كل دالة وحدها.']),
+    S(1, 20, 'ed', { ed: e('12_menu.py', { type: [0.8, 9.5], cols: 48 }) }, ['Part 1: the menu, in a dictionary.', 'الجزء الأول: القائمة في قاموس.']),
+    S(1, 16, 'splitw', { ed: e('12_menu.py', { cols: 44, focus: [6], marks: [mk(6, ':<8', 1, '8 characters wide')] }), tm: k.think() }, ['What does :<8 do? Take a guess.', 'ما دور الصيغة \u200E:<8\u200E؟ خمّن قبل أن تكمل.']),
+    S(2, 18, 'splitw', { ed: e('12_menu.py', { cols: 44, focus: [6], marks: [mk(6, ':<8', 1, 'left'), mk(6, ':>6.2f', 6.4, 'right', GRN)] }), tm: r('12_menu.py', 0.6, { cols: 24 }) }, ['It aligns the names and the prices in columns.', 'تصطف الأسماء والأسعار في أعمدة.']),
+    S(3, 27, 'ed', { ed: P(9, 18, { type: [0.8, 12.5], cols: 62, marks: [mk(1, 'take_order', 14, 'part 2')] }) }, ['Part 2: ask for the items, one after the other.', 'الجزء الثاني: اطلب العناصر واحدًا بعد الآخر.'], [13.4, 'The loop stops when the user types done.', 'تتوقف الحلقة عندما يكتب المستخدم done.']),
+    S(3, 26, 'ed', { ed: P(9, 18, { cols: 62, focus: [4], marks: [mk(4, '.strip()', 1, 'no spaces'), mk(4, '.title()', 13.4, 'capital letter', GRN)] }) }, ['strip( ) removes the spaces around the answer.', 'الدالة strip تحذف المسافات حول الإجابة.'], [13, 'title( ) puts the capital letter: latte becomes Latte.', 'الدالة title تضيف الحرف الكبير في بداية الكلمة.']),
+    S(3, 24, 'split', { ed: k.part('12_order.py', 10, 13, { cols: 42, focus: [1, 4] }), tm: r('12_order.py', 0.6, { cols: 32, step: 0.4 }) }, ['Test it alone: juice is refused, the rest is kept.', 'اختبرها وحدها: يُرفض العصير ويُحفظ الباقي.']),
+    S(3, 25, 'ed', { ed: P(21, 27, { type: [0.8, 11], cols: 56, marks: [mk(1, 'make_receipt', 13.6, 'part 3')] }) }, ['Part 3: build the text of the receipt, line by line.', 'الجزء الثالث: اكتب نص الإيصال سطرًا بعد سطر.'], [13, 'text grows, total grows, then return gives both.', 'يكبر النص ويكبر المجموع، ثم تعيدهما return معًا.']),
+    S(3, 17, 'splitw', { ed: k.part('12_receipt.py', 4, 13, { cols: 46, focus: [10], marks: [mk(10, '["Latte", "Cake"]', 1, 'a test order', GRN)] }), tm: r('12_receipt.py', 2, { cols: 22 }) }, ['Test it with a small order. The total is right.', 'اختبرها بطلبية صغيرة: المجموع صحيح.']),
+    S(4, 26, 'ed', { ed: P(30, 36, { type: [0.8, 10], cols: 50 }) }, ['Part 4: call the functions, then save the receipt.', 'الجزء الرابع: استدعِ الدوال، ثم احفظ الإيصال.'], [13, 'Seven lines, and everything works together.', 'سبعة أسطر، وكل شيء يعمل معًا.']),
+    S(4, 28, 'split', { ed: P(30, 36, { cols: 40 }), tm: r(ALL, 0.6, { cols: 32, step: 0.3 }) }, ['Run the complete program, like a real customer.', 'شغّل البرنامج كاملًا كأنك زبون حقيقي.']),
+    S(4, 15, 'splitw', { ed: P(30, 36, { cols: 42, focus: [5, 6] }), tm: k.txt('receipt.txt', PY.files[ALL].made['receipt.txt'].split('\n'), 0.8, { cols: 20 }) }, ['And the receipt is saved in a file.', 'وأصبح الإيصال محفوظًا في ملف.']),
+    S(5, 20, 'stack', { ed: k.part('12_unknown_error.py', 13, 15, { cols: 60, focus: [3] }), tm: { cols: 64, lines: errLines(k) } }, ['Remove the menu check: one unknown item stops it all.', 'احذف التحقق من القائمة: عنصر مجهول يوقف كل شيء.']),
+    S(5, 17, 'stack', { ed: P(15, 18, { cols: 60, focus: [1], marks: [mk(1, 'if item in MENU', 1, undefined, GRN)] }), tm: { cols: 64, lines: [{ k: 'ask', s: 'Add an item (or done): juice', ans: 'juice', at: 2 }, { k: 'out', s: T8[5], at: 5.6 }] } }, ['Check first, then add. Users type anything.', 'تحقّق أولًا ثم أضف، فالمستخدم قد يكتب أي شيء.']),
+    S(6, 26, 'splitw', { ed: e('', { cols: 44 }), tm: k.txt('receipt.txt', PY.files['12_challenge.py'].made['receipt.txt'].split('\n'), 0.8, { cols: 20 }) }, ['Your turn: add Juice at 3.00 to the menu.', 'دورك الآن: أضف Juice إلى القائمة بسعر 3.00.'], [13, 'And a discount of 1 when the total is 10 or more.', 'وأضف خصمًا قدره 1 عندما يبلغ المجموع 10 أو أكثر.']),
+    S(6, 26, 'splitw', { ed: k.part('12_challenge.py', 22, 30, { cols: 46, type: [0.6, 9], marks: [mk(7, 'if total >= 10:', 10.4, 'the discount', GRN)] }), tm: k.txt('receipt.txt', PY.files['12_challenge.py'].made['receipt.txt'].split('\n'), 11.6, { cols: 20 }) }, ['One solution. Only two small changes.', 'هذا أحد الحلول، بتغييرين صغيرين فقط.'], [13, 'Good functions make every change easy.', 'الدوال الجيدة تجعل كل تغيير سهلًا.']),
+  ]; },
+  sectionsShort: ['PLAN', 'MENU', 'ORDER', 'RECEIPT', 'RUN', 'YOUR TURN'],
+  short: (k) => { const { S, r, mk, GRN, PY } = k; return [
+    S(0, 18, 'stage', { stage: k.cards([['1. Menu', 'show_menu', 'dictionary, for', '#FDE68A', 0.6], ['2. Order', 'take_order', 'list, while, if', '#FDE68A', 1.8], ['3. Receipt', 'make_receipt', 'loop, total', '#FDE68A', 3, k.ACC]]), hits: [[3, 'plan', 'pop', { pitch: 'A5' }]] }, ['Cut the program into parts. One part, one function.', 'قسّم البرنامج إلى أجزاء، ولكل جزء دالة.']),
+    S(1, 16, 'split', { ed: k.part('12_menu.py', 4, 9, { cols: 38 }), tm: r('12_menu.py', 0.8, { cols: 28 }) }, ['Part 1:\nshow the menu.', 'الجزء الأول: اعرض القائمة.']),
+    S(2, 24, 'split', { ed: k.part('12_order.py', 10, 13, { cols: 42, focus: [1], marks: [mk(1, 'if item in MENU', 1, 'check first', GRN)] }), tm: r('12_order.py', 0.6, { cols: 34, step: 0.4 }) }, ['Part 2: take the order. Refuse unknown items.', 'الجزء الثاني: خذ الطلبية وارفض العناصر المجهولة.']),
+    S(3, 17, 'split', { ed: k.part('12_receipt.py', 7, 10, { cols: 46 }), tm: r('12_receipt.py', 1, { cols: 28 }) }, ['Part 3: build the receipt, line by line.', 'الجزء الثالث: اكتب الإيصال سطرًا بعد سطر.']),
+    S(4, 17, 'split', { ed: k.part(ALL, 30, 36, { cols: 40 }), tm: k.txt('receipt.txt', PY.files[ALL].made['receipt.txt'].split('\n'), 2, { cols: 24 }) }, ['Then call them all and save the receipt.', 'ثم استدعِ الدوال كلها واحفظ الإيصال.']),
+    S(5, 19, 'split', { ed: k.part('12_challenge.py', 25, 30, { cols: 46, focus: [4, 5], marks: [mk(4, 'if total >= 10:', 1, 'a discount', GRN)] }), tm: k.txt('receipt.txt', PY.files['12_challenge.py'].made['receipt.txt'].split('\n'), 2.4, { cols: 24 }) }, ['Your turn: add a juice and a discount.', 'دورك الآن: أضف عصيرًا وخصمًا.']),
+  ]; },
+  recapS: [['Plan', 'cut it into parts'], ['One part', 'one function'], ['Test', 'each function alone'], ['Check', 'what the user types'], ['Save', 'the result in a file']],
+  recapL: ['I can cut a program into functions', 'I can test each part alone', 'I can check what the user types', 'I can put all the parts together', 'I can change my program safely'],
+  recapShort: { title: ['SMALL PARTS,', 'BIG PROGRAM.'], ar: 'أجزاء صغيرة تصنع برنامجًا كبيرًا.', en: 'ONE PART, ONE FUNCTION, ONE TEST.' },
+});
+// the end of the real run: the answers, then the last lines of the error
+function errLines(k) {
+  const L = k.rE('12_unknown_error.py', 0).lines, i = L.findIndex((l) => l.k === 'ask' && l.ans === 'juice'), a = L.filter((l) => l.k === 'ask').slice(1).map((l, n) => ({ ...l, at: 1 + n * 3.6 })), err = L.slice(-4).map((l) => ({ ...l, k: 'err', at: 8.8 })); return i < 0 ? L : [...a, ...err];
+}

@@ -6,9 +6,11 @@ export function lessonRuns(PY, FILE) {
   const RUN = `python ${FILE}`, src = (f) => PY.code[f], out = (f) => PY.files[f].out.split('\n');
   function lines(f, at, o = {}) {
     let t = at; const todo = [...(PY.files[f].typed || [])];
+    let err = false;   // with { k: 'err' }, only the error itself is red: what the program showed before stays white
     return out(f).map((s) => {
-      const ask = todo.length && s.endsWith(todo[0]), l = ask ? { k: 'ask', s, ans: todo.shift(), at: t, done: o.done } : { k: o.k || 'out', s, at: t };
-      t += ask ? ASK : o.step === undefined ? 0.5 : o.step; return l;
+      if (/^(Traceback|  File )/.test(s)) err = true;
+      const ask = todo.length && s.endsWith(todo[0]) && /[?:] ?$/.test(s.slice(0, -todo[0].length)), l = ask ? { k: 'ask', s, ans: todo.shift(), at: t, done: o.done } : { k: o.k === 'err' && !err ? 'out' : o.k || 'out', s, at: t };
+      t += ask ? o.ask || ASK : o.k === 'err' && err ? 0 : o.step === undefined ? 0.5 : o.step; return l;
     });
   }
   return { RUN, src, out, lines,

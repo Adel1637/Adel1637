@@ -1,0 +1,124 @@
+How to make your program decide (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to make your program decide? » / « كيف تجعل برنامجك يتخذ القرار؟ » (1re image = couverture)
+Contenu : if et sa condition, les 4 espaces, else, comparer avec == et >=, trois cas avec elif, and, une vraie IndentationError et une SyntaxError corrigées, le piège de l'ordre des conditions, puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to ask the user a question in Python ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to make your program decide in Python 🐍
+
+LÉGENDE (EN + AR)
+Your program can choose by itself. Learn if, elif and else in 6 steps, then find out if the café is open. Save it and try it on your computer.
+يمكن لبرنامجك أن يختار بنفسه. تعلّم الكلمات if وelif وelse في ست خطوات، ثم اعرف هل المقهى مفتوح. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What should your program decide? Write it in the comments 👇
+ما القرار الذي تريد أن يتخذه برنامجك؟ اكتبه في التعليقات 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:09)
+==================================================
+
+TITRE
+How to Make Your Program Decide in Python | كيف تجعل برنامجك يتخذ القرار؟
+
+DESCRIPTION (EN)
+Teach your Python program to choose:
+1. if asks a question: true or false.
+2. The 4 spaces say which lines depend on it.
+3. else covers all the other cases.
+4. elif adds another case. Python stops at the first true one.
+5. Two = signs compare. One = sign stores a value.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+علّم برنامجك أن يختار:
+1. الكلمة if تطرح سؤالًا: صحيح أم خطأ.
+2. المسافات الأربع تحدّد الأسطر المرتبطة بالشرط.
+3. الكلمة else تغطي كل الحالات الأخرى.
+4. الكلمة elif تضيف حالة أخرى، ويتوقف بايثون عند أول شرط صحيح.
+5. علامتا == للمقارنة، وعلامة = واحدة لحفظ القيمة.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:40)
+==================================================
+
+TITRE
+How to Make Your Program Decide in Python: if, elif, else | كيف تجعل برنامجك يتخذ القرار؟
+
+DESCRIPTION (EN)
+Your program gives a discount only when the order is big enough. You write a condition with if, add the other cases with else and elif, and compare values the right way. Then you read two real error messages, fix a trap that shows no message at all, and solve a small challenge.
+
+Chapters
+0:00 What you will build
+0:12 How Python chooses
+0:23 Read the code, guess, run it
+0:46 The question and the 4 spaces
+1:19 else, and how to compare
+1:40 More cases: elif and and
+2:15 Fix an IndentationError
+2:37 Two traps: the = sign and the order
+3:00 Your turn: the challenge
+3:22 What you can do now
+
+Type the code yourself: pause the video at each step. Python uses the spaces at the start of the lines, so keep them.
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+يمنح برنامجك خصمًا عندما تكون الطلبية كبيرة فقط. تكتب شرطًا بالكلمة if، وتضيف بقية الحالات بالكلمتين else وelif، وتقارن القيم بطريقة صحيحة. ثم تقرأ رسالتي خطأ حقيقيتين، وتصلح فخًا لا تظهر له أي رسالة، وتحلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما ستبنيه
+0:12 كيف يختار بايثون
+0:23 اقرأ الكود وخمّن ثم شغّله
+0:46 السؤال والمسافات الأربع
+1:19 الكلمة else وكيف نقارن
+1:40 حالات أكثر: elif وand
+2:15 أصلح خطأ المسافات
+2:37 فخان: علامة = والترتيب
+3:00 دورك: التحدي
+3:22 ما أصبحت تجيده
+
+اكتب الكود بنفسك: أوقف الفيديو مؤقتًا عند كل خطوة. المسافات في بداية الأسطر مهمة في بايثون، فلا تحذفها.
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 3:32 à 3:40 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+Share your solution to the challenge 👇 What will your program decide next?
+شاركنا حلك للتحدي 👇 وما القرار التالي لبرنامجك؟
+
+==================================================
+CODES DE LA LEÇON
+==================================================
+Dossier « 4-Codes-Python » : les fichiers montrés dans la vidéo, l'erreur étudiée et la solution du défi.
+Le code n'est pas collé dans la description : les espaces en début de ligne comptent en Python et peuvent se perdre, et YouTube refuse les signes < et >.
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+Conditions et indentation : https://lectures.scientific-python.org/intro/language/control_flow.html · https://digitalskills.nottingham.ac.uk/applied_python/episodes/02-loops_and_control_flow.html
+Codes et sorties : python/code/04_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.
