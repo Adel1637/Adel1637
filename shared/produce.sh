@@ -6,9 +6,11 @@ cd "$(dirname "$0")/.."
 SK=$(ls -d /root/.claude/plugins/synced/*/*/skills/motion-reel | head -1)
 for f in "$@"; do
   FMT=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['formats'][0])" "$f/film.json")
-  SFX=sfx-paper shared/finish.sh "$f"
+  # palette: « papier et encre » par défaut ; film.json "sound": "sfx-ad" pour les bruitages de pub
+  PAL=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1])).get('sound','sfx-paper'))" "$f/film.json")
+  SFX=$PAL shared/finish.sh "$f"
   node "$SK/scripts/render.mjs" --film "$f" --format "$FMT" --hits >/dev/null
-  node shared/sfx-paper.mjs "$f"
+  node "shared/$PAL.mjs" "$f"
   node "$SK/scripts/mix.mjs" "$f"
   if [ "$FMT" = 16x9 ]; then
     node shared/covers.mjs "$f" "out/$f/covers" 16x9 youtube=Miniature-1920.png

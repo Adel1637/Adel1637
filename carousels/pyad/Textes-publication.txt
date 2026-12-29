@@ -1,5 +1,5 @@
 How to learn Python from zero (teaser publicitaire de la série Python for beginners)
-Vidéo verticale 1080×1920 · 0:34 · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Vidéo verticale 1080×1920 · 0:34 · Sans musique, bruitages des objets qu'on voit (imprimante, gobelet, tampon, papier déchiré, sonnette de comptoir, bouton), aucun bruit de clavier · -14 LUFS
 Accroche : « How to learn Python from zero? » / « كيف تتعلم بايثون من الصفر؟ » (1re image = couverture)
 Style : film publicitaire (studio jaune et bleu, objets en 3D, grandes affiches), volontairement différent des leçons.
 Idée : une commande au café. L'imprimante sort les 12 leçons sur un ticket, prix 0.00, tampon « FREE / مجاني ».

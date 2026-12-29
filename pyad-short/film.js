@@ -2,7 +2,7 @@
 // a bright studio, 3-D objects, poster type. Idea: you order a course at a café, the printer prints the 12 lessons as a receipt, the price is FREE.
 // The set and the objects: lib/ad-set.js. Type on the wall is painted before the 3-D picture, so the objects and their shadows fall on it.
 import * as M from './lib/motion.js';
-import { makeSet, COL, PX, ITEM0, ITEMH, TOT0, PAPERH, STAMPY } from './lib/ad-set.js';
+import { makeSet, LESSONS, COL, PX, ITEM0, ITEMH, TOT0, PAPERH, STAMPY } from './lib/ad-set.js';
 import { BRAND } from '../shared/brand.js';
 const { W, H, E, lerp, clamp, spring } = M, B = 60 / 128;
 const ez = (v, a, b, f = E.outExpo) => f(clamp((v - a) / (b - a))), IO = E.inOutCubic, spr = (v, a, k = 240, d = 14) => (v < a ? 0 : spring((v - a) * B, { stiffness: k, damping: d })), mix = (a, b, p) => a.map((q, i) => lerp(q, b[i], p));
@@ -75,11 +75,19 @@ function end(c, v) {
 }
 
 const SHOTS = [[T.hook, hook], [T.no, no], [T.print, receipt], [T.pack, pack], [T.end, end]];
-const n = (u, p) => [u, 'note', 'pop', { pitch: p }];
 M.film({
   fonts: ['400 100px Anton', '700 60px Mono', '900 60px Cairo', '700 60px Cairo'], shutter: 0.55,
   samples: (t) => { const u = t / B, S = T.total + HITAT, X = T.total + TEAR, R = [[T.no, T.no + 0.7, 4], [T.no + 0.7, T.no + 1.3, 10], [T.no + 4.4, T.no + 5.8, 8], [S - 1.3, S + 0.8, 18], [S + 0.8, S + 1.6, 10], [X, X + 0.5, 20], [T.pack, T.pack + 1.0, 14], [T.end + CLICK - 2, T.end + CLICK, 4]], h = R.find(([a, b]) => u > a && u < b); return h ? h[2] : 1; },
-  hits: [[0, 'hook slam', 'thud'], [T.no, 'cut', 'stamp', { gain: 0.3 }], [T.no + 1.1, 'cup lands', 'tok', { pitch: 'D4' }], [T.no + 4.4, 'answer', 'success'], n(T.print + START, 'D5'), n(T.print + START + 3 * FEED, 'F#5'), n(T.print + START + 6 * FEED, 'A5'), n(T.print + START + 9 * FEED, 'B5'), n(T.total + 2.4, 'D6'), [T.total + HITAT, 'stamp', 'stamp', { gain: 0.75 }], [T.total + TEAR, 'tear', 'tear', { len: 0.7, gain: 0.24 }], [T.pack + 0.5, 'slogan', 'success'], [T.end, 'end wipe', 'thud'], [T.end + CLICK, 'follow click', 'click']],
+  // foley (shared/sfx-ad.mjs): one sound per object that moves, at the beat where the motion above reaches it
+  hits: [
+    [0.2, 'printer button', 'down', { small: true, gain: 0.5, pan: 0.05 }], [0.3, 'paper comes out', 'feed', { len: 1.6 * B, pan: -0.15 }], [0.95, 'cup hop', 'cup', { gain: 0.6, pan: 0.35 }],
+    [T.no + 1.1, 'cup lands', 'cup', { pan: 0.1 }], [T.no + 1.9, 'cup bounce', 'cup', { gain: 0.36, k: 1.06, pan: 0.1 }], [T.no + 5.6, 'cup lands again', 'cup', { gain: 0.85, pan: 0.1 }],
+    // the printer: present on the first lessons, then it steps back under the reading
+    ...LESSONS.map((_, i) => [T.print + START + i * FEED, `lesson ${i + 1}`, 'feed', { len: 0.55 * B, gain: Math.max(0.34, 1 - 0.17 * i) }]),
+    [T.total, 'total', 'feed', { len: 2.6 * B, f: 420 }], [T.total + HITAT, 'stamp comes', 'air', { len: 0.3 }], [T.total + HITAT, 'stamp', 'stamp'], [T.total + HITAT + 0.4, 'stamp leaves', 'peel'],
+    [T.total + TEAR, 'tear', 'rip', { len: 0.28 }], [T.pack + 0.1, 'receipt drops', 'flap', { len: 0.62, pan: 0.3 }], [T.pack + 1.4, 'order is ready', 'bell'],
+    [T.end + 1.75, 'button arrives', 'down', { gain: 0.4 }], [T.end + CLICK + 0.02, 'button down', 'down'], [T.end + CLICK + 0.25, 'following', 'bell', { gain: 0.8 }], [T.end + CLICK + 0.5, 'button up', 'up', { gain: 0.7 }],
+  ],
   async init() { await Promise.all(['900 60px Cairo', '700 60px Cairo'].map((f) => document.fonts.load(f, 'بايثون للمبتدئين'))); SET = await makeSet(W, H); },
   draw(ctx, u) {
     if (COVER) { hook(ctx, 3.2, COVER === 'tiktok' ? 100 : 40); return; }
