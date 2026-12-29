@@ -16,11 +16,13 @@ mm = lambda t: f'{int(t) // 60}:{int(t) % 60:02d}'
 def codes(k, dst):
     n = k[2:]; os.makedirs(dst); topic = open(f'shared/{k}-topic.js').read()
     for f in sorted(os.listdir('python/code')):
-        if f.startswith(n + '_') and (f in topic or 'challenge' in f): shutil.copy(f'python/code/{f}', dst)
-    if n == '11': shutil.copy('python/code/cafe_tools.py', dst)
-    fs = os.listdir(dst); kind = lambda f: 'erreur étudiée, elle plante exprès' if f == '01_capital.py' or '_error' in f and f not in ('05_error.py', '08_error.py') else 'piège étudié : pas de message, mais un mauvais résultat' if '_error' in f else 'solution du défi' if 'challenge' in f else 'outils importés par 11_own.py' if f == 'cafe_tools.py' else 'code montré'
+        if not f.startswith(n + '_') or not (f in topic or 'challenge' in f): continue
+        c = open(f'python/code/{f}').read()      # the same program run with another answer is given once
+        if not any(open(f'{dst}/{g}').read() == c for g in os.listdir(dst)): shutil.copy(f'python/code/{f}', dst)
+    if n == '11': shutil.copy('python/code/cafe_tools.py', dst); shutil.copy('python/pip/receipt.py', f'{dst}/11_cowsay.py')
+    fs = os.listdir(dst); kind = lambda f: 'erreur étudiée, elle plante exprès' if f == '01_capital.py' or '_error' in f and f not in ('05_error.py', '08_error.py') else 'piège étudié : pas de message, mais un mauvais résultat' if '_error' in f else 'solution du défi' if 'challenge' in f else 'outils importés par 11_own.py et 11_libraries.py' if f == 'cafe_tools.py' else 'à lancer après : python -m pip install cowsay' if f == '11_cowsay.py' else 'code montré'
     note = f"Fichiers Python de la leçon ({len(fs)}). Dans la vidéo, le fichier s'appelle {SHOWN[n]} : renommer si besoin.\nLancer : python nom_du_fichier.py (sur Mac et Linux : python3 si python n'est pas trouvé)\n\n" + '\n'.join(f'- {f} : {kind(f)}' for f in sorted(fs))
-    if n == '10': note += '\n\n10_read.py, 10_lines.py, 10_add.py, 10_erase.py et 10_fixed.py lisent ou modifient receipt.txt : lancer d\'abord 10_first.py.'
+    if n == '10': note += '\n\n10_fixed.py, 10_lines.py, 10_add.py et 10_erase.py lisent ou modifient receipt.txt : lancer d\'abord 10_first.py.'
     if n == '11': note += '\n\n11_shadow_error.py ne plante que si le fichier s\'appelle random.py : c\'est le piège montré dans la vidéo.'
     open(f'{dst}/Liste-des-fichiers.txt', 'w').write(note + '\n'); return len(fs)
 def package(k, title):
