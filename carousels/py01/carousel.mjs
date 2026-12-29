@@ -11,5 +11,5 @@ const steps = [
 ];
 buildCarousel({ dir: path.dirname(new URL(import.meta.url).pathname), steps, flat: true, label: (s, i, n) => `PYTHON · STEP 0${i + 1} / 0${n}`,
   cover: { lines: ['HOW TO WRITE', 'YOUR FIRST', 'PYTHON PROGRAM?'], accent: 'PYTHON PROGRAM?', ar: 'كيف تكتب أول برنامج بلغة بايثون؟', en: 'NO EXPERIENCE NEEDED.', swipe: '6 STEPS →' },
-  end: { title: ['WHAT YOU', 'CAN DO NOW.'], ar: 'ما أصبحت تجيده الآن.', rows: [
+  end: { style: 'button', title: ['WHAT YOU', 'CAN DO NOW.'], ar: 'ما أصبحت تجيده الآن.', rows: [
     ['I can write and run a .py file', 'أكتب ملف بايثون وأشغّله'], ['I can show text with print', 'أعرض نصًا على الشاشة'], ['I know what the quotes do', 'أعرف دور علامتي التنصيص'], ['I can write a comment with #', 'أكتب تعليقًا بالرمز #'], ['I can find the line of an error', 'أجد سطر الخطأ']] } });

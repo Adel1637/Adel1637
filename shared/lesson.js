@@ -150,7 +150,7 @@ export function makeLesson(M, K, D) {
           captions(ctx, v, sc.caps);
         } };
     });
-    return { fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'], quiet: true, hookLen: LONG ? 8 : 6, items, label: () => '',
+    return { fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'], quiet: true, end: 'button', hookLen: LONG ? 8 : 6, items, label: () => '',
       hook: { style: 'cover', hits: [], ...les.hook, art: D.hookArt }, cover: { ...les.hook, art: D.coverArt }, recap: LONG ? les.recapLong : les.recapShort };
   }
   return { build, editor, terminal, chrome, mono, cw, LONG, X, Y, FW, SH };

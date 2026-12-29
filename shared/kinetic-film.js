@@ -7,11 +7,13 @@
 //   parts?: [{ en, ar, count }],                                      // long only: part cards before the items of each part
 //   label: (i, n) => 'STEP 01 / 05',
 //   recap: { title: [..], ar, en, vig, len? },
+//   end?: 'button' (last page of shared/end-page.js, for every film made after 29 Dec 2026; without it: the older blue page),
 //   cover: { lines: [..], ar, art(ctx, x, y, w, h) },
 //   span, hookLen, arFonts?: ['400 20px MyArabicFamily'] (Arabic faces to preload),
 // }
 // Vignettes are drawn in the Short's coordinates (area x 80..1000, y 280..1150); the long film maps them to its right half.
 import { BRAND } from './brand.js';
+import { makeEndPage } from './end-page.js';
 export function kineticFilm(M, K, cfg) {
   const { W, H, E, TAU, hash01 } = M;
   const { F, C, ez, spr, txt, maskUp, fit, rr } = K;
@@ -30,7 +32,8 @@ export function kineticFilm(M, K, cfg) {
   });
   const RLEN = cfg.recap.len || (LONG ? 16 : 10);
   SCENES.push({ kind: 'recap', b0: b, len: RLEN }); b += RLEN;
-  SCENES.push({ kind: 'end', b0: b, len: LONG ? 10 : 8 }); b += LONG ? 10 : 8;
+  const END = cfg.end === 'button' ? makeEndPage(M, K, { LONG, topline }) : null, ELEN = END ? END.LEN : LONG ? 10 : 8;
+  SCENES.push({ kind: 'end', b0: b, len: ELEN }); b += ELEN;
   const TOTAL = b;
   SCENES.forEach((s, i) => { s.next = SCENES[i + 1]; s.dir = i % 2 ? 'left' : 'up'; });
   const firstBg = SCENES[1].kind === 'item' ? SCENES[1].bg : C.bg;
@@ -54,7 +57,7 @@ export function kineticFilm(M, K, cfg) {
       (s.it.vig.hits || []).forEach(([o, l, sfx, opt]) => { if (o < s.len - 0.5) hit(s.b0 + o, l, sfx, opt); });
     }
     if (s.kind === 'recap') { hit(s.b0, 'recap push', 'whoosh', { len: 0.45 }); (cfg.recap.vig.hits || []).forEach(([o, l, sfx, opt]) => hit(s.b0 + o, l, sfx, opt)); }
-    if (s.kind === 'end') { hit(s.b0, 'end wipe', 'impact'); if (!QUIET) hit(s.b0 + 2, 'follow', 'tick'); }
+    if (s.kind === 'end') { hit(s.b0, 'end wipe', 'impact'); if (END) END.hits.forEach(([o, l, sfx, opt]) => hit(s.b0 + o, l, sfx, opt)); else if (!QUIET) hit(s.b0 + 2, 'follow', 'tick'); }
   });
 
   // ---------------------------------------------------------------- drawing
@@ -202,6 +205,7 @@ export function kineticFilm(M, K, cfg) {
     if (q > 0) { ctx.fillStyle = C.endBlue; ctx.beginPath(); ctx.arc(W / 2, H / 2, q * 1200, 0, TAU); ctx.fill(); }
   }
   function endPage(ctx, v) {
+    if (END) { END.draw(ctx, v); return; }
     ctx.fillStyle = C.endBlue; ctx.fillRect(0, 0, W, H);
     if (!LONG) {
       maskUp(ctx, 'Keep it simple.', X0, 760, fit(ctx, 'Keep it simple.', 150, CW), ez(v, 0, 0.8), { color: '#FFFFFF' });

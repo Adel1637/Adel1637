@@ -1,4 +1,4 @@
-How to write your first Python program — AG Studio (style logiciel sombre, format « leçon détaillée »)
+How to write your first Python program (style logiciel sombre, format « leçon détaillée »)
 Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons) · -14 LUFS
 Accroche : « How to write your first Python program? » / « كيف تكتب أول برنامج بلغة بايثون؟ » (1re image = couverture)
 Contenu : installer Python, écrire 3 lignes, les lancer, les comprendre mot par mot, les modifier, lire et corriger 2 vraies erreurs, puis un défi avec sa solution.
@@ -27,7 +27,7 @@ What does your sign say? Write it in the comments 👇
 ماذا كتبت على لافتتك؟ شاركها في التعليقات 👇
 
 ==================================================
-2. YOUTUBE SHORTS (1:01)
+2. YOUTUBE SHORTS (1:03)
 ==================================================
 
 TITRE
@@ -55,7 +55,7 @@ HASHTAGS
 #python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
 
 ==================================================
-3. VIDÉO LONGUE YOUTUBE (3:50)
+3. VIDÉO LONGUE YOUTUBE (3:53)
 ==================================================
 
 TITRE
@@ -107,6 +107,10 @@ DESCRIPTION (AR)
 
 TAGS / HASHTAGS
 #python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 3:45 à 3:53 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
 
 COMMENTAIRE À ÉPINGLER
 Share your solution to the challenge 👇 Where did you get stuck?
