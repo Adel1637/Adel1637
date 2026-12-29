@@ -35,5 +35,5 @@ export const makePy10 = (M, K) => pyTopic(M, K, {
   ]; },
   recapS: [['with open( )', 'opens, then closes the file'], ['"w"', 'writes, but erases first'], ['"a"', 'adds at the end'], ['.read( )', 'reads everything'], ['\\n', 'goes to a new line']],
   recapL: ['I can create a file with "w"', 'I can read a file', 'I can add a line with "a"', 'I know that "w" erases the old content', 'I can fix a FileNotFoundError'],
-  recapShort: { title: ['VARIABLES GO.', 'FILES STAY.'], ar: 'المتغيّرات تختفي والملفات تبقى.', en: 'W ERASES. A ADDS.' },
+  recapShort: { title: ['VARIABLES GO.', 'FILES STAY.'], ar: 'المتغيّرات تختفي والملفات تبقى.', en: '"w" ERASES. "a" ADDS.' },
 });
