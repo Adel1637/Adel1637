@@ -12,8 +12,8 @@ function touch(modes, len = 0.4) {
   for (const [f, a, d] of modes) for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] += a * Math.sin(TAU * f * t) * Math.exp(-t / d) * (t < 0.004 ? 0.5 - 0.5 * Math.cos(Math.PI * t / 0.004) : 1); }
   for (const v of x) m = Math.max(m, Math.abs(v)); for (let i = 0; i < x.length; i++) x[i] *= Math.min(1, (x.length - i) / 2400) / m; return x;
 }
-const P = { set: () => touch([[196, 1, 0.05], [392, 0.6, 0.035], [655, 0.22, 0.02]]), stamp: () => touch([[98, 0.9, 0.11], [196, 1, 0.08], [330, 0.6, 0.05], [560, 0.2, 0.025]]), press: () => touch([[294, 1, 0.03], [588, 0.45, 0.02], [980, 0.12, 0.01]], 0.25) };
-const PEAK = { set: 0.16, stamp: 0.28, press: 0.16 };                       // -16, -11 and -16 dBFS: stays in the background
+const P = { set: () => touch([[220, 0.8, 0.05], [440, 1, 0.045], [660, 0.4, 0.03]]), stamp: () => touch([[147, 0.9, 0.11], [294, 1, 0.09], [494, 0.8, 0.07], [740, 0.35, 0.04]]), press: () => touch([[330, 0.9, 0.035], [660, 0.7, 0.03], [990, 0.15, 0.015]], 0.25) };
+const PEAK = { set: 0.2, stamp: 0.38, press: 0.18 };                        // -14, -8 and -15 dBFS peaks, very short: stays in the background
 const run = (cmd, a) => { const r = spawnSync(cmd, a, { encoding: 'utf8' }); if (r.status !== 0) { console.error(r.stderr || r.stdout); process.exit(1); } };
 const film = process.argv[2]; if (!film) { console.error('usage: sfx-ad.mjs <film>'); process.exit(1); }
 const SYNC = '/root/.claude/plugins/synced', SKILL = process.env.MOTION_REEL_SKILL || fs.readdirSync(SYNC).filter((a) => fs.statSync(`${SYNC}/${a}`).isDirectory()).flatMap((a) => fs.readdirSync(`${SYNC}/${a}`).map((b) => `${SYNC}/${a}/${b}/skills/motion-reel`)).find((p) => fs.existsSync(p));
