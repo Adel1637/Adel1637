@@ -4,6 +4,7 @@
 // Everything sits in the TikTok Photo-mode safe zone measured on 24 Dec 2026: x 70..760, y 350..1580.
 import fs from 'fs';
 import path from 'path';
+import { BRAND } from './brand.js';
 const NM = '../../node_modules/@fontsource';
 const css = `
 @font-face{font-family:Plex;src:url(${NM}/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}
@@ -32,7 +33,7 @@ export function buildCarousel({ dir, cover, steps, label, end }) {
   const n = steps.length, L = cover.lines, cs = cover.size || 84, ht = L.length * cs * 0.98;
   const png = fs.readFileSync(path.join(dir, 'art.png')), ah = 690 * png.readUInt32BE(20) / png.readUInt32BE(16), y0 = 88 + ht + 84, at = Math.round(y0 + Math.max(0, (1096 - y0 - ah) / 2));   // art centred between the Arabic line and the footer
   let html = `<div class="s" style="background:#161616"><div class="z">
- <div class="top"><span>LEARN UI/UX</span><span>AG STUDIO</span></div>
+ <div class="top"><span>${BRAND.series}</span><span>AG STUDIO</span></div>
  ${L.map((l, i) => `<div class="h" data-fit="690" style="top:${88 + i * cs * 0.98}px;font-size:${cs}px;max-width:690px">${blue(l, cover.accent)}</div>`).join('')}
  <div class="ar" data-fit="690" style="position:absolute;top:${88 + ht + 18}px;left:0;width:690px;font-size:44px;white-space:nowrap">${cover.ar}</div>
  <img src="art.png" style="position:absolute;top:${at}px;left:0;width:690px">
@@ -53,13 +54,13 @@ export function buildCarousel({ dir, cover, steps, label, end }) {
   });
   const rh = Math.floor(540 / end.rows.length), small = end.rows.length > 5;
   html += `<div class="s" style="background:#0C8CE9"><div class="z">
- <div class="top" style="color:#D6ECFF"><span>LEARN UI/UX</span><span>AG STUDIO</span></div>
+ <div class="top" style="color:#D6ECFF"><span>${BRAND.series}</span><span>AG STUDIO</span></div>
  ${end.title.map((l, i) => `<div class="h" data-fit="690" style="top:${84 + i * 84}px;font-size:84px;max-width:690px">${l}</div>`).join('')}
  <div class="ar" data-fit="690" style="position:absolute;top:268px;left:0;width:690px;font-size:44px;color:#fff;white-space:nowrap">${end.ar}</div>
  <div style="position:absolute;top:362px;left:0;right:0">${end.rows.map(([e, ar, badge]) => `<div style="display:flex;align-items:center;gap:18px;height:${rh}px;border-bottom:2px solid rgba(255,255,255,.25)">${badge ? `<span style="flex:none;width:74px;height:40px;border-radius:20px;background:${badge === 'IN' ? '#fff' : '#0B2F4E'};color:${badge === 'IN' ? '#0C6FBA' : '#fff'};font:700 22px Plex;display:flex;align-items:center;justify-content:center">${badge}</span>` : `<span style="flex:none;width:42px;height:42px;border-radius:10px;background:#fff;color:#0C8CE9;font:700 26px Plex;display:flex;align-items:center;justify-content:center">✓</span>`}<div style="flex:1"><div style="font:700 ${small ? 25 : 28}px Plex;color:#fff">${e}</div><div class="ar" style="font-size:${small ? 21 : 25}px;color:#E3F2FF;margin-top:${small ? 0 : 4}px">${ar}</div></div></div>`).join('')}</div>
  <div style="position:absolute;bottom:0;left:0;right:0;border:3px solid #fff;border-radius:28px;padding:28px 34px">
-  <div style="font:700 44px Plex;color:#fff">Visit my profile</div><div style="font:600 26px Plex;color:#E3F2FF;margin-top:6px">for more UI/UX tutorials</div>
-  <div class="ar" style="font-size:36px;color:#fff;margin-top:16px">زُر حسابي لمزيد من دروس UI/UX</div></div></div></div>`;
+  <div style="font:700 44px Plex;color:#fff">Visit my profile</div><div style="font:600 26px Plex;color:#E3F2FF;margin-top:6px">for more ${BRAND.topic}</div>
+  <div class="ar" data-fit="616" style="font-size:36px;color:#fff;margin-top:16px;white-space:nowrap;width:616px">زُر حسابي لمزيد من ${BRAND.topicAr}</div></div></div></div>`;
   fs.writeFileSync(path.join(dir, 'carousel.html'), `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}${FIT}</body></html>`);
   console.log('slides', n + 2);
 }

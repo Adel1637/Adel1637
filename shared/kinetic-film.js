@@ -10,6 +10,7 @@
 //   span, hookLen, arFonts?: ['400 20px MyArabicFamily'] (Arabic faces to preload),
 // }
 // Vignettes are drawn in the Short's coordinates (area x 80..1000, y 280..1150); the long film maps them to its right half.
+import { BRAND } from './brand.js';
 export function kineticFilm(M, K, cfg) {
   const { W, H, E, TAU, hash01 } = M;
   const { F, C, ez, spr, txt, maskUp, fit, rr } = K;
@@ -57,7 +58,7 @@ export function kineticFilm(M, K, cfg) {
   // ---------------------------------------------------------------- drawing
   function topline(ctx, label) {
     const y = LONG ? 84 : 120, s = LONG ? 24 : 26;
-    txt(ctx, 'LEARN UI/UX', X0, y, s, { w: 600, color: C.sub, family: F.mono });
+    txt(ctx, BRAND.series, X0, y, s, { w: 600, color: C.sub, family: F.mono });
     txt(ctx, 'AG STUDIO', W - X0, y, s, { w: 600, color: C.sub, align: 'right', family: F.mono });
     if (label) txt(ctx, label, X0, LONG ? 140 : 202, s, { w: 600, color: C.sub, family: F.mono });
   }
@@ -204,14 +205,14 @@ export function kineticFilm(M, K, cfg) {
       maskUp(ctx, 'اجعلها بسيطة.', XC, 900, 90, ez(v, 0.4, 1.2), { family: F.ar, align: 'right', rtl: true, color: '#FFFFFF' });
       const l = ez(v, 1.6, 2.4, E.inOutCubic); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(X0, 1000, CW * l, 3);
       maskUp(ctx, 'Follow for more', X0, 1130, 76, ez(v, 2, 2.8), { color: '#FFFFFF' });
-      maskUp(ctx, 'UI/UX tutorials', X0, 1220, 76, ez(v, 2.2, 3.0), { color: '#FFFFFF' });
-      maskUp(ctx, 'تابعني لمزيد من دروس UI/UX', XC, 1330, 54, ez(v, 2.6, 3.4), { family: F.ar, align: 'right', rtl: true, color: '#FFFFFF' });
+      maskUp(ctx, BRAND.topic, X0, 1220, fit(ctx, BRAND.topic, 76, CW), ez(v, 2.2, 3.0), { color: '#FFFFFF' });
+      maskUp(ctx, `تابعني لمزيد من ${BRAND.topicAr}`, XC, 1330, 54, ez(v, 2.6, 3.4), { family: F.ar, align: 'right', rtl: true, color: '#FFFFFF' });
     } else {
       maskUp(ctx, 'Keep it simple.', X0, 360, 170, ez(v, 0, 0.8), { color: '#FFFFFF' });
       maskUp(ctx, 'اجعلها بسيطة.', W - X0, 520, 96, ez(v, 0.4, 1.2), { family: F.ar, align: 'right', rtl: true, color: '#FFFFFF' });
       const l = ez(v, 1.6, 2.4, E.inOutCubic); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(X0, 620, (W - 2 * X0) * l, 3);
-      maskUp(ctx, 'Follow for more UI/UX tutorials', X0, 760, 80, ez(v, 2, 2.8), { color: '#FFFFFF' });
-      maskUp(ctx, 'تابعني لمزيد من دروس UI/UX', W - X0, 890, 60, ez(v, 2.6, 3.4), { family: F.ar, align: 'right', rtl: true, color: '#FFFFFF' });
+      maskUp(ctx, `Follow for more ${BRAND.topic}`, X0, 760, 80, ez(v, 2, 2.8), { color: '#FFFFFF' });
+      maskUp(ctx, `تابعني لمزيد من ${BRAND.topicAr}`, W - X0, 890, 60, ez(v, 2.6, 3.4), { family: F.ar, align: 'right', rtl: true, color: '#FFFFFF' });
     }
   }
   const COVER = new URLSearchParams(location.search).get('cover');
@@ -220,14 +221,14 @@ export function kineticFilm(M, K, cfg) {
     const cv = cfg.cover;
     if (!LONG) {
       const top = kind === 'tiktok' ? 330 : 260;
-      txt(ctx, 'LEARN UI/UX', X0, top, 28, { w: 600, family: F.mono, color: C.sub }); txt(ctx, 'AG STUDIO', W - X0, top, 28, { w: 600, family: F.mono, color: C.sub, align: 'right' });
+      txt(ctx, BRAND.series, X0, top, 28, { w: 600, family: F.mono, color: C.sub }); txt(ctx, 'AG STUDIO', W - X0, top, 28, { w: 600, family: F.mono, color: C.sub, align: 'right' });
       const size = Math.min(...cv.lines.map((l) => fit(ctx, l, 170, CW)));
       cv.lines.forEach((s, i) => lineAccent(ctx, s, X0, top + 200 + i * size * 1.02, size, cv.accent));
       const ya = top + 200 + (cv.lines.length - 1) * size * 1.02 + 120;
       txt(ctx, cv.ar, XC, ya, fit(ctx, cv.ar, 72, CW, 700, F.ar), { family: F.ar, align: 'right', rtl: true });
       cv.art(ctx, X0, ya + 60, CW, top + 1100 - ya - 60);
     } else {
-      txt(ctx, 'LEARN UI/UX', X0, 110, 30, { w: 600, family: F.mono, color: C.sub }); txt(ctx, 'AG STUDIO', W - X0, 110, 30, { w: 600, family: F.mono, color: C.sub, align: 'right' });
+      txt(ctx, BRAND.series, X0, 110, 30, { w: 600, family: F.mono, color: C.sub }); txt(ctx, 'AG STUDIO', W - X0, 110, 30, { w: 600, family: F.mono, color: C.sub, align: 'right' });
       const size = Math.min(...cv.lines.map((l) => fit(ctx, l, 160, 1000)));
       cv.lines.forEach((s, i) => lineAccent(ctx, s, X0, 330 + i * size * 1.02, size, cv.accent));
       txt(ctx, cv.ar, X0 + 1000, 920, fit(ctx, cv.ar, 72, 1000, 700, F.ar), { family: F.ar, align: 'right', rtl: true });

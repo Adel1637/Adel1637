@@ -17,6 +17,7 @@
 
 | Fichier | Rôle |
 |---|---|
+| `brand.js` | Signature de la chaîne (haut des images, page de fin), en un seul endroit |
 | `kit-dark.js` | Boîte à outils d'un sujet : téléphones, fenêtres, champs, bulles, paires avant / après, listes ; `buildTopic` fabrique le Short et la vidéo longue à partir des mêmes étapes |
 | `ui2027-topic.js`, `signup-topic.js`, `aicode-topic.js` | Exemples de sujets : étapes (titres EN + AR, astuce, « comment », erreur) + dessins |
 | `new-film.py` | Crée les dossiers `<clé>-short` et `<clé>-long` |
