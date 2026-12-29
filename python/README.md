@@ -10,6 +10,7 @@ Programme : 12 leçons, de zéro à la caisse d'un petit café. Document pour Ad
 - Contrôle avant rendu : `BEATS=<dossier> node shared/check-lesson.mjs pyNN …` (temps de lecture, longueur des légendes, repères absents, début des phrases arabes, temps des chapitres).
 - Textes et carrousels des leçons 4 à 12 : `python3 python/publish.py <dossier BEATS>` (chapitres calculés sur les vrais temps, règles vérifiées).
 - Dossier complet : `python3 python/assemble.py <dossier des images>` → `livraisons/Python-for-beginners/` + zip.
+- Teaser de la série (vertical, 0:41) : `shared/pyteaser-topic.js`, film `pyteaser-short`, textes dans `carousels/pyteaser/`.
 - Nouvelle leçon : `python3 shared/new-lesson.py <clé> "<titre>" <fonction> <temps short> <temps long>`, contenu dans `shared/pyNN-topic.js` (modèle : `shared/py08-topic.js`).
 - Rendu : `shared/produce.sh pyNN-short` et `shared/produce.sh pyNN-long`.
 - Carrousel : `python3 shared/carousel-shots.py pyNN <étapes> <dossier> 815 <temps de chaque capture>` (`flat: true` dans `carousel.mjs`).

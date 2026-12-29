@@ -5,7 +5,7 @@
 // scene = { sec, len, layout: 'split' | 'splitw' | 'stack' | 'ed' | 'tm' | 'stage',
 //   ed: { file, src, type?: [from, to], keep?: chars already there, focus?: [line numbers], marks?: [{ line, s, nth?, at, label, col, right?: label under the end of the mark }], dirty? },
 //   ed.start: number of the first line shown (excerpt of a longer file) ; tm.title: another window than the terminal (a text file)
-//   tm: { lines: [{ k: 'cmd' | 'out' | 'err' | 'ask' (ans = the typed part), s, at }], marks?: [{ i, at, label, col }], count?: { at, n } },
+//   tm: { lines: [{ k: 'cmd' | 'out' | 'err' | 'ask' (ans = the typed part, fast: 0.4 = answered quicker), s, at }], marks?: [{ i, at, label, col }], count?: { at, n } },
 //   stage?(ctx, v, rect), over?(ctx, v, rect) drawn on top of the windows, caps: [{ at, en, ar }], hits }
 const KW = new Set('if elif else for while in def return import from as try except break continue and or not with True False None class'.split(' '));
 const FN = new Set('print input int float str len range max min sum open type round'.split(' '));
@@ -92,7 +92,7 @@ export function makeLesson(M, K, D) {
       const at = l.at || 0, cy = top + n * size * lh; if (v < at) return; const k = l.k === 'cmd' && l.at !== undefined && !l.done ? s.slice(0, 2 + Math.floor((s.length - 2) * ez(v, at, at + (l.dur || 2), (q) => q))) : s;
       const dim = t.focus && !t.focus.includes(i) ? 1 - 0.65 * ez(v, t.focusAt || 0.3, (t.focusAt || 0.3) + 0.6) : 1;
       ctx.save(); ctx.globalAlpha *= dim * (l.k === 'cmd' ? 1 : ez(v, at, at + 0.4));
-      if (l.k === 'ask') { const a = l.ans || l.s.slice(l.s.lastIndexOf(' ') + 1), j = l.s.length - a.length, q = l.done ? a : a.slice(0, Math.floor(a.length * ez(v, at + 1.5, at + 2.5, (z) => z) + 0.001)); mono(ctx, l.s.slice(0, j), x + 32, cy, size, '#EDEDF0'); mono(ctx, q, x + 32 + j * W1, cy, size, '#7CC4FF', 'left', 600); if (!l.done && v < at + 2.9) caret(ctx, x + 32 + (j + q.length) * W1, cy, size, v < at + 1.5 ? (v - at) * 1.4 : 0); }
+      if (l.k === 'ask') { const f = l.fast || 1, a = l.ans || l.s.slice(l.s.lastIndexOf(' ') + 1), j = l.s.length - a.length, q = l.done ? a : a.slice(0, Math.floor(a.length * ez(v, at + 1.5 * f, at + 2.5 * f, (z) => z) + 0.001)); mono(ctx, l.s.slice(0, j), x + 32, cy, size, '#EDEDF0'); mono(ctx, q, x + 32 + j * W1, cy, size, '#7CC4FF', 'left', 600); if (!l.done && v < at + 2.9 * f) caret(ctx, x + 32 + (j + q.length) * W1, cy, size, v < at + 1.5 * f ? (v - at) * 1.4 : 0); }
       else mono(ctx, k, x + 32, cy, size, l.k === 'cmd' ? '#8FD0FF' : l.k === 'err' ? '#FCA5A5' : '#EDEDF0');
       ctx.restore();
       const b = box[i] || (box[i] = [cy, cy, 0]); b[1] = cy; b[2] = Math.max(b[2], s.length);

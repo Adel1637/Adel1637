@@ -6,7 +6,7 @@
 //      or { full(ctx, v, topline), hold, bg, vig: { hits }, len }        // full-frame scene; hold = no push before the next one (shared/lesson.js)
 //   parts?: [{ en, ar, count }],                                      // long only: part cards before the items of each part
 //   label: (i, n) => 'STEP 01 / 05',
-//   recap: { title: [..], ar, en, vig, len? },
+//   recap: { title: [..], ar, en, vig, len? } or { full(ctx, v, topline), vig: { hits }, len },
 //   end?: 'button' (last page of shared/end-page.js, for every film made after 29 Dec 2026; without it: the older blue page),
 //   cover: { lines: [..], ar, art(ctx, x, y, w, h) },
 //   span, hookLen, arFonts?: ['400 20px MyArabicFamily'] (Arabic faces to preload),
@@ -198,9 +198,8 @@ export function kineticFilm(M, K, cfg) {
   }
   function recap(ctx, v) {
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    topline(ctx, 'RECAP');
-    vig(ctx, () => cfg.recap.vig.draw(ctx, v));
-    textBlock(ctx, v, cfg.recap);
+    if (cfg.recap.full) cfg.recap.full(ctx, v, topline);   // the scene draws the whole frame (shared/pyteaser-topic.js)
+    else { topline(ctx, 'RECAP'); vig(ctx, () => cfg.recap.vig.draw(ctx, v)); textBlock(ctx, v, cfg.recap); }
     const q = ez(v, RLEN - 0.8, RLEN, E.inExpo);
     if (q > 0) { ctx.fillStyle = C.endBlue; ctx.beginPath(); ctx.arc(W / 2, H / 2, q * 1200, 0, TAU); ctx.fill(); }
   }
@@ -244,7 +243,7 @@ export function kineticFilm(M, K, cfg) {
   }
 
   // ---------------------------------------------------------------- run
-  const FAST = SCENES.map((s) => s.b0);
+  const FAST = [...SCENES.map((s) => s.b0), ...(cfg.fast || [])];   // cfg.fast: other quick moves (in beats) that need more motion blur samples
   let GRAIN = null;
   function drawScene(ctx, s, v, t) {
     if (s.kind === 'hook') hook(ctx, v, t); else if (s.kind === 'part') partCard(ctx, v, s.part, s.pi); else if (s.kind === 'item') item(ctx, v, s); else if (s.kind === 'recap') recap(ctx, v); else endPage(ctx, v);
