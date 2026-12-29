@@ -1,0 +1,131 @@
+How to use variables in Python (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to use variables in Python? » / « كيف تستخدم المتغيّرات في بايثون؟ » (1re image = couverture)
+Contenu : nom et valeur, texte et nombres, calcul, f-string, deux chiffres après la virgule, ordre des lignes, vraie NameError lue et corrigée, f oublié, règles des noms, puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to write your first Python program ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to use variables in Python 🐍
+
+LÉGENDE (EN + AR)
+A variable is a name you give to a value. 6 steps with a small café bill, plus the error beginners meet first. Save it and try it on your computer.
+المتغيّر اسم تعطيه لقيمة. ست خطوات مع فاتورة مقهى صغيرة، وأول خطأ يصادفه المبتدئون. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What did you add to the bill? Share your code in the comments 👇
+ماذا أضفت إلى الفاتورة؟ شارك الكود في التعليقات 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:11)
+==================================================
+
+TITRE
+How to Use Variables in Python | كيف تستخدم المتغيّرات في بايثون؟
+
+DESCRIPTION (EN)
+Variables in Python, step by step:
+1. A variable is a name you give to a value.
+2. On the left, the name. On the right, the value.
+3. Python calculates first, then stores the result.
+4. The f before the quotes puts the values inside the text.
+5. One missing letter gives a NameError: read the last line.
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+المتغيّرات في بايثون، خطوة بخطوة:
+1. المتغيّر اسم تعطيه لقيمة.
+2. على اليسار الاسم، وعلى اليمين القيمة.
+3. يحسب بايثون أولًا، ثم يحفظ النتيجة.
+4. الحرف f قبل علامة التنصيص يضع القيم داخل النص.
+5. إذا نقص حرف من الاسم ظهرت رسالة NameError: اقرأ السطر الأخير.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:46)
+==================================================
+
+TITRE
+How to Use Variables in Python (Step by Step for Beginners) | كيف تستخدم المتغيّرات في بايثون؟
+
+DESCRIPTION (EN)
+Variables, explained with a small café bill. You name your values, calculate a total, show it inside a sentence and choose two digits after the point. Then you change the code, read a real NameError, avoid two common traps and solve a small challenge.
+
+Chapters
+0:00 What a variable is
+0:21 Read the code, guess, run it
+0:45 Names, values and types
+1:22 Calculate, then store
+1:41 Put values in a text with f
+2:00 Change the code
+2:21 Read and fix a NameError
+2:49 Two traps: the missing f and bad names
+3:08 Your turn: the challenge
+3:29 What you can do now
+
+The code
+drink = "Latte"
+price = 3.5
+quantity = 2
+total = price * quantity
+print(f"{quantity} x {drink} = {total:.2f}")
+
+The solution
+drink = "Latte"
+price = 3.5
+cake = 4.0
+total = price + cake
+print(f"{drink} + cake = {total:.2f}")
+
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+المتغيّرات بمثال بسيط: فاتورة مقهى صغيرة. تسمّي القيم، وتحسب المجموع، وتعرضه داخل جملة برقمين بعد الفاصلة. ثم تغيّر الكود، وتقرأ رسالة خطأ حقيقية، وتتجنّب فخّين شائعين، وتحلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما هو المتغيّر؟
+0:21 اقرأ الكود وخمّن ثم شغّله
+0:45 الأسماء والقيم وأنواعها
+1:22 احسب ثم احفظ النتيجة
+1:41 ضع القيم داخل نص بالحرف f
+2:00 غيّر الكود
+2:21 اقرأ خطأ الاسم وأصلحه
+2:49 فخّان: نسيان الحرف f والأسماء غير الصالحة
+3:08 دورك: التحدي
+3:29 ما أصبحت تجيده
+
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 3:38 à 3:46 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+Share your solution to the challenge 👇 Which part was not clear?
+شاركنا حلك للتحدي 👇 وأي جزء لم يكن واضحًا؟
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+Variables : https://realpython.com/python-variables/ · https://purpletutor.com/python-variables-tutorial/
+Règles des noms : https://www.w3schools.com/python/python_variables_names.asp
+Codes et sorties : python/code/02_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

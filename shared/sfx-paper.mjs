@@ -216,7 +216,9 @@ const film = args[0];
 if (!film) { console.error('usage: sfx-paper.mjs <film> | --demo out.wav | --hits hits.json duration out.wav'); process.exit(1); }
 const ROOT = process.cwd(), SYNC = '/root/.claude/plugins/synced';
 const SKILL = process.env.MOTION_REEL_SKILL || fs.readdirSync(SYNC).filter((a) => fs.statSync(`${SYNC}/${a}`).isDirectory()).flatMap((a) => fs.readdirSync(`${SYNC}/${a}`).map((b) => `${SYNC}/${a}/${b}/skills/motion-reel`)).find((p) => fs.existsSync(p));
-const r = spawnSync('node', [path.join(SKILL, 'scripts', 'render.mjs'), '--film', film, '--hits'], { cwd: ROOT, encoding: 'utf8' });
+// the film's own format: without it a Short was read as 16:9, so it got the sound times of the long video (fixed 29 Dec 2026)
+const FMT = (JSON.parse(fs.readFileSync(path.join(ROOT, film, 'film.json'), 'utf8')).formats || ['16x9'])[0];
+const r = spawnSync('node', [path.join(SKILL, 'scripts', 'render.mjs'), '--film', film, '--format', FMT, '--hits'], { cwd: ROOT, encoding: 'utf8' });
 if (r.status !== 0) { console.error(r.stderr || r.stdout); process.exit(1); }
 const hits = JSON.parse(fs.readFileSync(path.join(ROOT, 'out', film, 'hits.json'), 'utf8'));
 const duration = Number(JSON.parse(fs.readFileSync(path.join(ROOT, film, 'film.json'), 'utf8')).duration || 15);

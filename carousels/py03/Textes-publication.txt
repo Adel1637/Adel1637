@@ -1,0 +1,129 @@
+How to ask the user a question in Python (style logiciel sombre, format « leçon détaillée »)
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
+Accroche : « How to ask the user a question? » / « كيف تجعل برنامجك يسأل المستخدم؟ » (1re image = couverture)
+Contenu : poser une question avec input, garder la réponse, l'espace à la fin de la question, pourquoi 2 * 3 donne 222, convertir avec int et float, vraies TypeError et ValueError lues et corrigées, puis un défi avec sa solution.
+Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.
+YouTube : mettre la vidéo longue dans la playlist « Python for beginners | بايثون للمبتدئين », après « How to use variables in Python ».
+
+==================================================
+1. CARROUSEL TIKTOK (mode Photo)
+==================================================
+8 images 1080×1920, dans l'ordre Slide-01 à Slide-08. « SWIPE → / اسحب للمزيد » sur chaque image ; fin = récapitulatif + « Visit my profile ».
+Tout le contenu tient dans la zone visible du mode Photo (x 70 à 760, y 350 à 1580).
+Son : un son original sans musique (notre règle).
+TikTok : 5 hashtags maximum (ci-dessous : 5).
+
+TITRE
+How to ask the user a question in Python 🐍
+
+LÉGENDE (EN + AR)
+Why does 2 * 3 give 222? Learn input( ), int( ) and float( ) in 6 steps, then share a bill between friends. Save it and try it on your computer.
+لماذا يعطي ضرب 2 في 3 النتيجة 222؟ تعلّم طرح الأسئلة وتحويل الإجابات في ست خطوات، ثم قسّم فاتورة بين الأصدقاء. احفظها وجرّبها على حاسوبك.
+
+#python #learntocode #coding #programming #تعلم_البرمجة
+
+COMMENTAIRE À ÉPINGLER
+What question does your program ask? Write it in the comments 👇
+ما السؤال الذي يطرحه برنامجك؟ اكتبه في التعليقات 👇
+
+==================================================
+2. YOUTUBE SHORTS (1:09)
+==================================================
+
+TITRE
+How to Ask the User a Question in Python | كيف تجعل برنامجك يسأل المستخدم؟
+
+DESCRIPTION (EN)
+Make your Python program talk with its user:
+1. input( ) asks a question and waits.
+2. Type the answer, then press Enter.
+3. input( ) always gives text: that is why 2 * 3 gives 222.
+4. int( ) turns the answer into a whole number.
+5. For decimal numbers, use float( ).
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+اجعل برنامجك يتحاور مع المستخدم:
+1. الدالة input تطرح سؤالًا وتنتظر.
+2. اكتب الإجابة ثم اضغط Enter.
+3. الدالة input تعطي نصًا دائمًا، ولهذا يعطي ضرب 2 في 3 النتيجة 222.
+4. الدالة int تحوّل الإجابة إلى عدد صحيح.
+5. للأعداد العشرية استعمل الدالة float.
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+==================================================
+3. VIDÉO LONGUE YOUTUBE (3:34)
+==================================================
+
+TITRE
+How to Ask the User a Question in Python: input, int, float | كيف تجعل برنامجك يسأل المستخدم؟
+
+DESCRIPTION (EN)
+Your program asks, the user answers. You use input( ), keep the answer in a variable, and find out why 2 * 3 can give 222. Then you convert the answer with int( ) and float( ), read two real error messages, fix them, and solve a small challenge.
+
+Chapters
+0:00 What you will build
+0:12 How input( ) works
+0:23 Read the code, guess, run it
+0:47 The question and the answer
+1:09 Why 2 * 3 gives 222
+1:22 Convert the answer with int( )
+1:37 Ask two questions
+2:07 Read and fix a TypeError
+2:38 Decimal numbers with float( )
+2:54 Your turn: the challenge
+3:16 What you can do now
+
+The code
+name = input("Your name? ")
+quantity = int(input("How many coffees? "))
+total = quantity * 3.5
+print(f"Thanks {name}! Total: {total:.2f}")
+
+The solution
+total = float(input("Total? "))
+people = int(input("How many people? "))
+print(f"Each person pays {total / people:.2f}")
+
+Python version in this video: 3.15.3
+Follow for more design & code tutorials.
+
+DESCRIPTION (AR)
+برنامجك يسأل، والمستخدم يجيب. تستعمل الدالة input، وتحفظ الإجابة في متغيّر، وتكتشف لماذا قد يعطي ضرب 2 في 3 النتيجة 222. ثم تحوّل الإجابة إلى عدد، وتقرأ رسالتي خطأ حقيقيتين وتصلحهما، وتحلّ تحديًا صغيرًا.
+
+الفصول
+0:00 ما ستبنيه
+0:12 كيف تعمل الدالة input
+0:23 اقرأ الكود وخمّن ثم شغّله
+0:47 السؤال والإجابة
+1:09 لماذا تظهر النتيجة 222؟
+1:22 حوّل الإجابة بالدالة int
+1:37 اطرح سؤالين
+2:07 اقرأ خطأ النوع وأصلحه
+2:38 الأعداد العشرية بالدالة float
+2:54 دورك: التحدي
+3:16 ما أصبحت تجيده
+
+إصدار بايثون في هذا الفيديو: 3.15.3
+تابعني لمزيد من دروس التصميم والبرمجة.
+
+TAGS / HASHTAGS
+#python #learnpython #learntocode #coding #programming #pythonforbeginners #تعلم_البرمجة
+
+ÉCRAN DE FIN (YouTube Studio > Contenu > la vidéo > Éditeur > Écran de fin)
+De 3:26 à 3:34 (8 s ; YouTube demande 5 à 20 s). Poser l'élément « Vidéo » ou « Playlist » sur le cadre « More lessons », en haut à droite.
+Sans écran de fin, le cadre reste propre.
+
+COMMENTAIRE À ÉPINGLER
+Share your solution to the challenge 👇 What will your program ask next?
+شاركنا حلك للتحدي 👇 وماذا سيسأل برنامجك بعد ذلك؟
+
+==================================================
+SOURCES (vérification, ne pas publier)
+==================================================
+Recherche du 29 décembre 2026 (résumés de recherche, pages non lues en entier).
+Fonction input et conversions : https://www.geeksforgeeks.org/python/taking-input-in-python/ · https://pynative.com/python-input-function-get-user-input/ · https://www.serveracademy.com/blog/python-input-function
+Codes et sorties : python/code/03_*.py et python/outputs.json, exécutés sur Linux avec Python 3.15.3.

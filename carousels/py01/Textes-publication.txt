@@ -1,5 +1,5 @@
 How to write your first Python program (style logiciel sombre, format « leçon détaillée »)
-Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons) · -14 LUFS
+Série : Python for beginners (Learn Design & Code) · Sans musique, effets sonores « papier et encre » (peu de sons, aucun bruit de clavier) · -14 LUFS
 Accroche : « How to write your first Python program? » / « كيف تكتب أول برنامج بلغة بايثون؟ » (1re image = couverture)
 Contenu : installer Python, écrire 3 lignes, les lancer, les comprendre mot par mot, les modifier, lire et corriger 2 vraies erreurs, puis un défi avec sa solution.
 Tous les résultats et messages d'erreur affichés viennent de Python 3.15.3 (codes exécutés). Seul le dossier du fichier est retiré des messages.

@@ -2,9 +2,9 @@
 // Built on shared/kinetic-film.js: hook, recap, end page and covers are the channel's usual ones; every lesson scene is a full frame.
 // Method: Predict, Run, Understand, Change, Fix, Your turn (PRIMM). Outputs come from python/outputs.json, i.e. from real runs.
 //
-// scene = { sec, len, layout: 'split' | 'stack' | 'ed' | 'tm' | 'stage',
-//   ed: { file, src, type?: [from, to], keep?: chars already there, focus?: [line numbers], marks?: [{ line, s, nth?, at, label, col }], dirty? },
-//   tm: { lines: [{ k: 'cmd' | 'out' | 'err' | 'ask', s, at }], marks?: [{ i, at, label, col }], count?: { at, n } },
+// scene = { sec, len, layout: 'split' | 'splitw' | 'stack' | 'ed' | 'tm' | 'stage',
+//   ed: { file, src, type?: [from, to], keep?: chars already there, focus?: [line numbers], marks?: [{ line, s, nth?, at, label, col, right?: label under the end of the mark }], dirty? },
+//   tm: { lines: [{ k: 'cmd' | 'out' | 'err' | 'ask' (ans = the typed part), s, at }], marks?: [{ i, at, label, col }], count?: { at, n } },
 //   stage?(ctx, v, rect), over?(ctx, v, rect) drawn on top of the windows, caps: [{ at, en, ar }], hits }
 const KW = new Set('if elif else for while in def return import from as try except break continue and or not with True False None class'.split(' '));
 const FN = new Set('print input int float str len range max min sum open type round'.split(' '));
@@ -29,6 +29,7 @@ export function makeLesson(M, K, D) {
   const RECT = LONG
     ? { split: { ed: [X, Y, 920, SH], tm: [X + 950, Y, FW - 950, SH] }, stack: { ed: [X, Y, FW, 250], tm: [X, Y + 274, FW, SH - 274] } }
     : { split: { ed: [X, Y, FW, 400], tm: [X, Y + 426, FW, 394] }, stack: { ed: [X, Y, FW, 330], tm: [X, Y + 356, FW, 464] } };
+  RECT.splitw = LONG ? { ed: [X, Y, 1130, SH], tm: [X + 1160, Y, FW - 1160, SH] } : RECT.split;   // long lines of code: wider editor, narrower terminal
   const full = [X, Y, FW, SH];
   const rectOf = (sc, k) => (sc.layout === 'stage' ? null : sc.layout === k ? full : sc.layout === (k === 'ed' ? 'tm' : 'ed') ? null : RECT[sc.layout][k]);
   const mix = (a, b, p) => (!a ? b : a.map((q, i) => lerp(q, b[i], p)));
@@ -65,7 +66,7 @@ export function makeLesson(M, K, D) {
       const l = lines[m.line - 1]; let c = -1; for (let k = 0; k <= (m.nth || 0); k++) c = l.indexOf(m.s, c + 1);
       const mx = x0 + c * W1 - 6, my = top + (m.line - 1) * size * lh, mw = m.s.length * W1 + 12, col = m.col || ACC;
       ctx.save(); ctx.globalAlpha *= p; rr(ctx, mx, my - size * 1.02, mw, size * 1.4, 8, null, col, 3.5);
-      if (m.label) { const ls = Math.max(LONG ? 25 : 26, size * 0.6); ctx.font = `600 ${ls}px ${F.title}`; const tw = ctx.measureText(m.label).width + ls * 1.5, bx = Math.min(mx, x + w - tw - 20), by = my + size * 0.58; rr(ctx, bx, by, tw, ls * 1.7, ls * 0.5, col); T(ctx, m.label, bx + tw / 2, by + ls * 1.2, ls, 600, '#FFFFFF', 'center'); }
+      if (m.label) { const ls = Math.max(LONG ? 25 : 26, size * 0.6); ctx.font = `600 ${ls}px ${F.title}`; const tw = ctx.measureText(m.label).width + ls * 1.5, bx = m.right ? mx + mw - tw : Math.min(mx, x + w - tw - 20), by = my + size * 0.58; rr(ctx, bx, by, tw, ls * 1.7, ls * 0.5, col); T(ctx, m.label, bx + tw / 2, by + ls * 1.2, ls, 600, '#FFFFFF', 'center'); }
       ctx.restore();
     });
     ctx.restore();
@@ -83,7 +84,7 @@ export function makeLesson(M, K, D) {
       const at = l.at || 0, cy = top + n * size * lh; if (v < at) return; const k = l.k === 'cmd' && l.at !== undefined && !l.done ? s.slice(0, 2 + Math.floor((s.length - 2) * ez(v, at, at + (l.dur || 2), (q) => q))) : s;
       const dim = t.focus && !t.focus.includes(i) ? 1 - 0.65 * ez(v, t.focusAt || 0.3, (t.focusAt || 0.3) + 0.6) : 1;
       ctx.save(); ctx.globalAlpha *= dim * (l.k === 'cmd' ? 1 : ez(v, at, at + 0.4));
-      if (l.k === 'ask') { const j = l.s.lastIndexOf(' ') + 1; mono(ctx, l.s.slice(0, j), x + 32, cy, size, '#EDEDF0'); mono(ctx, l.s.slice(j), x + 32 + j * W1, cy, size, '#7CC4FF', 'left', 600); }
+      if (l.k === 'ask') { const a = l.ans || l.s.slice(l.s.lastIndexOf(' ') + 1), j = l.s.length - a.length, q = l.done ? a : a.slice(0, Math.floor(a.length * ez(v, at + 1.5, at + 2.5, (z) => z) + 0.001)); mono(ctx, l.s.slice(0, j), x + 32, cy, size, '#EDEDF0'); mono(ctx, q, x + 32 + j * W1, cy, size, '#7CC4FF', 'left', 600); if (!l.done && v < at + 2.9) caret(ctx, x + 32 + (j + q.length) * W1, cy, size, v < at + 1.5 ? (v - at) * 1.4 : 0); }
       else mono(ctx, k, x + 32, cy, size, l.k === 'cmd' ? '#8FD0FF' : l.k === 'err' ? '#FCA5A5' : '#EDEDF0');
       ctx.restore();
       const b = box[i] || (box[i] = [cy, cy, 0]); b[1] = cy; b[2] = Math.max(b[2], s.length);
@@ -92,7 +93,7 @@ export function makeLesson(M, K, D) {
       const p = Math.min(1, spr(v, m.at || 1, { stiffness: 260, damping: 16 })), b = box[m.i]; if (p <= 0 || !b) return; const col = m.col || ACC, c0 = m.s ? L[m.i].s.indexOf(m.s) + (L[m.i].k === 'cmd' ? 2 : 0) : 0, n = m.s ? m.s.length : b[2];
       const mx = x + 32 + c0 * W1 - 8, my = b[0] - size * 1.05, mw = n * W1 + 16, mh = b[1] - b[0] + size * 1.45;
       ctx.save(); ctx.globalAlpha *= p; rr(ctx, mx, my, mw, mh, 8, null, col, 3.5);
-      if (m.label) { ctx.font = `600 ${size * 0.72}px ${F.title}`; const tw = ctx.measureText(m.label).width + size, right = mx + mw + 14 + tw < x + w - 12, bx = right ? mx + mw + 14 : Math.min(mx, x + w - tw - 14), by = right ? my + mh / 2 - size * 0.62 : my + mh + 8; rr(ctx, bx, by, tw, size * 1.24, size * 0.34, col); T(ctx, m.label, bx + tw / 2, by + size * 0.87, size * 0.72, 600, '#FFFFFF', 'center'); }
+      if (m.label) { const ls = Math.max(size, 32); ctx.font = `600 ${ls * 0.72}px ${F.title}`; const tw = ctx.measureText(m.label).width + ls, right = mx + mw + 14 + tw < x + w - 12, bx = right ? mx + mw + 14 : Math.min(mx, x + w - tw - 14), by = right ? my + mh / 2 - ls * 0.62 : my + mh + 8; rr(ctx, bx, by, tw, ls * 1.24, ls * 0.34, col); T(ctx, m.label, bx + tw / 2, by + ls * 0.87, ls * 0.72, 600, '#FFFFFF', 'center'); }
       ctx.restore();
     });
     ctx.restore();
@@ -136,7 +137,8 @@ export function makeLesson(M, K, D) {
     const S = LONG ? les.long : les.short, secs = LONG ? les.sections : les.sectionsShort || les.sections;
     const items = S.map((sc, i) => {
       const prev = S[i - 1];
-      return { hold: i < S.length - 1, bg: '#1A1A1B', len: sc.len, vig: { hits: sc.hits || [] },
+      return { hold: i < S.length - 1, bg: '#1A1A1B', len: sc.len, vig: { hits: (sc.hits || []).filter((q) => q[2] !== 'type') },   // no keyboard sound: Adel finds it annoying (29 Dec 2026)
+       
         full(ctx, v, topline) {
           topline(ctx, LONG ? les.seriesLong || les.series : `${les.series} · ${secs[sc.sec]}`); stepper(ctx, v, secs, sc.sec, prev ? prev.sec : -1);
           const p = prev ? ez(v, 0, 1.1, E.inOutCubic) : 1;
@@ -153,5 +155,7 @@ export function makeLesson(M, K, D) {
     return { fonts: ['400 20px Plex', '500 20px Plex', '600 20px Plex'], quiet: true, end: 'button', hookLen: LONG ? 8 : 6, items, label: () => '',
       hook: { style: 'cover', hits: [], ...les.hook, art: D.hookArt }, cover: { ...les.hook, art: D.coverArt }, recap: LONG ? les.recapLong : les.recapShort };
   }
-  return { build, editor, terminal, chrome, mono, cw, LONG, X, Y, FW, SH };
+  // total length in beats (hook + scenes + recap + last page), for shared/new-lesson.py
+  const beats = (les) => (LONG ? 8 : 6) + (LONG ? les.long : les.short).reduce((a, s) => a + s.len, 0) + (LONG ? les.recapLong : les.recapShort).len + (LONG ? 17 : 12);
+  return { build, beats, editor, terminal, chrome, mono, cw, LONG, X, Y, FW, SH };
 }

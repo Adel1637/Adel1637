@@ -66,10 +66,8 @@ export function makeEndPage(M, K, { LONG, topline }) {
   function pointer(ctx, v) {
     const p = ez(v, CLICK - 2.4, CLICK - 0.3, E.inOutCubic); if (p <= 0) return;
     const tx = BTN[0] + BW * 0.83, ty = BTN[1] + BH * 0.62, sx = W + 60, sy = WIN[1] + WIN[3] + (LONG ? 60 : 240), away = ez(v, CLICK + 1, CLICK + 2.2, E.inOutCubic);
-    const px = BTN[0] + BW + 46, py = WIN[1] + BAR + (LONG ? 58 : 74);   // parked beside the button, clear of the code
+    const px = BTN[0] + BW + 46, py = WIN[1] + BAR + (LONG ? 58 : 74);   // parked beside the button, clear of the code (no name tag on the cursor: Adel, 29 Dec 2026)
     const x = mixN(mixN(sx, tx, p), px, away), y = mixN(mixN(sy, ty, p) - Math.sin(Math.PI * p) * 90, py, away), s = 1.45 * (1 - 0.12 * Math.sin(Math.PI * clamp((v - CLICK + 0.15) / 0.5)));
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
-    const tw = measure(ctx, 'You', 22, 700) + 24; rr(ctx, 30, 48, tw, 36, 9, '#FFFFFF'); ctx.shadowColor = 'transparent'; txt(ctx, 'You', 42, 74, 22, { color: '#1A1A1B' }); ctx.restore();
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s); K.cursor(ctx, 0, 0); ctx.restore();
   }
   function frame(ctx, v) {   // long only: covered by the YouTube end-screen element, still clean without it

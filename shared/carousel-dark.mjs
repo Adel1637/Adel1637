@@ -53,7 +53,7 @@ export function buildCarousel({ dir, cover, steps, label, end, flat }) {
  ${swipe()}</div></div>`;
   });
   const rh = Math.floor(540 / end.rows.length), small = end.rows.length > 5;
-  // last slide: the same idea as the last page of the videos (shared/end-page.js), a real button and the cursor of the viewer
+  // last slide: the same idea as the last page of the videos (shared/end-page.js), a real button and a cursor
   html += end.style === 'button' ? `<div class="s" style="background:#1A1A1B"><div class="z">
  <div class="top"><span>${BRAND.series}</span><span>AG STUDIO</span></div>
  ${end.title.map((l, i) => `<div class="h" data-fit="690" style="top:${84 + i * 84}px;font-size:84px;max-width:690px;color:${i === end.title.length - 1 ? '#0D99FF' : '#fff'}">${l}</div>`).join('')}
@@ -62,7 +62,7 @@ export function buildCarousel({ dir, cover, steps, label, end, flat }) {
  <div style="position:absolute;top:944px;left:0;width:690px;height:124px;border-radius:26px;background:#0D99FF;color:#fff;font:700 54px/124px Plex;text-align:center">Visit my profile</div>
  <div style="position:absolute;top:1112px;left:0;font:700 35px Plex;color:#fff;white-space:nowrap" data-fit="560">for more ${BRAND.topic}</div>
  <div class="ar" data-fit="690" style="position:absolute;top:1160px;left:0;width:690px;font-size:39px;line-height:1.5;color:#7CC4FF;white-space:nowrap">زُر حسابي لمزيد من ${BRAND.topicAr}</div>
- <svg style="position:absolute;left:584px;top:1010px" width="108" height="128" viewBox="-3 -3 76 90"><path d="M0 0V46L12 35L22 56L30 52L20 31H36Z" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="26" y="50" width="46" height="28" rx="7" fill="#fff"/><text x="49" y="70" font-family="Plex" font-weight="700" font-size="17" text-anchor="middle" fill="#1A1A1B">You</text></svg></div></div>` : `<div class="s" style="background:#0C8CE9"><div class="z">
+ <svg style="position:absolute;left:584px;top:1010px" width="108" height="128" viewBox="-3 -3 76 90"><path d="M0 0V46L12 35L22 56L30 52L20 31H36Z" fill="#fff" stroke="#111" stroke-width="2.5"/></svg></div></div>` : `<div class="s" style="background:#0C8CE9"><div class="z">
  <div class="top" style="color:#D6ECFF"><span>${BRAND.series}</span><span>AG STUDIO</span></div>
  ${end.title.map((l, i) => `<div class="h" data-fit="690" style="top:${84 + i * 84}px;font-size:84px;max-width:690px">${l}</div>`).join('')}
  <div class="ar" data-fit="690" style="position:absolute;top:268px;left:0;width:690px;font-size:44px;color:#fff;white-space:nowrap">${end.ar}</div>

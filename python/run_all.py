@@ -5,7 +5,8 @@ The videos show these outputs, errors included: nothing is typed by hand. Only t
 import glob, json, os, pty, select, subprocess, sys, tempfile, shutil, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 PY = sys.argv[1] if len(sys.argv) > 1 else sys.executable
-TYPED = {'03_input.py': ['Sara', '2'], '03_error.py': ['2'], '03_challenge.py': ['24', '3'], '05_while.py': ['Latte', 'Tea', 'done'],
+TYPED = {'03_input.py': ['Sara', '2'], '03_error.py': ['2'], '03_challenge.py': ['24', '3'], '03_first.py': ['Sara'], '03_nospace.py': ['Sara'], '03_text.py': ['2'], '03_int.py': ['2'], '03_type.py': ['2'],
+         '03_fixed.py': ['2'], '03_half_error.py': ['2.5'], '03_float.py': ['2.5'], '05_while.py': ['Latte', 'Tea', 'done'],
          '09_errors.py': ['two', '2'], '09_error.py': ['two'], '09_challenge.py': ['Juice'], '12_cafe.py': ['latte', 'juice', 'cake', 'done']}
 
 # the file name shown on screen in each lesson: errors must quote the same name
@@ -28,7 +29,8 @@ def run(name, cwd):
         elif todo: os.write(m, (todo.pop(0) + '\n').encode())
         elif p.poll() is not None: break
     p.wait(timeout=5); os.close(m)
-    return {'exit': p.returncode, 'out': out.decode().replace('\r\n', '\n').rstrip('\n')}
+    res = {'exit': p.returncode, 'out': out.decode().replace('\r\n', '\n').rstrip('\n')}
+    return dict(res, typed=TYPED[name]) if name in TYPED else res
 
 tmp = tempfile.mkdtemp()
 for f in glob.glob(HERE + '/code/*.py'): shutil.copy(f, tmp)

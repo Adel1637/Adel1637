@@ -34,9 +34,49 @@ export const PY = {
    "exit": 0,
    "out": "Latte + cake = 7.50"
   },
+  "02_change.py": {
+   "exit": 0,
+   "out": "3 x Latte = 10.50"
+  },
+  "02_decimals.py": {
+   "exit": 0,
+   "out": "Total: 7.0\nTotal: 7.00"
+  },
+  "02_digit_error.py": {
+   "exit": 1,
+   "out": "  File \"order.py\", line 1\n    2price = 3.5\n    ^\nSyntaxError: invalid decimal literal"
+  },
   "02_error.py": {
    "exit": 1,
    "out": "Traceback (most recent call last):\n  File \"order.py\", line 2, in <module>\n    print(pric)\n          ^^^^\nNameError: name 'pric' is not defined. Did you mean: 'price'?"
+  },
+  "02_fixed.py": {
+   "exit": 0,
+   "out": "3.5"
+  },
+  "02_late.py": {
+   "exit": 0,
+   "out": "7.0"
+  },
+  "02_nof.py": {
+   "exit": 0,
+   "out": "{quantity} x {drink}"
+  },
+  "02_quotes.py": {
+   "exit": 0,
+   "out": "3.5\nprice"
+  },
+  "02_short.py": {
+   "exit": 0,
+   "out": "Latte: 7.0"
+  },
+  "02_space_error.py": {
+   "exit": 1,
+   "out": "  File \"order.py\", line 1\n    my price = 3.5\n       ^^^^^\nSyntaxError: invalid syntax"
+  },
+  "02_type.py": {
+   "exit": 0,
+   "out": "<class 'str'>\n<class 'float'>\n<class 'int'>"
   },
   "02_variables.py": {
    "exit": 0,
@@ -44,15 +84,82 @@ export const PY = {
   },
   "03_challenge.py": {
    "exit": 0,
-   "out": "Total? 24\nHow many people? 3\nEach person pays 8.00"
+   "out": "Total? 24\nHow many people? 3\nEach person pays 8.00",
+   "typed": [
+    "24",
+    "3"
+   ]
   },
   "03_error.py": {
    "exit": 1,
-   "out": "How many coffees? 2\nTraceback (most recent call last):\n  File \"order.py\", line 2, in <module>\n    total = quantity * 3.5\n            ~~~~~~~~~^~~~~\nTypeError: can't multiply sequence by non-int of type 'float'"
+   "out": "How many coffees? 2\nTraceback (most recent call last):\n  File \"order.py\", line 2, in <module>\n    total = quantity * 3.5\n            ~~~~~~~~~^~~~~\nTypeError: can't multiply sequence by non-int of type 'float'",
+   "typed": [
+    "2"
+   ]
+  },
+  "03_first.py": {
+   "exit": 0,
+   "out": "Your name? Sara\nHello Sara!",
+   "typed": [
+    "Sara"
+   ]
+  },
+  "03_fixed.py": {
+   "exit": 0,
+   "out": "How many coffees? 2\n7.0",
+   "typed": [
+    "2"
+   ]
+  },
+  "03_float.py": {
+   "exit": 0,
+   "out": "Price? 2.5\n5.0",
+   "typed": [
+    "2.5"
+   ]
+  },
+  "03_half_error.py": {
+   "exit": 1,
+   "out": "Price? 2.5\nTraceback (most recent call last):\n  File \"order.py\", line 1, in <module>\n    price = int(input(\"Price? \"))\nValueError: invalid literal for int() with base 10: '2.5'",
+   "typed": [
+    "2.5"
+   ]
   },
   "03_input.py": {
    "exit": 0,
-   "out": "Your name? Sara\nHow many coffees? 2\nThanks Sara! Total: 7.00"
+   "out": "Your name? Sara\nHow many coffees? 2\nThanks Sara! Total: 7.00",
+   "typed": [
+    "Sara",
+    "2"
+   ]
+  },
+  "03_int.py": {
+   "exit": 0,
+   "out": "How many coffees? 2\n6",
+   "typed": [
+    "2"
+   ]
+  },
+  "03_nospace.py": {
+   "exit": 0,
+   "out": "Your name?Sara\nHello Sara!",
+   "typed": [
+    "Sara"
+   ]
+  },
+  "03_text.py": {
+   "exit": 0,
+   "out": "How many coffees? 2\n222",
+   "typed": [
+    "2"
+   ]
+  },
+  "03_type.py": {
+   "exit": 0,
+   "out": "How many coffees? 2\n<class 'str'>\n<class 'int'>",
+   "typed": [
+    "2"
+   ]
   },
   "04_challenge.py": {
    "exit": 0,
@@ -80,7 +187,12 @@ export const PY = {
   },
   "05_while.py": {
    "exit": 0,
-   "out": "Add a drink (or done): Latte\nAdd a drink (or done): Tea\nAdd a drink (or done): done\nOrder closed"
+   "out": "Add a drink (or done): Latte\nAdd a drink (or done): Tea\nAdd a drink (or done): done\nOrder closed",
+   "typed": [
+    "Latte",
+    "Tea",
+    "done"
+   ]
   },
   "06_challenge.py": {
    "exit": 0,
@@ -120,15 +232,25 @@ export const PY = {
   },
   "09_challenge.py": {
    "exit": 0,
-   "out": "What would you like? Juice\nSorry, no Juice today"
+   "out": "What would you like? Juice\nSorry, no Juice today",
+   "typed": [
+    "Juice"
+   ]
   },
   "09_error.py": {
    "exit": 1,
-   "out": "How many coffees? two\nTraceback (most recent call last):\n  File \"order.py\", line 1, in <module>\n    quantity = int(input(\"How many coffees? \"))\nValueError: invalid literal for int() with base 10: 'two'"
+   "out": "How many coffees? two\nTraceback (most recent call last):\n  File \"order.py\", line 1, in <module>\n    quantity = int(input(\"How many coffees? \"))\nValueError: invalid literal for int() with base 10: 'two'",
+   "typed": [
+    "two"
+   ]
   },
   "09_errors.py": {
    "exit": 0,
-   "out": "How many coffees? two\nPlease type a number, like 2\nHow many coffees? 2\n2 coffees, coming up!"
+   "out": "How many coffees? two\nPlease type a number, like 2\nHow many coffees? 2\n2 coffees, coming up!",
+   "typed": [
+    "two",
+    "2"
+   ]
   },
   "10_challenge.py": {
    "exit": 0,
@@ -152,11 +274,17 @@ export const PY = {
   },
   "11_libraries.py": {
    "exit": 0,
-   "out": "Receipt of 2027-01-15\nTotal: 7.5\nLucky number: 71"
+   "out": "Receipt of 2027-01-15\nTotal: 7.5\nLucky number: 47"
   },
   "12_cafe.py": {
    "exit": 0,
-   "out": "Latte     3.50\nTea       2.00\nCake      4.00\nAdd an item (or done): latte\nAdd an item (or done): juice\nSorry, no Juice today\nAdd an item (or done): cake\nAdd an item (or done): done\nLatte     3.50\nCake      4.00\nTOTAL     7.50\nReceipt saved. See you soon!"
+   "out": "Latte     3.50\nTea       2.00\nCake      4.00\nAdd an item (or done): latte\nAdd an item (or done): juice\nSorry, no Juice today\nAdd an item (or done): cake\nAdd an item (or done): done\nLatte     3.50\nCake      4.00\nTOTAL     7.50\nReceipt saved. See you soon!",
+   "typed": [
+    "latte",
+    "juice",
+    "cake",
+    "done"
+   ]
   }
  },
  "code": {
@@ -168,11 +296,29 @@ export const PY = {
   "01_repeat.py": "# My first program\nprint(\"Welcome, Sara!\")\nprint(\"=\" * 20)",
   "01_swap.py": "# My first program\nprint(\"Open from 8 to 18\")\nprint(\"Welcome to the café!\")",
   "02_challenge.py": "drink = \"Latte\"\nprice = 3.5\ncake = 4.0\ntotal = price + cake\nprint(f\"{drink} + cake = {total:.2f}\")",
+  "02_change.py": "drink = \"Latte\"\nprice = 3.5\nquantity = 3\ntotal = price * quantity\nprint(f\"{quantity} x {drink} = {total:.2f}\")",
+  "02_decimals.py": "total = 7.0\nprint(f\"Total: {total}\")\nprint(f\"Total: {total:.2f}\")",
+  "02_digit_error.py": "2price = 3.5",
   "02_error.py": "price = 3.5\nprint(pric)",
+  "02_fixed.py": "price = 3.5\nprint(price)",
+  "02_late.py": "price = 3.5\nquantity = 2\ntotal = price * quantity\nquantity = 5\nprint(total)",
+  "02_nof.py": "drink = \"Latte\"\nquantity = 2\nprint(\"{quantity} x {drink}\")",
+  "02_quotes.py": "price = 3.5\nprint(price)\nprint(\"price\")",
+  "02_short.py": "drink = \"Latte\"\nprice = 3.5\nquantity = 2\ntotal = price * quantity\nprint(f\"{drink}: {total}\")",
+  "02_space_error.py": "my price = 3.5",
+  "02_type.py": "drink = \"Latte\"\nprice = 3.5\nquantity = 2\nprint(type(drink))\nprint(type(price))\nprint(type(quantity))",
   "02_variables.py": "drink = \"Latte\"\nprice = 3.5\nquantity = 2\ntotal = price * quantity\nprint(f\"{quantity} x {drink} = {total:.2f}\")",
   "03_challenge.py": "total = float(input(\"Total? \"))\npeople = int(input(\"How many people? \"))\nprint(f\"Each person pays {total / people:.2f}\")",
   "03_error.py": "quantity = input(\"How many coffees? \")\ntotal = quantity * 3.5",
+  "03_first.py": "name = input(\"Your name? \")\nprint(f\"Hello {name}!\")",
+  "03_fixed.py": "quantity = int(input(\"How many coffees? \"))\ntotal = quantity * 3.5\nprint(total)",
+  "03_float.py": "price = float(input(\"Price? \"))\nprint(price * 2)",
+  "03_half_error.py": "price = int(input(\"Price? \"))\nprint(price * 2)",
   "03_input.py": "name = input(\"Your name? \")\nquantity = int(input(\"How many coffees? \"))\ntotal = quantity * 3.5\nprint(f\"Thanks {name}! Total: {total:.2f}\")",
+  "03_int.py": "quantity = int(input(\"How many coffees? \"))\nprint(quantity * 3)",
+  "03_nospace.py": "name = input(\"Your name?\")\nprint(f\"Hello {name}!\")",
+  "03_text.py": "quantity = input(\"How many coffees? \")\nprint(quantity * 3)",
+  "03_type.py": "answer = input(\"How many coffees? \")\nprint(type(answer))\nprint(type(int(answer)))",
   "04_challenge.py": "hour = 19\nif hour >= 8 and hour < 18:\n    print(\"We are open\")\nelse:\n    print(\"We are closed\")",
   "04_error.py": "total = 24\nif total >= 20:\nprint(\"Discount!\")",
   "04_if.py": "total = 24\n\nif total >= 30:\n    discount = 5\nelif total >= 20:\n    discount = 2\nelse:\n    discount = 0\n\nprint(f\"To pay: {total - discount}\")",
