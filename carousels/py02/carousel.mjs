@@ -3,7 +3,7 @@ import path from 'path';
 import { buildCarousel } from '../../shared/carousel-dark.mjs';
 const steps = [
   { title: ['GIVE A NAME', 'TO A VALUE.'], en: 'A VARIABLE KEEPS THE VALUE. YOU USE THE NAME.', ar: 'المتغيّر اسم تعطيه لقيمة.', mistake: ['Names that say nothing, like a or x1.', 'اختيار أسماء لا تعني شيئًا، مثل a أو x1.'] },
-  { title: ['NAME = VALUE.'], en: 'ON THE LEFT, THE NAME. ON THE RIGHT, THE VALUE.', ar: 'على اليسار الاسم، وعلى اليمين القيمة.', mistake: ['Text without quotes: drink = Latte', 'كتابة النص دون علامتي تنصيص.'] },
+  { title: ['NAME ON THE LEFT,', 'VALUE ON THE RIGHT.'], en: 'THE = SIGN KEEPS THE VALUE UNDER THIS NAME.', ar: 'على اليسار الاسم، وعلى اليمين القيمة.', mistake: ['Text without quotes: drink = Latte', 'كتابة النص دون علامتي تنصيص.'] },
   { title: ['CALCULATE,', 'THEN STORE.'], en: 'PYTHON READS THE RIGHT SIDE FIRST.', ar: 'يحسب بايثون أولًا، ثم يحفظ النتيجة.', mistake: ['Writing 3,5 with a comma. Use a point.', 'كتابة 3,5 بفاصلة بدل النقطة.'] },
   { title: ['INSERT IT', 'WITH AN F.'], en: 'EACH { } IS REPLACED BY ITS VALUE.', ar: 'الحرف f يضع القيم داخل النص.', mistake: ['Forgetting the f before the quotes.', 'نسيان الحرف f قبل علامة التنصيص.'] },
   { title: ['SAME NAME,', 'EVERYWHERE.'], en: 'ONE MISSING LETTER STOPS THE PROGRAM.', ar: 'اكتب الاسم نفسه حرفًا بحرف.', mistake: ['Not reading the last line of the error.', 'إهمال السطر الأخير من رسالة الخطأ.'] },

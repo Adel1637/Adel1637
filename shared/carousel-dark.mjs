@@ -43,7 +43,7 @@ export function buildCarousel({ dir, cover, steps, label, end, flat }) {
     const [a, b] = s.title;
     html += `<div class="s" style="background:${flat ? '#1A1A1B' : i % 2 ? '#222222' : '#1B1B1B'}"><div class="z">
  <div class="top"><span>${label(s, i, n)}</span><span>AG STUDIO</span></div>
- <div class="rail">${steps.map((_, k) => `<i class="${k < i ? 'on' : k === i ? 'cur' : ''}"></i>`).join('')}</div>
+ <div class="rail">${steps.map((_, k) => `<i class="${k < i ? (flat ? 'cur' : 'on') : k === i ? 'cur' : ''}"></i>`).join('')}</div>
  <div class="h" data-fit="690" style="top:82px;font-size:64px;max-width:690px">${a}</div>
  <div class="h" data-fit="690" style="top:152px;font-size:64px;max-width:690px;color:#0D99FF">${b}</div>
  <div class="en" data-fit="690" style="position:absolute;top:234px;left:0;max-width:690px">${s.en}</div>
