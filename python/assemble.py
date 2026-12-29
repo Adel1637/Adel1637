@@ -33,7 +33,7 @@ for i, (k, title) in enumerate(L, 1):
     name = package(k, title) if i > 3 else title.replace(' ', '-'); d = f'{OUT}/{i:02d}-{name}'; shutil.copytree(f'livraisons/{name}', d)
     if i <= 3: codes(k, f'{d}/4-Codes-Python')
     s, l = dur(f'{d}/2-Short-YouTube/{name}_Short.mp4'), dur(f'{d}/3-Video-longue-YouTube/{name}_Video-longue.mp4')
-    e = re.search(r'De (\d+:\d+) à (\d+:\d+)', open(f'{d}/Textes-publication.txt').read()); rows.append((i, title, AR[k], mm(s), mm(l), f'{e[1]} à {e[2]}'))
+    e = re.search(r'De (\d+:\d+) à (\d+:\d+)', open(f'{d}/Textes-publication.txt').read()); rows.append((i, title, AR[k], mm(s), e[2] if abs(l - sum(int(x) * y for x, y in zip(e[2].split(':'), (60, 1)))) < 1 else 'DURÉE À VÉRIFIER', f'{e[1]} à {e[2]}'))
 shutil.copy('livraisons/Programme-Python/Programme-serie-Python.pdf', OUT)
 idx = '\n'.join(f'{i:02d}. {t}\n    {a}\n    Short {s} · Vidéo longue {l} · Écran de fin {e}' for i, t, a, s, l, e in rows)
 open(f'{OUT}/LISEZ-MOI.txt', 'w').write(f"""Python for beginners | بايثون للمبتدئين
